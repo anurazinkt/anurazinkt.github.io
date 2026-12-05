@@ -14,12 +14,12 @@
 /* VOICE: assured and quiet; the person first, facts over adjectives.
    IDEA: a working studio: a live network sketch, a reel of side projects pinned to the wall.
    PICTURE: an animated neural network whose signals travel input to output.
-   COLOUR and TYPE: bone ground, deep forest ink, moss support, one coral accent; Inter Tight + Inter.
-   LAYOUT: full-bleed forest hero, then bone and forest bands down to a forest contact. */
+   COLOUR and TYPE: sand ground, deep aubergine ink, plum support, one mint accent; Inter Tight + Inter.
+   LAYOUT: full-bleed aubergine hero, then sand and aubergine bands down to an aubergine contact. */
 :root{color-scheme:light dark;
- --bone:light-dark(#efebe2,#101a16);--card:light-dark(#f8f6f1,#16231e);
- --forest:#13241e;--forest2:#1b3129;--moss:#5d7a5f;--coral:#ff6b3d;--sand:#efebe2;
- --ink:light-dark(#13241e,#e9e5dc);--mute:light-dark(#56635c,#9fb0a6);--line:light-dark(#d9d3c6,#26382f)}
+ --bone:light-dark(#efe5d6,#17111b);--card:light-dark(#f8f3ea,#1f1725);
+ --forest:#221828;--forest2:#2e2236;--moss:#7a6688;--coral:#5fe0b0;--warn:#ff7a6b;--sand:#efe5d6;
+ --ink:light-dark(#221828,#efe7f0);--mute:light-dark(#645a66,#b3a7b8);--line:light-dark(#ddd1c0,#352a3c)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:76px}
@@ -29,7 +29,7 @@ a{color:inherit}
 .wrap{max-width:1200px;margin:0 auto}
 .band{padding:clamp(64px,9vw,128px) max(5vw,20px)}
 .dark{background:var(--forest);color:var(--sand)}
-.dark .mute,.dark p{color:#b9c4bc}
+.dark .mute,.dark p{color:#c4b9c6}
 a:focus-visible{outline:2px solid var(--coral);outline-offset:3px;border-radius:6px}
 
 nav{position:fixed;inset:0 0 auto;z-index:9;transition:background .3s,border-color .3s;border-bottom:1px solid transparent;color:var(--sand)}
@@ -37,7 +37,7 @@ nav.s{background:color-mix(in srgb,var(--forest) 92%,transparent);backdrop-filte
 nav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:2px 26px;padding:10px max(5vw,20px)}
 .logo{font-family:"Inter Tight";font-weight:700;font-size:19px;text-decoration:none;margin-right:auto;padding:8px 0}
 .logo i{font-style:normal;color:var(--coral)}
-nav a.l{text-decoration:none;color:#c9d2cb;font-size:15px;padding:10px 0;position:relative}
+nav a.l{text-decoration:none;color:#d1c8d3;font-size:15px;padding:10px 0;position:relative}
 nav a.l::after{content:"";position:absolute;left:0;right:0;bottom:4px;height:1.5px;background:var(--coral);transform:scaleX(0);transform-origin:left;transition:transform .3s}
 nav a.l:hover{color:#fff}nav a.l:hover::after{transform:scaleX(1)}
 nav a.cta{text-decoration:none;font-weight:600;font-size:15px;padding:8px 18px;border-radius:999px;background:var(--coral);color:var(--forest)}
@@ -45,13 +45,13 @@ nav a.cta{text-decoration:none;font-weight:600;font-size:15px;padding:8px 18px;b
 .hero{background:var(--forest);color:var(--sand);padding-top:clamp(120px,14vw,170px);position:relative;overflow:hidden}
 .hero::before{content:"";position:absolute;inset:0;background-image:radial-gradient(#ffffff10 1px,transparent 1px);background-size:26px 26px;mask-image:linear-gradient(180deg,#000,transparent 85%)}
 .hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:center}
-.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:14px;color:#b9c4bc;margin-bottom:22px}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:14px;color:#c4b9c6;margin-bottom:22px}
 .eyebrow::before{content:"";width:28px;height:1.5px;background:var(--coral)}
 .hero h1{font-size:clamp(48px,7.4vw,96px);font-weight:700}
 .hero h1 .ln{display:block;overflow:hidden;padding-bottom:.06em}
 .hero h1 .ln>span{display:block;animation:up .9s cubic-bezier(.2,.7,.1,1) both}
-.hero h1 .ln:nth-child(2)>span{animation-delay:.12s;color:var(--coral)}
-.hero .sub{font-size:clamp(18px,1.8vw,21px);color:#c3cdc6;max-width:30em;margin:26px 0 34px}
+.hero h1 .ln:nth-child(n+2)>span{color:var(--coral)}.hero h1 .ln:nth-child(2)>span{animation-delay:.12s}.hero h1 .ln:nth-child(3)>span{animation-delay:.24s}
+.hero .sub{font-size:clamp(18px,1.8vw,21px);color:#cbc1cc;max-width:30em;margin:26px 0 34px}
 .fade{animation:fade .9s ease both}
 .d1{animation-delay:.3s}.d2{animation-delay:.45s}.d3{animation-delay:.6s}
 @keyframes up{from{transform:translateY(105%)}to{transform:none}}
@@ -69,9 +69,9 @@ nav a.cta{text-decoration:none;font-weight:600;font-size:15px;padding:8px 18px;b
 .node{fill:var(--forest2);stroke:#cfd8d1;stroke-width:2}
 .node.hot{fill:var(--coral);stroke:var(--coral)}
 .pulse{fill:var(--coral)}
-.lbl{font:500 12px Inter,sans-serif;fill:#8fa197}
+.lbl{font:500 12px Inter,sans-serif;fill:#9b8fa1}
 .ticker{margin-top:clamp(48px,6vw,80px);border-top:1px solid #ffffff1a;border-bottom:1px solid #ffffff1a;overflow:hidden;white-space:nowrap;position:relative}
-.ticker div{display:inline-flex;gap:48px;padding:16px 0;animation:tick 32s linear infinite;font:500 15px Inter;color:#b9c4bc}
+.ticker div{display:inline-flex;gap:48px;padding:16px 0;animation:tick 32s linear infinite;font:500 15px Inter;color:#c4b9c6}
 .ticker span{flex:none}
 .ticker div span::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--coral);margin-right:14px;vertical-align:middle}
 @keyframes tick{to{transform:translateX(-50%)}}
@@ -81,6 +81,8 @@ nav a.cta{text-decoration:none;font-weight:600;font-size:15px;padding:8px 18px;b
 .head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px 40px;margin-bottom:48px}
 .head h2{font-size:clamp(34px,4.4vw,56px)}
 .head p{margin:0;color:var(--mute);max-width:30em}
+.dark .head p{color:#c4b9c6}
+.viz .note{display:block;padding:0 24px 16px;font-size:12px;color:#8a7e90}
 .label{font-size:14px;color:var(--coral);font-weight:600;margin-bottom:14px;display:flex;align-items:center;gap:10px}
 .label::before{content:"";width:22px;height:1.5px;background:currentColor}
 
@@ -100,28 +102,28 @@ nav a.cta{text-decoration:none;font-weight:600;font-size:15px;padding:8px 18px;b
 .step{display:flex;align-items:center;gap:16px;background:var(--forest2);border:1px solid #ffffff12;border-radius:16px;padding:16px 18px;position:relative;overflow:hidden}
 .step::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:100%;background:var(--coral);transform:scaleX(0);transform-origin:left}
 .step.on::after{animation:bar 2.4s linear forwards}
-.step.on{border-color:#ff6b3d55}
+.step.on{border-color:#5fe0b055}
 @keyframes bar{to{transform:scaleX(1)}}
 .step i{flex:none;width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:#ffffff10;color:var(--sand);font:600 15px "Inter Tight";font-style:normal;transition:background .3s,color .3s}
 .step.on i{background:var(--coral);color:var(--forest)}
 .step b{display:block;color:var(--sand)}
-.step span{font-size:14px;color:#9fb0a6}
+.step span{font-size:14px;color:#b3a7b8}
 
 .feat{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px 32px;align-items:center;padding:28px 32px;border-radius:22px;background:var(--card);border:1px solid var(--line);margin-bottom:28px}
 .feat h3{font-size:28px}
 .feat p{margin:6px 0 0;color:var(--mute);max-width:44em}
 .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
 .card{text-decoration:none;display:flex;flex-direction:column;gap:12px;perspective:800px}
-.card .th{aspect-ratio:9/14;border-radius:18px;overflow:hidden;background:var(--forest) center/cover no-repeat;position:relative;transition:transform .35s cubic-bezier(.2,.7,.1,1),box-shadow .35s;box-shadow:0 20px 40px -30px #13241e}
+.card .th{aspect-ratio:9/14;border-radius:18px;overflow:hidden;background:var(--forest) center/cover no-repeat;position:relative;transition:transform .35s cubic-bezier(.2,.7,.1,1),box-shadow .35s;box-shadow:0 20px 40px -30px #221828}
 .card .th::after{content:"▶";position:absolute;right:12px;bottom:12px;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--coral);color:var(--forest);font-size:13px;transform:scale(.6);opacity:0;transition:.3s}
-.card:hover .th{transform:translateY(-6px) rotate(-1.5deg);box-shadow:0 30px 50px -28px #13241e}
+.card:hover .th{transform:translateY(-6px) rotate(-1.5deg);box-shadow:0 30px 50px -28px #221828}
 .card:hover .th::after{transform:none;opacity:1}
 .card b{font-family:"Inter Tight";font-size:17px;line-height:1.3;font-weight:600}
 .card small{color:var(--mute);font-size:13px}
 
 .svc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
 .svc article{background:var(--forest2);border:1px solid #ffffff12;border-radius:22px;padding:30px;display:flex;flex-direction:column;gap:12px;transition:transform .3s,border-color .3s}
-.svc article:hover{transform:translateY(-6px);border-color:#ff6b3d66}
+.svc article:hover{transform:translateY(-6px);border-color:#5fe0b066}
 .svc svg{width:42px;height:42px;color:var(--coral)}
 .svc h3{font-size:22px;color:var(--sand)}
 .svc p{margin:0}
@@ -138,11 +140,45 @@ nav a.cta{text-decoration:none;font-weight:600;font-size:15px;padding:8px 18px;b
 .contact p{margin:22px auto 36px;font-size:18px}
 .contact .btns{justify-content:center}
 .social{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 30px;margin-top:40px;font-size:15px}
-.social a{text-decoration:none;color:#b9c4bc;padding:8px 0}
+.social a{text-decoration:none;color:#c4b9c6;padding:8px 0}
 .social a:hover{color:var(--coral)}
-footer{background:var(--forest);color:#7f9188;font-size:13px;padding:0 max(5vw,20px) 28px}
+footer{background:var(--forest);color:#8a7e90;font-size:13px;padding:0 max(5vw,20px) 28px}
 footer .wrap{border-top:1px solid #ffffff14;padding-top:22px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
 
+.pj{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(28px,5vw,72px);align-items:center;padding:clamp(28px,4vw,48px) 0}
+.pj+.pj{border-top:1px solid #ffffff14}
+.pj.flip .pj-t{order:2}
+.pj h3{font-size:clamp(28px,3.4vw,42px);margin-bottom:16px;color:var(--sand)}
+.pj p{font-size:17px;max-width:32em}
+.nums{display:flex;flex-wrap:wrap;gap:20px 44px;margin-top:26px}
+.nums b{display:block;font:700 clamp(34px,4vw,48px)/1 "Inter Tight",sans-serif;color:var(--coral);letter-spacing:-.02em}
+.nums span{font-size:14px;color:#b3a7b8}
+.chips2{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.chips2 span{font-size:13px;padding:5px 12px;border-radius:999px;border:1px solid #ffffff26;color:#d1c8d3}
+.viz{position:relative;border-radius:18px;background:var(--forest2);border:1px solid #ffffff14;overflow:hidden;box-shadow:0 40px 80px -40px #000}
+.viz .bar{display:flex;align-items:center;gap:7px;padding:12px 16px;border-bottom:1px solid #ffffff12;font:500 12px Inter;color:#9b8fa1}
+.viz .bar i{width:10px;height:10px;border-radius:50%;background:#ffffff22}
+.viz .bar span{margin-left:8px}
+.page{padding:22px 24px;min-height:300px;font:15px/1.9 Inter,sans-serif;color:#c4b9c6}
+.page p{margin:0 0 12px;font-size:15px}
+.cite{padding:1px 4px;border-radius:5px;transition:background .4s,color .4s;white-space:nowrap}
+.cite.ok{background:#5fe0b026;color:#e6fbf2}
+.cite.bad{background:#ff7a6b33;color:#ffb3a8;text-decoration:line-through;text-decoration-color:var(--warn)}
+.cite .tg{display:inline-block;margin-left:6px;font:600 11px Inter;padding:0 6px;border-radius:4px;vertical-align:2px;opacity:0;transform:scale(.7);transition:.3s}
+.cite.ok .tg{background:#5fe0b0;color:var(--forest);opacity:1;transform:none}
+.cite.bad .tg{background:var(--warn);color:var(--forest);opacity:1;transform:none}
+.scan{position:absolute;left:0;right:0;top:46px;height:60px;background:linear-gradient(180deg,transparent,#5fe0b022 70%,#5fe0b0);height:3px;box-shadow:0 0 24px 6px #5fe0b044;animation:scan 4.2s ease-in-out infinite}
+@keyframes scan{0%{top:46px;opacity:0}10%{opacity:1}90%{opacity:1}100%{top:calc(100% - 4px);opacity:0}}
+.out{padding:18px 20px;min-height:330px;font:13.5px/1.85 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#c4b9c6}
+.out div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.out .k{color:#5fe0b0}.out .c{color:var(--coral)}.out .m{color:#8a7e90}
+.out .pr{display:inline-block;width:110px;height:6px;border-radius:3px;background:#ffffff14;vertical-align:middle;margin:0 10px;overflow:hidden}
+.out .pr i{display:block;height:100%;background:var(--coral);width:0;transition:width .5s}
+.cur::after{content:"▍";color:var(--coral);animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+@media(max-width:860px){.pj{grid-template-columns:minmax(0,1fr)}.pj.flip .pj-t{order:0}}
+@media(max-width:600px){.cite{white-space:normal}.page{padding:18px}}
+@media(max-width:480px){.out .pr{width:60px}.out{font-size:12px}}
 @media(max-width:980px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.svc,.bg{grid-template-columns:minmax(0,1fr)}.bg{gap:28px}}
 @media(max-width:860px){.hero .wrap,.proj,.about{grid-template-columns:minmax(0,1fr)}.fig{max-width:460px;margin:0 auto}nav a.l{display:none}}
 @media(max-width:600px){.feat{grid-template-columns:minmax(0,1fr);padding:24px}.grid{gap:14px}.card b{font-size:15px}.facts{grid-template-columns:minmax(0,1fr)}}
@@ -153,7 +189,7 @@ footer .wrap{border-top:1px solid #ffffff14;padding-top:22px;display:flex;flex-w
 <nav id="nav"><div class="wrap">
  <a class="logo" href="#top">Anu Razin KT<i>.</i></a>
  <a class="l" href="#about">About</a>
- <a class="l" href="#project">Project</a>
+ <a class="l" href="#project">Projects</a>
  <a class="l" href="#side">Side work</a>
  <a class="l" href="#services">Services</a>
  <a class="cta" href="#contact">Contact</a>
@@ -162,10 +198,10 @@ footer .wrap{border-top:1px solid #ffffff14;padding-top:22px;display:flex;flex-w
 <header class="band hero" id="top"><div class="wrap">
  <div>
   <span class="eyebrow fade">Computer science student · Kerala, India</span>
-  <h1><span class="ln"><span>Anu Razin KT</span></span><span class="ln"><span>builds AI that teaches.</span></span></h1>
-  <p class="sub fade d1">I study computer science and build software that uses artificial intelligence to help people learn, and to help them question what AI tells them.</p>
+  <h1><span class="ln"><span>Anu Razin KT</span></span><span class="ln"><span>builds tools</span></span><span class="ln"><span>that check AI.</span></span></h1>
+  <p class="sub fade d1">I study computer science and build practical tools around AI: one that catches fake case citations in AI-drafted legal text, and one that lets creators make 3D explainer videos on their own PC.</p>
   <div class="btns fade d2">
-   <a class="btn p" href="#project">See my project <span class="ar">→</span></a>
+   <a class="btn p" href="#project">See my projects <span class="ar">→</span></a>
    <a class="btn o" href="#contact">Get in touch</a>
   </div>
  </div>
@@ -175,10 +211,10 @@ footer .wrap{border-top:1px solid #ffffff14;padding-top:22px;display:flex;flex-w
 </header>
 
 <section class="band" id="about"><div class="wrap about">
- <div class="rv"><span class="label">About</span><h2 style="font-size:clamp(34px,4.4vw,56px)">Learning, built in.</h2></div>
+ <div class="rv"><span class="label">About</span><h2 style="font-size:clamp(34px,4.4vw,56px)">AI you can check.</h2></div>
  <div class="rv">
-  <p class="big">I'm interested in how people learn with AI, and in how they can tell when an AI answer is wrong.</p>
-  <p>I work across machine learning, software and educational content. Alongside my studies I'm building the AI Fluency Engine, and I plan to start a degree in computer science and artificial intelligence in 2027.</p>
+  <p class="big">I'm interested in making AI output something people can check and trust, and in giving creators better tools.</p>
+  <p>I work across machine learning, software and educational content. Alongside my studies I'm building a citation checker for Indian court judgments and a 3D video toolkit for creators, and I plan to start a degree in computer science and artificial intelligence in 2027.</p>
   <div class="facts">
    <div><b>Computer Science</b><span>Field of study</span></div>
    <div><b>Applied AI</b><span>Area of focus</span></div>
@@ -187,18 +223,41 @@ footer .wrap{border-top:1px solid #ffffff14;padding-top:22px;display:flex;flex-w
  </div>
 </div></section>
 
-<section class="band dark" id="project"><div class="wrap proj">
- <div class="rv">
-  <span class="label">Current project</span>
-  <span class="pill">In development</span>
-  <h3>AI Fluency Engine</h3>
-  <p>An adaptive training system that teaches people to identify errors in AI-generated answers, with practice that adjusts to each learner's level.</p>
+<section class="band dark" id="project"><div class="wrap">
+ <div class="head rv">
+  <div><span class="label">Projects</span><h2 style="color:var(--sand)">What I'm building</h2></div>
+  <p>Two tools in active development, each solving a real problem for real users.</p>
  </div>
- <div class="steps rv" id="steps" aria-label="How the AI Fluency Engine works">
-  <div class="step"><i>1</i><div><b>Read an AI answer</b><span>Some contain subtle mistakes</span></div></div>
-  <div class="step"><i>2</i><div><b>Spot what's wrong</b><span>Flag the error and explain why</span></div></div>
-  <div class="step"><i>3</i><div><b>Get instant feedback</b><span>See what you caught and missed</span></div></div>
-  <div class="step"><i>4</i><div><b>Level adjusts</b><span>Harder cases as your skill grows</span></div></div>
+
+ <div class="pj rv">
+  <div class="pj-t">
+   <span class="pill">Early stage · Bombay HC prototype working</span>
+   <h3>High Court Citation Checker</h3>
+   <p>A free tool that flags fake or wrong Indian High Court case citations in legal text drafted with AI. Paste a draft and every citation is checked against real judgments, so invented cases are caught before they reach a court.</p>
+   <div class="nums">
+    <div><b data-to="17.8" data-dec="1" data-suf="M">0</b><span>public judgments indexed</span></div>
+    <div><b>1</b><span>High Court prototype live</span></div>
+   </div>
+  </div>
+  <div class="viz doc" aria-label="Animation: a legal draft being scanned, with citations marked verified or not found">
+   <div class="bar"><i></i><i></i><i></i><span>draft_petition.txt</span></div>
+   <div class="page" id="doc"></div>
+   <span class="note">Example draft for illustration</span>
+   <div class="scan"></div>
+  </div>
+ </div>
+
+ <div class="pj rv flip">
+  <div class="pj-t">
+   <span class="pill">In development</span>
+   <h3>3D Explainer Shorts Creator Bundle</h3>
+   <p>A Claude Code plugin with a one-click Windows installer that sets up a full 3D explainer studio: Blender with MCP, MPFB human models, free textures, Python, ffmpeg, Node and uv. It detects your GPU and configures rendering to match. I'm preparing it for release to other creators.</p>
+   <div class="chips2"><span>Claude Code plugin</span><span>Blender MCP</span><span>Windows installer</span><span>GPU auto-detect</span></div>
+  </div>
+  <div class="viz term" aria-label="Animation: an installer setting up each component and detecting the GPU">
+   <div class="bar"><i></i><i></i><i></i><span>setup.exe</span></div>
+   <div class="out" id="term"></div>
+  </div>
  </div>
 </div></section>
 
@@ -232,8 +291,8 @@ footer .wrap{border-top:1px solid #ffffff14;padding-top:22px;display:flex;flex-w
   </article>
   <article class="rv">
    <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2"><circle cx="20" cy="20" r="5"/><circle cx="8" cy="10" r="3"/><circle cx="32" cy="10" r="3"/><circle cx="8" cy="30" r="3"/><circle cx="32" cy="30" r="3"/><path d="M10.5 11.8l5.5 4.5M29.5 11.8l-5.5 4.5M10.5 28.2l5.5-4.5M29.5 28.2l-5.5-4.5"/></svg>
-   <h3>AI learning tools</h3>
-   <p>Software that applies AI to education, such as adaptive practice and feedback.</p>
+   <h3>AI tools and plugins</h3>
+   <p>Practical tools that check AI output or automate creative work, such as Claude Code plugins.</p>
   </article>
  </div>
 </div></section>
@@ -241,7 +300,7 @@ footer .wrap{border-top:1px solid #ffffff14;padding-top:22px;display:flex;flex-w
 <section class="band" id="background"><div class="wrap">
  <div class="head rv"><div><span class="label">Background</span><h2>Skills and education</h2></div></div>
  <div class="bg rv">
-  <div><h3>Technical</h3><ul><li>Python</li><li>SQL and MySQL</li><li>Data structures, networks, databases</li><li>Machine learning fundamentals</li></ul></div>
+  <div><h3>Technical</h3><ul><li>Python</li><li>SQL and MySQL</li><li>Data structures, networks, databases</li><li>Machine learning fundamentals</li><li>Claude Code plugins, Blender automation</li></ul></div>
   <div><h3>Creative</h3><ul><li>Animated explainers</li><li>Short-form storytelling</li><li>Research and scripting</li></ul></div>
   <div><h3>Education</h3><ul><li>Computer Science, CBSE Senior Secondary</li><li>Planned: degree in Computer Science and AI, from 2027</li></ul></div>
  </div>
@@ -269,7 +328,7 @@ footer .wrap{border-top:1px solid #ffffff14;padding-top:22px;display:flex;flex-w
  const onScroll=()=>nav.classList.toggle('s',scrollY>40);
  addEventListener('scroll',onScroll,{passive:true});onScroll();
 
- const T=['Python','Machine learning','AI literacy','Adaptive learning','SQL and MySQL','Data structures','Animated explainers','Research and scripting'];
+ const T=['Python','Legal AI','Citation verification','Claude Code plugins','Blender','ffmpeg','Machine learning','SQL and MySQL','3D explainers'];
  const row=T.map(t=>`<span>${esc(t)}</span>`).join('');
  document.getElementById('tick').innerHTML=row+row;
 
@@ -279,15 +338,36 @@ footer .wrap{border-top:1px solid #ffffff14;padding-top:22px;display:flex;flex-w
   ['E4O4uUJtZxM',"How Dogs Found Mines Metal Detectors Couldn't",'History'],
   ['gNezha9bMy0','What Happens Inside an Airbag When You Crash','Science']
  ];
- document.getElementById('grid').innerHTML=V.map((v,i)=>`<a class="card rv" style="transition-delay:${i*90}ms" href="https://www.youtube.com/shorts/${v[0]}" rel="noopener"><span class="th" style="background-image:url(https://i.ytimg.com/vi/${v[0]}/hqdefault.jpg),linear-gradient(160deg,#5d7a5f,#13241e)"></span><b>${esc(v[1])}</b><small>${esc(v[2])} · YouTube Short</small></a>`).join('');
+ document.getElementById('grid').innerHTML=V.map((v,i)=>`<a class="card rv" style="transition-delay:${i*90}ms" href="https://www.youtube.com/shorts/${v[0]}" rel="noopener"><span class="th" style="background-image:url(https://i.ytimg.com/vi/${v[0]}/hqdefault.jpg),linear-gradient(160deg,#7a6688,#221828)"></span><b>${esc(v[1])}</b><small>${esc(v[2])} · YouTube Short</small></a>`).join('');
 
  const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}},{threshold:.15});
  document.querySelectorAll('.rv').forEach(el=>io.observe(el));
 
- const steps=[...document.querySelectorAll('.step')];let si=-1,timer=0;
- const nextStep=()=>{steps.forEach(s=>s.classList.remove('on'));si=(si+1)%steps.length;void steps[si].offsetWidth;steps[si].classList.add('on')};
- const so=new IntersectionObserver(es=>{for(const e of es){if(e.isIntersecting&&!timer){nextStep();if(!reduce)timer=setInterval(nextStep,2400)}else if(!e.isIntersecting&&timer){clearInterval(timer);timer=0}}},{threshold:.3});
- so.observe(document.getElementById('steps'));
+
+ const doc=document.getElementById('doc');
+ doc.innerHTML=`<p>The petitioner relies on <span class="cite" data-v="ok">State of Maharashtra v. R. Patil, 2019 SCC OnLine Bom 1123<span class="tg">verified</span></span> for the principle that delay may be condoned.</p><p>Further support is found in <span class="cite" data-v="bad">Mehta v. Union of India, 2021 BomHC 4471<span class="tg">not found</span></span>, which the respondent cannot distinguish.</p><p>See also <span class="cite" data-v="ok">K. Desai v. State, 2017 SCC OnLine Bom 845<span class="tg">verified</span></span>.</p>`;
+ const cites=[...doc.querySelectorAll('.cite')];
+ let dstep=0;const docT=()=>{if(dstep<cites.length){cites[dstep].classList.add(cites[dstep].dataset.v);dstep++}else{cites.forEach(c=>c.classList.remove('ok','bad'));dstep=0}};
+ if(reduce)cites.forEach(c=>c.classList.add(c.dataset.v));
+
+ const term=document.getElementById('term');
+ const L=['Blender 4 + MCP server','MPFB human models','Free PBR textures','Python','ffmpeg','Node.js','uv'];
+ let tstep=0;
+ const tRender=()=>{
+  let h='<div class="m">&gt; 3D Explainer Studio setup</div><div>Detecting GPU… <span class="'+(tstep>0?'k':'m')+'">'+(tstep>0?'found, render settings matched':'…')+'</span></div>';
+  L.forEach((n,i)=>{const done=tstep>i+1,act=tstep===i+1;h+=`<div>${done?'<span class="k">✓</span>':act?'<span class="c">●</span>':'<span class="m">○</span>'} ${n}<span class="pr"><i style="width:${done?100:act?55:0}%"></i></span><span class="${done?'k':'m'}">${done?'ready':act?'installing':'queued'}</span></div>`});
+  h+=tstep>L.length?'<div class="k">All set. Open Claude Code to start your first Short.</div>':'<div class="cur"></div>';
+  term.innerHTML=h;
+ };
+ const termT=()=>{tstep=tstep>L.length?0:tstep+1;tRender()};
+ tstep=reduce?L.length+1:0;tRender();
+
+ const counters=[...document.querySelectorAll('[data-to]')];
+ const count=el=>{const to=+el.dataset.to,dec=+el.dataset.dec||0,suf=el.dataset.suf||'';if(reduce){el.textContent=to.toFixed(dec)+suf;return}const t0=performance.now();const f=t=>{const k=Math.min(1,(t-t0)/1600),e=1-(1-k)**3;el.textContent=(to*e).toFixed(dec)+suf;if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)};
+ let timers=[];
+ const po=new IntersectionObserver(es=>{for(const e of es){if(e.isIntersecting){counters.forEach(count);if(!reduce&&!timers.length)timers=[setInterval(docT,1300),setInterval(termT,900)]}else{timers.forEach(clearInterval);timers=[]}}},{threshold:.2});
+ po.observe(document.getElementById('project'));
+
 
  const s=document.getElementById('net');
  const layers=[[.18,.5,.82],[.1,.36,.64,.9],[.25,.5,.75],[.5]];
