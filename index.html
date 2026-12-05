@@ -64,9 +64,7 @@ nav a.cta{text-decoration:none;font-weight:600;font-size:15px;padding:8px 18px;b
 .btn:hover{transform:translateY(-2px)}
 .btn.o:hover{background:var(--sand);color:var(--forest);border-color:var(--sand)}
 .fig{position:relative;width:100%;max-width:580px;justify-self:end;aspect-ratio:1/1}
-.fig canvas{position:absolute;inset:0;width:100%;height:100%}
-.fig .tag3{position:absolute;left:6%;bottom:6%;font:500 12px Inter;color:#9b8fa1;display:flex;gap:14px}
-.fig .tag3 b{color:var(--coral);font-weight:500}
+.fig svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 @media(max-width:860px){.fig{justify-self:center;max-width:440px}}
 .ticker{margin-top:0;border-top:1px solid #ffffff1a;border-bottom:1px solid #ffffff1a;overflow:hidden;white-space:nowrap;position:relative}
 .ticker div{display:inline-flex;gap:48px;padding:16px 0;animation:tick 32s linear infinite;font:500 15px Inter;color:#c4b9c6}
@@ -239,7 +237,7 @@ footer .wrap{border-top:1px solid #ffffff14;padding-top:22px;display:flex;flex-w
    <a class="btn o" href="#contact">Get in touch</a>
   </div>
  </div>
- <div class="fig fade d3" role="img" aria-label="A low-poly 3D sphere slowly turning, revealed from wireframe to lit, shaded surface"><canvas id="cv"></canvas><div class="tag3" aria-hidden="true"><span>render</span><b id="rs">wireframe</b></div></div>
+ <div class="fig fade d3" role="img" aria-label="Anu Razin KT's initials at the centre, with icons for legal AI, 3D, video and code orbiting around them"><svg id="orbit"></svg></div>
 </div>
 <div class="wrap stage" aria-hidden="true">
  <div class="w w1"><svg viewBox="0 0 64 96" aria-hidden="true"><g class="lgA"><line x1="27" y1="60" x2="27" y2="84" stroke="#efe5d6" stroke-width="6" stroke-linecap="round"/></g><g class="lgB"><line x1="37" y1="60" x2="37" y2="84" stroke="#efe5d6" stroke-width="6" stroke-linecap="round"/></g><g class="bob">
@@ -448,46 +446,30 @@ footer .wrap{border-top:1px solid #ffffff14;padding-top:22px;display:flex;flex-w
  po.observe(document.getElementById('project'));
 
 
- const cv=document.getElementById('cv'),cx=cv.getContext('2d'),rs=document.getElementById('rs');
- // icosphere, one subdivision, gently faceted
- const gr=(1+Math.sqrt(5))/2;let VV=[[-1,gr,0],[1,gr,0],[-1,-gr,0],[1,-gr,0],[0,-1,gr],[0,1,gr],[0,-1,-gr],[0,1,-gr],[gr,0,-1],[gr,0,1],[-gr,0,-1],[-gr,0,1]];
- let FF=[[0,11,5],[0,5,1],[0,1,7],[0,7,10],[0,10,11],[1,5,9],[5,11,4],[11,10,2],[10,7,6],[7,1,8],[3,9,4],[3,4,2],[3,2,6],[3,6,8],[3,8,9],[4,9,5],[2,4,11],[6,2,10],[8,6,7],[9,8,1]];
- const nrm=v=>{const l=Math.hypot(...v);return v.map(c=>c/l)};VV=VV.map(nrm);
- {const cache={},mid=(a,b)=>{const k=a<b?a+'_'+b:b+'_'+a;if(cache[k]!=null)return cache[k];VV.push(nrm(VV[a].map((c,i)=>(c+VV[b][i])/2)));return cache[k]=VV.length-1};
-  const nf=[];for(const[a,b,c]of FF){const ab=mid(a,b),bc=mid(b,c),ca=mid(c,a);nf.push([a,ab,ca],[b,bc,ab],[c,ca,bc],[ab,bc,ca])}FF=nf}
- VV=VV.map((v,i)=>{const j=1+.025*Math.sin(i*12.9898)*Math.cos(i*4.1);return v.map(c=>c*j)});
- const LT=nrm([.5,-.55,.9]),RIM=[185,166,255],A=[34,24,40],B=[95,224,176],S=[239,229,214];
- const mix=(a,b,k)=>a.map((c,i)=>Math.round(c+(b[i]-c)*k));
- let W=0,H=0,dpr=1;
- const size=()=>{dpr=Math.min(2,devicePixelRatio||1);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0)};
- const cro=new ResizeObserver(()=>{size();render(T0)});cro.observe(cv);
- let T0=0;
- function render(time){
-  if(!W)return;const T=time/1000;cx.clearRect(0,0,W,H);
-  const ry=T*.25,rx=-.35+Math.sin(T*.4)*.08,R=Math.min(W,H)*.3,ox=W*.5,oy=H*.46+Math.sin(T*.8)*H*.012;
-  // reveal: sweep 0..1 up, hold, down
-  const cyc=(T%14)/14;let sw=cyc<.25?cyc/.25:cyc<.6?1:cyc<.85?1-(cyc-.6)/.25:0;sw=sw*sw*(3-2*sw);if(reduce)sw=1;
-  rs.textContent=sw>.98?'shaded':sw<.02?'wireframe':'shading…';
-  // ground
-  const g=cx.createRadialGradient(ox,H*.8,0,ox,H*.8,R*1.2);g.addColorStop(0,'rgba(0,0,0,.45)');g.addColorStop(1,'rgba(0,0,0,0)');
-  cx.fillStyle=g;cx.beginPath();cx.ellipse(ox,H*.8,R*1.2,R*.22,0,0,7);cx.fill();
-  cx.strokeStyle='rgba(255,255,255,.06)';cx.lineWidth=1;for(let i=1;i<=3;i++){cx.beginPath();cx.ellipse(ox,H*.8,R*.55*i,R*.1*i,0,0,7);cx.stroke()}
-  const glow=cx.createRadialGradient(ox,oy,R*.2,ox,oy,R*1.6);glow.addColorStop(0,'rgba(95,224,176,.10)');glow.addColorStop(1,'rgba(95,224,176,0)');cx.fillStyle=glow;cx.fillRect(0,0,W,H);
-  const cy_=Math.cos(ry),sy=Math.sin(ry),cxr=Math.cos(rx),sxr=Math.sin(rx);
-  const P=VV.map(([x,y,z])=>{let X=x*cy_+z*sy,Z=-x*sy+z*cy_;let Y=y*cxr-Z*sxr;Z=y*sxr+Z*cxr;const k=3.2/(3.2+Z);return[ox+X*R*k,oy-Y*R*k,Z,Y,X]});
-  const fs=FF.map(f=>{const[a,b,c]=f.map(i=>P[i]);const u=[b[4]-a[4],b[3]-a[3],b[2]-a[2]],v=[c[4]-a[4],c[3]-a[3],c[2]-a[2]];let n=nrm([u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0]]).map(c=>-c);const z=(a[2]+b[2]+c[2])/3,y=(a[3]+b[3]+c[3])/3;return{f,n,z,y}}).sort((p,q)=>q.z-p.z);
-  const lim=-1.15+sw*2.3;
-  for(const o of fs){const pts=o.f.map(i=>P[i]);if(o.n[2]>0.02)continue;
-   const shaded=o.y<lim;
-   cx.beginPath();cx.moveTo(pts[0][0],pts[0][1]);cx.lineTo(pts[1][0],pts[1][1]);cx.lineTo(pts[2][0],pts[2][1]);cx.closePath();
-   if(shaded){const d=Math.max(0,o.n[0]*LT[0]+o.n[1]*LT[1]-o.n[2]*LT[2]);let col=mix(A,B,.22+d*.78);const rim=Math.pow(1-Math.abs(o.n[2]),3)*Math.max(0,-o.n[0]);col=mix(col,RIM,rim*.55);const spec=Math.pow(d,24);col=mix(col,S,spec*.7);
-    cx.fillStyle=`rgb(${col})`;cx.fill();cx.strokeStyle='rgba(20,12,26,.35)';cx.lineWidth=.7;cx.stroke()}
-   else{cx.strokeStyle='rgba(95,224,176,.55)';cx.lineWidth=1;cx.stroke()}}
-  // sweep line
-  if(sw>.02&&sw<.98){const yy=oy-lim*R*.98;const lg=cx.createLinearGradient(ox-R*1.3,0,ox+R*1.3,0);lg.addColorStop(0,'rgba(95,224,176,0)');lg.addColorStop(.5,'rgba(95,224,176,.9)');lg.addColorStop(1,'rgba(95,224,176,0)');cx.strokeStyle=lg;cx.lineWidth=1.5;cx.beginPath();cx.moveTo(ox-R*1.3,yy);cx.lineTo(ox+R*1.3,yy);cx.stroke()}
- }
- const loop=t=>{T0=t;render(t);requestAnimationFrame(loop)};
- size();if(reduce)render(5000);else requestAnimationFrame(loop);
+ const os=document.getElementById('orbit');
+ const IC={
+  law:'<path d="M0-11v22M-9 11h18M-12-6h24M-8-6l-5 9h10zM8-6l-5 9h10z" fill="none" stroke="#221828" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>',
+  cube:'<path d="M0-11 10-5.5v11L0 11l-10-5.5v-11zM-10-5.5 0 0l10-5.5M0 0v11" fill="none" stroke="#221828" stroke-width="2" stroke-linejoin="round"/>',
+  play:'<rect x="-9" y="-11" width="18" height="22" rx="4" fill="none" stroke="#221828" stroke-width="2"/><path d="M-3.5-5 5 0-3.5 5z" fill="#221828"/>',
+  code:'<path d="M-5-7-12 0l7 7M5-7l7 7-7 7M2-10-2 10" fill="none" stroke="#221828" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>'
+ };
+ const SAT=[['law','Legal AI',0,.55,'#5fe0b0',0],['cube','3D',2.1,.55,'#b9a6ff',0],['play','Video',4.2,.55,'#efe5d6',0],['code','Code',1,.85,'#5fe0b0',1]];
+ const orbit=t=>{const W=os.clientWidth,H=os.clientHeight;if(!W)return;const cx=W/2,cy=H/2,R=W*.42;
+  const RG=[[R,R*.32,-.35],[R*.74,R*.26,.5]];
+  let rings=RG.map(([a,b,r])=>`<ellipse cx="${cx}" cy="${cy}" rx="${a}" ry="${b}" transform="rotate(${(r*57.3).toFixed(2)} ${cx} ${cy})" fill="none" stroke="#ffffff1f" stroke-width="1.2"/>`).join('');
+  let back='',front='';
+  SAT.forEach(([k,lab,ph,sp,col,ri])=>{const[a,b,r]=RG[ri];
+   const pos=ang=>{const x0=Math.cos(ang)*a,y0=Math.sin(ang)*b;return[cx+x0*Math.cos(r)-y0*Math.sin(r),cy+x0*Math.sin(r)+y0*Math.cos(r),Math.sin(ang)]};
+   const ang=ph+t*sp*.5;const[x,y,z]=pos(ang);const sc=.8+z*.24,op=Math.min(1,.5+z*.5+.3);
+   let trail='';for(let j=1;j<=6;j++){const[tx,ty,tz]=pos(ang-j*.07);trail+=`<circle cx="${tx.toFixed(1)}" cy="${ty.toFixed(1)}" r="${(3-j*.4)*sc}" fill="${col}" opacity="${((.5-j*.07)*op).toFixed(2)}"/>`}
+   const g=trail+`<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${sc.toFixed(3)})" opacity="${op.toFixed(2)}"><circle r="30" fill="${col}" opacity=".16"/><circle r="24" fill="${col}"/>${IC[k]}<text y="44" text-anchor="middle" font-family="Inter" font-weight="500" font-size="13" fill="#c4b9c6">${lab}</text></g>`;
+   if(z<0)back+=g;else front+=g});
+  const p=1+Math.sin(t*1.6)*.04,cr=W*.15;
+  const core=`<circle cx="${cx}" cy="${cy}" r="${cr*1.35*p}" fill="none" stroke="#5fe0b033" stroke-width="1"/><circle cx="${cx}" cy="${cy}" r="${cr*1.18}" fill="none" stroke="#5fe0b022" stroke-width="1" stroke-dasharray="2 6" transform="rotate(${(t*12)%360} ${cx} ${cy})"/><circle cx="${cx}" cy="${cy}" r="${cr}" fill="#2e2236" stroke="#5fe0b0" stroke-width="2.5"/><text x="${cx}" y="${cy+cr*.35}" text-anchor="middle" font-family="Inter Tight,Inter,sans-serif" font-weight="700" font-size="${cr*.95}" letter-spacing="-1" fill="#efe5d6">AR</text>`;
+  os.innerHTML=rings+back+core+front};
+ const oro=new ResizeObserver(()=>orbit(performance.now()/1000));oro.observe(os);
+ const oloop=t=>{orbit(t/1000);requestAnimationFrame(oloop)};
+ if(reduce)orbit(1.2);else requestAnimationFrame(oloop);
 }
 </script>
 </body>
