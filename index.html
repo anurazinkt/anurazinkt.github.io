@@ -258,6 +258,21 @@ h1,h2,h3{letter-spacing:-.035em}
 @media(max-width:860px){.ab-top{grid-template-columns:minmax(0,1fr)}.ab-areas{grid-template-columns:minmax(0,1fr)}.ab-areas article+article{border-left:0;border-top:1px solid var(--line)}.ab-facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(min-width:861px){.hero .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}.hero .fig{order:-1;justify-self:start}}
 @media(max-width:860px){.hero{padding-top:84px}.hero .wrap{gap:8px}.hero .fig{order:-1;width:min(88vw,380px);max-width:none;margin:-20px auto -64px;animation-delay:.1s}.hero .eyebrow{margin-bottom:14px}}
+
+.repos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.repo{display:flex;flex-direction:column;gap:14px;padding:24px;background:var(--forest2);border:1px solid #ffffff12;border-radius:4px;text-decoration:none;color:inherit;position:relative;overflow:hidden;transition:border-color .3s,transform .3s}
+.repo::after{content:"";position:absolute;inset:auto 0 0 0;height:2px;background:var(--coral);transform:scaleX(0);transform-origin:left;transition:transform .5s cubic-bezier(.2,.7,.1,1)}
+.repo:hover{border-color:#22d3ee55;transform:translateY(-4px)}.repo:hover::after{transform:scaleX(1)}
+.repo .rh{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.repo .rh>svg{width:16px;height:16px;color:#a8a8a2;flex:none}
+.repo .rh b{font:500 14px "JetBrains Mono",ui-monospace,monospace;color:#a8a8a2;word-break:break-all}.repo .rh em{font-style:normal;color:var(--sand);font-weight:600}
+.repo .st{margin-left:auto;display:inline-flex;align-items:center;gap:5px;font:500 11px "JetBrains Mono",monospace;text-transform:uppercase;letter-spacing:.05em;padding:3px 8px;border-radius:2px;border:1px solid #ffffff26;color:#bdbdb7}
+.repo .st svg{width:10px;height:10px}.repo .st.pub{border-color:var(--coral);color:var(--coral)}
+.repo p{margin:0;font-size:15.5px;color:#bdbdb7;flex:1}
+.repo .tg{display:flex;flex-wrap:wrap;gap:6px}.repo .tg span{font:500 11.5px "JetBrains Mono",monospace;padding:3px 8px;background:#ffffff0c;border-radius:2px;color:#d2d2cc}
+.repo .go{font-style:normal;font-weight:600;font-size:14px;color:var(--coral)}
+.gh-cta{margin-top:32px}.gh-cta .btn svg{width:18px;height:18px}
+@media(max-width:860px){.repos{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
@@ -285,6 +300,7 @@ h1,h2,h3{letter-spacing:-.035em}
  <a class="l" href="#about">About</a>
  <a class="l" href="#project">Projects</a>
  <a class="l" href="#side">Side work</a>
+ <a class="l" href="#code">Code</a>
  <a class="l" href="#services">Services</a>
  <a class="cta" href="#contact">Contact</a>
 </div></nav>
@@ -391,6 +407,15 @@ h1,h2,h3{letter-spacing:-.035em}
  <div class="grid" id="grid"></div>
 </div></section>
 
+<section class="band dark" id="code"><div class="wrap">
+ <div class="head rv"><div><span class="label">Code</span><h2>On GitHub</h2></div><p>Where my projects live while they're being built. Some stay private until they're ready to share.</p></div>
+ <div class="repos">
+  <article class="repo rv"><div class="rh"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5h1.75v-2h-8a1 1 0 0 0-.71 1.71.75.75 0 0 1-1.07 1.06A2.5 2.5 0 0 1 2 11.5zm10.5-1h-8a1 1 0 0 0-1 1v6.71A2.5 2.5 0 0 1 4.5 9h8zM5 12.25a.25.25 0 0 1 .25-.25h3.5a.25.25 0 0 1 .25.25v3.25a.25.25 0 0 1-.4.2l-1.45-1.09a.25.25 0 0 0-.3 0L5.4 15.7a.25.25 0 0 1-.4-.2z"/></svg><b>anurazinkt/<em>explainer-shorts-kit</em></b><span class="st pv"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M4 4a4 4 0 0 1 8 0v2h.25c.97 0 1.75.78 1.75 1.75v5.5c0 .97-.78 1.75-1.75 1.75h-8.5A1.75 1.75 0 0 1 2 13.25v-5.5C2 6.78 2.78 6 3.75 6H4zm6.5 2V4a2.5 2.5 0 0 0-5 0v2z"/></svg>Private for now</span></div><p>A Claude Code plugin and one-click Windows setup for making 3D explainer shorts in my own style.</p><div class="tg"><span>Claude Code</span><span>Blender</span><span>PowerShell</span></div></article>
+  <article class="repo rv"><div class="rh"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5h1.75v-2h-8a1 1 0 0 0-.71 1.71.75.75 0 0 1-1.07 1.06A2.5 2.5 0 0 1 2 11.5zm10.5-1h-8a1 1 0 0 0-1 1v6.71A2.5 2.5 0 0 1 4.5 9h8zM5 12.25a.25.25 0 0 1 .25-.25h3.5a.25.25 0 0 1 .25.25v3.25a.25.25 0 0 1-.4.2l-1.45-1.09a.25.25 0 0 0-.3 0L5.4 15.7a.25.25 0 0 1-.4-.2z"/></svg><b>anurazinkt/<em>ai-fluency-engine</em></b><span class="st pv"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M4 4a4 4 0 0 1 8 0v2h.25c.97 0 1.75.78 1.75 1.75v5.5c0 .97-.78 1.75-1.75 1.75h-8.5A1.75 1.75 0 0 1 2 13.25v-5.5C2 6.78 2.78 6 3.75 6H4zm6.5 2V4a2.5 2.5 0 0 0-5 0v2z"/></svg>Private for now</span></div><p>Research and tools for checking AI-generated answers, starting with the High Court citation checker.</p><div class="tg"><span>Python</span><span>Legal AI</span><span>Evaluation</span></div></article>
+  <a class="repo rv" href="https://github.com/anurazinkt/anurazinkt.github.io" target="_blank" rel="noopener"><div class="rh"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5h1.75v-2h-8a1 1 0 0 0-.71 1.71.75.75 0 0 1-1.07 1.06A2.5 2.5 0 0 1 2 11.5zm10.5-1h-8a1 1 0 0 0-1 1v6.71A2.5 2.5 0 0 1 4.5 9h8zM5 12.25a.25.25 0 0 1 .25-.25h3.5a.25.25 0 0 1 .25.25v3.25a.25.25 0 0 1-.4.2l-1.45-1.09a.25.25 0 0 0-.3 0L5.4 15.7a.25.25 0 0 1-.4-.2z"/></svg><b>anurazinkt/<em>anurazinkt.github.io</em></b><span class="st pub">Public</span></div><p>The source of this website: hand-written HTML, CSS and JavaScript, with a three.js robot.</p><div class="tg"><span>HTML</span><span>CSS</span><span>three.js</span></div><i class="go">View code →</i></a>
+ </div>
+ <div class="rv gh-cta"><a class="btn p" href="https://github.com/anurazinkt" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.72 1.22 1.88.87 2.34.66.07-.52.28-.87.51-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg> Follow on GitHub <span class="ar">→</span></a></div>
+</div></section>
 <section class="band dark" id="services"><div class="wrap">
  <div class="head rv">
   <div><span class="label">Services</span><h2 style="color:var(--sand)">How I can help</h2></div>
