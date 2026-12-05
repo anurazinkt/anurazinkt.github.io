@@ -29,6 +29,7 @@ a{color:inherit}
 .wrap{max-width:1200px;margin:0 auto}
 .band{padding:clamp(64px,9vw,128px) max(5vw,20px)}
 .dark{background:var(--forest);color:var(--sand)}
+.dark+.dark{border-top:1px solid #ffffff12}
 .dark .mute,.dark p{color:#c4b9c6}
 a:focus-visible{outline:2px solid var(--coral);outline-offset:3px;border-radius:6px}
 
@@ -273,7 +274,7 @@ footer .wrap{border-top:1px solid #ffffff14;padding-top:22px;display:flex;flex-w
  <div class="rv"><span class="label">About</span><h2 style="font-size:clamp(34px,4.4vw,56px)">AI you can check.</h2></div>
  <div class="rv">
   <p class="big">I'm interested in making AI output something people can check and trust, and in giving creators better tools.</p>
-  <p>I work across machine learning, software and educational content. Alongside my studies I'm building a citation checker for Indian court judgments and a 3D video toolkit for creators, and I plan to start a degree in computer science and artificial intelligence in 2027.</p>
+  <p>I build with AI tools and make educational videos. Alongside my studies I'm building a citation checker for Indian court judgments and a 3D video toolkit for creators, and I plan to start a degree in computer science and artificial intelligence in 2027.</p>
   <div class="facts">
    <div><b>Computer Science</b><span>Field of study</span></div>
    <div><b>Applied AI</b><span>Area of focus</span></div>
@@ -374,15 +375,6 @@ footer .wrap{border-top:1px solid #ffffff14;padding-top:22px;display:flex;flex-w
  </div>
 </div></section>
 
-<section class="band" id="background"><div class="wrap">
- <div class="head rv"><div><span class="label">Background</span><h2>Skills and education</h2></div></div>
- <div class="bg rv">
-  <div><h3>Technical</h3><ul><li>Python</li><li>SQL and MySQL</li><li>Data structures, networks, databases</li><li>Machine learning fundamentals</li><li>Claude Code plugins, Blender automation</li></ul></div>
-  <div><h3>Creative</h3><ul><li>Animated explainers</li><li>Short-form storytelling</li><li>Research and scripting</li></ul></div>
-  <div><h3>Education</h3><ul><li>Computer Science, CBSE Senior Secondary</li><li>Planned: degree in Computer Science and AI, from 2027</li></ul></div>
- </div>
-</div></section>
-
 <section class="band dark contact" id="contact"><div class="wrap rv">
  <span class="label" style="justify-content:center">Contact</span>
  <h2>Let's build something <em>worth learning from.</em></h2>
@@ -405,7 +397,7 @@ footer .wrap{border-top:1px solid #ffffff14;padding-top:22px;display:flex;flex-w
  const onScroll=()=>nav.classList.toggle('s',scrollY>40);
  addEventListener('scroll',onScroll,{passive:true});onScroll();
 
- const T=['Python','Legal AI','Citation verification','Claude Code plugins','Blender','ffmpeg','Machine learning','SQL and MySQL','3D explainers'];
+ const T=['Legal AI','Citation checking','3D explainer videos','Claude Code plugins','ODDLYX on YouTube','Building in public','Kerala, India'];
  const row=T.map(t=>`<span>${esc(t)}</span>`).join('');
  document.getElementById('tick').innerHTML=row+row;
 
