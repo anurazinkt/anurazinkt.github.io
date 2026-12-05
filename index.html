@@ -446,7 +446,7 @@ footer .wrap{border-top:1px solid #ffffff14;padding-top:22px;display:flex;flex-w
  }catch(e){}};
  let went=false;const go=()=>{if(went)return;went=true;hi.classList.add('go')};
  const hasGL=(()=>{try{const c=document.createElement('canvas');return !!(c.getContext('webgl2')||c.getContext('webgl'))}catch(e){return false}})();
- if(reduce){go()}else{setTimeout(go,2500);if(hasGL)load3d().then(()=>{start3d();setTimeout(go,150)}).catch(go);else go()}
+ setTimeout(go,400);if(!reduce&&hasGL)load3d().then(start3d).catch(()=>{})
 
  const nav=document.getElementById('nav');
  const onScroll=()=>nav.classList.toggle('s',scrollY>40);
