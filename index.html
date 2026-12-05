@@ -750,7 +750,7 @@ const close=()=>{p.hidden=true;b.classList.add('on');b.focus()};
 b.onclick=open;document.getElementById('askx').onclick=close;addEventListener('keydown',e=>{if(e.key==='Escape'&&!p.hidden)close()});
 f.onsubmit=e=>{e.preventDefault();ask(q.value);q.value=''};
 const hi=document.getElementById('hi');const show=()=>{if(p.hidden)b.classList.add('on')};
-if(hi){new MutationObserver(()=>{if(hi.classList.contains('gone'))show()}).observe(hi,{attributes:true});setTimeout(show,9000);
+if(hi){new MutationObserver(()=>{if(hi.classList.contains('gone'))show()}).observe(hi,{attributes:true});setTimeout(show,document.documentElement.classList.contains('ci-on')?12500:9000);
  const bot=document.getElementById('bot3');if(bot)bot.title='Ask me about Anu';}else show();
 window.askOpen=open;
 })()</script>
