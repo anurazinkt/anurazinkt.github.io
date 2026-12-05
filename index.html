@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anu Razin KT</title>
+<meta name="description" content="Anu Razin KT, computer science student from India working on applied AI.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, sure, a serious student who builds things; no hype.
+   IDEA: a page from a lab notebook: graph-paper ground, ink diagrams, margin notes.
+   PICTURE: a hand-inked neural network, signals travelling input to output.
+   COLOUR and TYPE: ice ground, deep ink, one hot pink accent; Space Grotesk + Inter.
+   LAYOUT: full-width ice hero with the network, then ink and white bands down to contact. */
+:root{color-scheme:light dark;
+ --bg:light-dark(#dff1f7,#06222e);--paper:light-dark(#ffffff,#0b2d3b);
+ --ink:light-dark(#06222e,#e4f3f8);--mute:light-dark(#3c5a66,#9fc0cc);
+ --line:light-dark(#b9dce8,#174556);--hot:#ff2e7e;--grid:light-dark(#c9e6ef,#0d3242)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;font-weight:600;line-height:1.05;text-wrap:balance;margin:0}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(40px,6vw,88px) max(5vw,16px)}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:4px 20px;padding:10px max(5vw,16px)}
+nav .me{font-family:"Space Grotesk";font-weight:600;text-decoration:none;margin-right:auto;font-size:18px;padding:10px 0}
+nav a.l{text-decoration:none;color:var(--mute);padding:10px 2px;font-size:15px}
+nav a.l:hover,nav a.l:focus-visible{color:var(--ink)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--hot);outline-offset:3px;border-radius:4px}
+
+.hero{background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:28px 28px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(40px,6.4vw,76px);letter-spacing:-.02em}
+.hero .role{font-size:clamp(18px,2vw,21px);color:var(--mute);margin:18px 0 26px;max-width:34em}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:999px;text-decoration:none;font-weight:600;border:2px solid var(--ink)}
+.btn.p{background:var(--ink);color:var(--bg)}
+.btn:hover{transform:translateY(-1px)}
+.fig{position:relative;aspect-ratio:6/5;background:var(--paper);border:1px solid var(--line);border-radius:18px;box-shadow:0 18px 40px -24px rgba(6,34,46,.45)}
+.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.fig .cap{position:absolute;left:18px;bottom:14px;font-size:13px;color:var(--mute)}
+.edge{stroke:var(--line);stroke-width:1.6}
+.node{fill:var(--paper);stroke:var(--ink);stroke-width:2.4}
+.node.on{fill:var(--hot);stroke:var(--hot)}
+.pulse{fill:var(--hot)}
+.lbl{font:500 13px Inter,sans-serif;fill:var(--mute)}
+
+.ink{background:var(--ink);color:var(--bg)}
+.ink .mute{color:color-mix(in srgb,var(--bg) 70%,var(--ink))}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:clamp(24px,5vw,72px)}
+h2{font-size:clamp(32px,4vw,46px)}
+.lead{font-size:19px;max-width:38em;margin:0 0 16px}
+p{max-width:40em}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:18px;margin-top:28px}
+.facts div{border-top:2px solid currentColor;padding-top:10px}
+.facts b{display:block;font-family:"Space Grotesk";font-size:20px}
+.fill{display:inline-block;font-size:13px;font-weight:600;color:var(--hot);border:1.5px dashed var(--hot);border-radius:6px;padding:0 6px;line-height:1.6;white-space:nowrap}
+
+.white{background:var(--paper)}
+.proj{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:24px;margin-top:32px}
+.card{border:1px solid var(--line);border-radius:16px;padding:26px;background:var(--bg);display:flex;flex-direction:column;gap:10px}
+.card h3{font-size:24px}
+.tag{font-size:13px;color:var(--mute)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:8px}
+.chips span{font-size:13px;border:1px solid var(--line);border-radius:999px;padding:3px 10px;background:var(--paper)}
+.card.ghost{background:transparent;border-style:dashed;justify-content:center;color:var(--mute)}
+
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:28px;margin-top:32px}
+.skills h3{font-size:20px;margin-bottom:10px}
+.skills ul{margin:0;padding:0;list-style:none}
+.skills li{padding:9px 0;border-bottom:1px solid var(--line)}
+
+.tl{margin-top:32px;border-left:2px solid var(--line);padding-left:24px;display:grid;gap:28px}
+.tl div{position:relative}
+.tl div::before{content:"";position:absolute;left:-32px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:2.5px solid var(--ink)}
+.tl div.now::before{background:var(--hot);border-color:var(--hot)}
+.tl .when{font-size:14px;color:var(--mute);white-space:nowrap}
+.tl h3{font-size:21px;margin:2px 0 6px}
+
+.contact h2{font-size:clamp(36px,5vw,58px)}
+.links{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px;margin-top:30px}
+.links a,.links div{display:block;text-decoration:none;border:1.5px solid color-mix(in srgb,var(--bg) 35%,transparent);border-radius:14px;padding:18px 20px;min-height:44px}
+.links small{display:block;font-size:13px;opacity:.75}
+.links b{font-family:"Space Grotesk";font-size:18px;overflow-wrap:anywhere}
+footer{font-size:13px;padding:22px max(5vw,16px);color:var(--mute)}
+
+@media(max-width:860px){.hero .wrap,.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){nav a.l{font-size:14px}.fig{aspect-ratio:1/1}}
+@media(prefers-reduced-motion:reduce){.pulse{display:none}html{scroll-behavior:auto}.btn:hover{transform:none}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+ <a class="me" href="#top">Anu Razin KT</a>
+ <a class="l" href="#about">About</a>
+ <a class="l" href="#projects">Projects</a>
+ <a class="l" href="#skills">Skills</a>
+ <a class="l" href="#journey">Journey</a>
+ <a class="l" href="#contact">Contact</a>
+</div></nav>
+
+<header class="band hero" id="top"><div class="wrap">
+ <div>
+  <h1>Anu Razin KT</h1>
+  <p class="role">Computer science student from India, building practical tools with artificial intelligence and preparing to study CS and AI at university.</p>
+  <div class="btns">
+   <a class="btn p" href="#projects">See my work</a>
+   <a class="btn" href="#contact">Get in touch</a>
+  </div>
+ </div>
+ <div class="fig" role="img" aria-label="A small neural network diagram with signals moving from inputs to an output">
+  <svg id="net"></svg>
+  <span class="cap">Notebook sketch: a three-layer network</span>
+ </div>
+</div></header>
+
+<section class="band ink" id="about"><div class="wrap two">
+ <h2>About me</h2>
+ <div>
+  <p class="lead">I am a Class 12 student in the CBSE Computer Science stream. I like turning ideas into working software, and I am most interested in how AI can help people learn and communicate better.</p>
+  <p class="mute">Outside the classroom I build my own projects, read about machine learning, and write down what I learn.</p>
+  <div class="facts">
+   <div><b>Class 12, CBSE</b><span class="mute">Computer Science</span></div>
+   <div><b>Applying 2027</b><span class="mute">Undergraduate CS / AI</span></div>
+   <div><b>Based in India</b><span class="mute">Areekode, Malappuram, Kerala</span></div>
+  </div>
+ </div>
+</div></section>
+
+<section class="band white" id="projects"><div class="wrap">
+ <h2>Projects</h2>
+ <div class="proj">
+  <article class="card">
+   <span class="tag">Early stage</span>
+   <h3>AI Fluency Engine</h3>
+   <p>An adaptive trainer that helps people get better at spotting mistakes in answers written by AI. It gives practice that adjusts to each learner.</p>
+   <div class="chips"><span>AI literacy</span><span>Adaptive learning</span></div>
+  </article>
+ </div>
+</div></section>
+
+<section class="band" id="skills"><div class="wrap">
+ <h2>Skills</h2>
+ <div class="skills">
+  <div><h3>Programming</h3><ul><li>Python</li><li>SQL and MySQL</li><li>Python to MySQL connectivity</li></ul></div>
+  <div><h3>Computer science</h3><ul><li>Data structures (stacks)</li><li>File handling: text, binary, CSV</li><li>Computer networks basics</li><li>Database design</li></ul></div>
+  <div><h3>Learning now</h3><ul><li>Machine learning foundations</li><li>Working with AI models and APIs</li><li>Git and GitHub</li></ul></div>
+ </div>
+</div></section>
+
+<section class="band white" id="journey"><div class="wrap two">
+ <h2>Journey</h2>
+ <div class="tl">
+  <div class="now"><span class="when">2026 to 2027</span><h3>Class 12, CBSE, Computer Science</h3><p>Noble Public School, Manjeri, Malappuram. Building the AI Fluency Engine alongside board exam preparation.</p></div>
+  <div><span class="when">2027</span><h3>Undergraduate study in CS and AI</h3><p>Applying for the Türkiye Scholarships programme to study computer science with a focus on artificial intelligence.</p></div>
+ </div>
+</div></section>
+
+<section class="band ink contact" id="contact"><div class="wrap">
+ <h2>Let's talk</h2>
+ <p class="lead mute">Open to conversations about AI, student research, and collaboration on learning tools.</p>
+ <div class="links">
+  <a href="mailto:anurazinkt@gmail.com"><small>Email</small><b>anurazinkt@gmail.com</b></a>
+  <a href="https://github.com/anurazinkt" rel="noopener"><small>GitHub</small><b>github.com/anurazinkt</b></a>
+  <a href="https://www.instagram.com/anu.rzin/" rel="noopener"><small>Instagram</small><b>@anu.rzin</b></a>
+ </div>
+</div></section>
+
+<footer><div class="wrap">© 2026 Anu Razin KT.</div></footer>
+
+<script>
+{
+ const s=document.getElementById('net');
+ const layers=[[0.2,0.5,0.8],[0.15,0.38,0.62,0.85],[0.3,0.7],[0.5]];
+ const names=['input','hidden','hidden','output'];
+ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ let pts=[],raf=0;
+ const draw=()=>{
+  const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;
+  const xs=layers.map((_,i)=>W*(0.14+i*0.24));
+  const nodes=layers.map((l,i)=>l.map(y=>({x:xs[i],y:H*(0.08+y*0.74)})));
+  const r=Math.max(9,Math.min(W,H)*0.03);
+  let e='',p=[];
+  for(let i=0;i<nodes.length-1;i++)for(const a of nodes[i])for(const b of nodes[i+1]){e+=`<line class="edge" x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}"/>`;p.push([a,b,i])}
+  const n=nodes.map((l,i)=>l.map((c,j)=>`<circle class="node${i===3||(i===1&&j===1)?' on':''}" cx="${c.x}" cy="${c.y}" r="${r}"/>`).join('')).join('');
+  const lb=W>380?xs.map((x,i)=>`<text class="lbl" x="${x}" y="${H*0.9}" text-anchor="middle">${names[i]}</text>`).join(''):'';
+  s.innerHTML=e+n+lb+'<g id="pz"></g>';
+  pts=p.filter((_,k)=>k%3===0).map((q,k)=>({q,t:(k*0.13)%1}));
+ };
+ const tick=()=>{
+  const g=document.getElementById('pz');
+  if(g){g.innerHTML=pts.map(o=>{o.t=(o.t+0.006)%1;const[a,b]=o.q;return `<circle class="pulse" r="3.5" cx="${a.x+(b.x-a.x)*o.t}" cy="${a.y+(b.y-a.y)*o.t}"/>`}).join('')}
+  raf=requestAnimationFrame(tick);
+ };
+ const ro=new ResizeObserver(draw);ro.observe(s);draw();
+ if(!reduce)tick();
+}
+</script>
+</body>
+</html>
