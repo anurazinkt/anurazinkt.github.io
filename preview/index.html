@@ -748,7 +748,7 @@ const close=()=>{p.hidden=true;b.classList.add('on');b.focus()};
 b.onclick=open;document.getElementById('askx').onclick=close;addEventListener('keydown',e=>{if(e.key==='Escape'&&!p.hidden)close()});
 f.onsubmit=e=>{e.preventDefault();ask(q.value);q.value=''};
 const hi=document.getElementById('hi');const show=()=>{if(p.hidden)b.classList.add('on')};
-if(hi){new MutationObserver(()=>{if(hi.classList.contains('gone'))show()}).observe(hi,{attributes:true});setTimeout(show,9000);
+if(hi){new MutationObserver(()=>{if(hi.classList.contains('gone'))show()}).observe(hi,{attributes:true});setTimeout(show,document.documentElement.classList.contains('ci-on')?12500:9000);
  const bot=document.getElementById('bot3');if(bot)bot.title='Ask me about Anu';}else show();
 window.askOpen=open;
 })()</script>
@@ -820,5 +820,6 @@ let vis=true;new IntersectionObserver(e=>{vis=e[0].isIntersecting}).observe(h);c
 const L=now=>{if(vis&&!document.hidden){sx+=(mx-sx)*.04;sy+=(my-sy)*.04;gl.uniform2f(ur,c.width,c.height);gl.uniform1f(ut,now/1000);gl.uniform2f(um,sx,sy);gl.drawArrays(gl.TRIANGLES,0,3)}requestAnimationFrame(L)};requestAnimationFrame(L);
 })()</script>
 
+<div id="tsw" style="position:fixed;left:12px;top:76px;z-index:95;display:flex;flex-wrap:wrap;gap:4px;align-items:center;padding:6px;border-radius:6px;background:#000c;backdrop-filter:blur(8px);font:600 13px Inter,sans-serif;color:#fff"><span style="padding:0 8px 0 6px;opacity:.75">Theme</span><a href="crimson.html" style="display:inline-flex;align-items:center;gap:6px;text-decoration:none;color:#fff;background:transparent;padding:6px 10px;border-radius:4px"><i style="width:10px;height:10px;border-radius:50%;background:#ef4444"></i>Crimson Noir</a><a href="emerald.html" style="display:inline-flex;align-items:center;gap:6px;text-decoration:none;color:#fff;background:transparent;padding:6px 10px;border-radius:4px"><i style="width:10px;height:10px;border-radius:50%;background:#34d399"></i>Emerald Noir</a><a href="gold.html" style="display:inline-flex;align-items:center;gap:6px;text-decoration:none;color:#fff;background:transparent;padding:6px 10px;border-radius:4px"><i style="width:10px;height:10px;border-radius:50%;background:#e3b341"></i>Black and Gold</a><a href="index.html" style="display:inline-flex;align-items:center;gap:6px;text-decoration:none;color:#000;background:#fff;border-radius:4px;padding:6px 10px"><i style="width:10px;height:10px;border-radius:50%;background:#22d3ee"></i>Cyan (current)</a></div>
 </body>
 </html>
