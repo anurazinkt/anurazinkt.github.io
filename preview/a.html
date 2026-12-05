@@ -231,6 +231,7 @@ h1,h2,h3{letter-spacing:-.015em;font-weight:500}.hero h1{font-weight:500;letter-
 .eyebrow,.label{letter-spacing:.14em;text-transform:uppercase;font-size:12px}
 .hero h1 .ln>span{background:linear-gradient(100deg,#f3ede2 30%,#d6b46a 50%,#f3ede2 70%) 0 0/250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:up .9s cubic-bezier(.2,.7,.1,1) both,sheen 6s ease-in-out 1.2s infinite}
 @keyframes sheen{0%{background-position:100% 0}60%,100%{background-position:-50% 0}}
+#bgfx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}.hero .wrap{z-index:1}
 </style>
 </head>
 <body>
@@ -607,5 +608,14 @@ h1,h2,h3{letter-spacing:-.015em;font-weight:500}.hero h1{font-weight:500;letter-
 }
 </script>
 <div id="tsw" style="position:fixed;left:12px;bottom:12px;z-index:30;display:flex;gap:4px;align-items:center;padding:6px;border-radius:999px;background:#000c;backdrop-filter:blur(8px);font:600 13px Inter,sans-serif;color:#fff;box-shadow:0 10px 30px -10px #000"><span style="padding:0 8px 0 6px;opacity:.75">Theme</span><a href="a.html" title="Midnight and Gold" style="text-decoration:none;color:#000;background:#fff;padding:6px 12px;border-radius:999px">A</a><a href="b.html" title="Graphite and Signal" style="text-decoration:none;color:#fff;background:transparent;padding:6px 12px;border-radius:999px">B</a><a href="c.html" title="Oxblood and Champagne" style="text-decoration:none;color:#fff;background:transparent;padding:6px 12px;border-radius:999px">C</a><a href="./" style="text-decoration:none;color:#fff;padding:6px 10px;opacity:.75">All</a></div>
+<script>(()=>{const h=document.querySelector('.hero');if(!h)return;const c=document.createElement('canvas');c.id='bgfx';c.setAttribute('aria-hidden','true');h.prepend(c);
+const x=c.getContext('2d');let W=0,H=0,D=1;const rs=()=>{D=Math.min(2,devicePixelRatio||1);W=h.clientWidth;H=h.clientHeight;c.width=W*D;c.height=H*D;x.setTransform(D,0,0,D,0,0)};rs();new ResizeObserver(rs).observe(h);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;let vis=true;new IntersectionObserver(e=>{vis=e[0].isIntersecting}).observe(h);
+let mx=.5,my=.5;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth;my=e.clientY/innerHeight},{passive:true});
+const draw=t=>{x.clearRect(0,0,W,H);const n=26;for(let i=0;i<n;i++){const k=i/n;x.beginPath();
+for(let px=-20;px<=W+20;px+=14){const u=px/W;const y=H*(.18+k*.8)+Math.sin(u*5.2+t*.35+k*3.1)*H*.05*(1+k)+Math.sin(u*11-t*.22+k*7)*H*.012+(my-.5)*30*k+Math.sin(u*2.3+t*.15)*H*.06;px<-10?x.moveTo(px,y):x.lineTo(px,y)}
+const a=.09+.17*Math.sin(k*Math.PI);x.strokeStyle=`rgba(214,180,106,${a.toFixed(3)})`;x.lineWidth=1;x.stroke()}
+const g=x.createRadialGradient(W*(.65+(mx-.5)*.1),H*.4,0,W*.65,H*.4,Math.max(W,H)*.6);g.addColorStop(0,'rgba(214,180,106,.07)');g.addColorStop(1,'rgba(214,180,106,0)');x.fillStyle=g;x.fillRect(0,0,W,H)};
+if(reduce){draw(8)}else{const L=t=>{if(vis&&!document.hidden)draw(t/1000);requestAnimationFrame(L)};requestAnimationFrame(L)}})()</script>
 </body>
 </html>

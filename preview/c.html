@@ -231,6 +231,7 @@ h1,h2,h3{letter-spacing:-.03em}
 .svc article,.feat,.viz{border-radius:28px}.card .th{border-radius:22px}
 .hero h1{font-size:clamp(44px,6.2vw,82px)}
 .btn.p{background:linear-gradient(135deg,#f0b58f,#e7cfa0);border:0}
+#bgfx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}.hero .wrap{z-index:1}.hero::after{display:none}
 </style>
 </head>
 <body>
@@ -607,5 +608,16 @@ h1,h2,h3{letter-spacing:-.03em}
 }
 </script>
 <div id="tsw" style="position:fixed;left:12px;bottom:12px;z-index:30;display:flex;gap:4px;align-items:center;padding:6px;border-radius:999px;background:#000c;backdrop-filter:blur(8px);font:600 13px Inter,sans-serif;color:#fff;box-shadow:0 10px 30px -10px #000"><span style="padding:0 8px 0 6px;opacity:.75">Theme</span><a href="a.html" title="Midnight and Gold" style="text-decoration:none;color:#fff;background:transparent;padding:6px 12px;border-radius:999px">A</a><a href="b.html" title="Graphite and Signal" style="text-decoration:none;color:#fff;background:transparent;padding:6px 12px;border-radius:999px">B</a><a href="c.html" title="Oxblood and Champagne" style="text-decoration:none;color:#000;background:#fff;padding:6px 12px;border-radius:999px">C</a><a href="./" style="text-decoration:none;color:#fff;padding:6px 10px;opacity:.75">All</a></div>
+<script>(()=>{const h=document.querySelector('.hero');if(!h)return;const c=document.createElement('canvas');c.id='bgfx';c.setAttribute('aria-hidden','true');h.prepend(c);
+const x=c.getContext('2d');let W=0,H=0,D=1;const rs=()=>{D=Math.min(2,devicePixelRatio||1);W=h.clientWidth;H=h.clientHeight;c.width=W*D;c.height=H*D;x.setTransform(D,0,0,D,0,0)};rs();new ResizeObserver(rs).observe(h);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;let vis=true;new IntersectionObserver(e=>{vis=e[0].isIntersecting}).observe(h);
+let mx=.5,my=.5;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth;my=e.clientY/innerHeight},{passive:true});
+const B=[[.75,.25,.55,'240,181,143',.3],[.2,.8,.5,'231,207,160',.12],[.55,.7,.45,'160,60,90',.35],[.9,.85,.4,'240,140,120',.14]];
+const gn=document.createElement('canvas');gn.width=gn.height=128;{const g=gn.getContext('2d'),d=g.createImageData(128,128);for(let i=0;i<d.data.length;i+=4){const v=Math.random()*255;d.data[i]=d.data[i+1]=d.data[i+2]=v;d.data[i+3]=10}g.putImageData(d,0,0)}
+const draw=t=>{x.clearRect(0,0,W,H);x.globalCompositeOperation='lighter';
+B.forEach(([bx,by,r,col,a],i)=>{const px=W*(bx+Math.sin(t*.13+i*2)*.12+(mx-.5)*.05),py=H*(by+Math.cos(t*.11+i*1.3)*.14),R=Math.max(W,H)*r*(1+Math.sin(t*.2+i)*.1);
+const g=x.createRadialGradient(px,py,0,px,py,R);g.addColorStop(0,`rgba(${col},${a})`);g.addColorStop(1,`rgba(${col},0)`);x.fillStyle=g;x.fillRect(0,0,W,H)});
+x.globalCompositeOperation='source-over';x.fillStyle=x.createPattern(gn,'repeat');x.fillRect(0,0,W,H)};
+if(reduce){draw(8)}else{const L=t=>{if(vis&&!document.hidden)draw(t/1000);requestAnimationFrame(L)};requestAnimationFrame(L)}})()</script>
 </body>
 </html>
