@@ -118,6 +118,19 @@ section{padding:clamp(72px,9vw,128px) 0}
 .short b{font-weight:500;line-height:1.35}.short small{font:500 13px var(--mono);color:var(--muted)}
 .headrow{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:clamp(40px,5vw,56px)}
 .headrow .head{margin:0}
+.hx{--hx-c:68px;--hx-e:320px;display:grid;gap:8px}
+.hx-row{position:relative;display:block;height:var(--hx-c);overflow:hidden;border-radius:2px;background:var(--ink);color:#fff;text-decoration:none;transition:height .62s cubic-bezier(.22,1.18,.36,1),opacity .3s ease}
+.hx-row img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 35%;transform:scale(1.06);opacity:.55;transition:transform .7s cubic-bezier(.22,1,.36,1),opacity .4s}
+.hx-row::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#00063de6 0,#00063d99 68px,#00063d33 100%)}
+.hx-text{position:absolute;left:24px;right:24px;top:0;z-index:1;display:flex;flex-wrap:wrap;align-items:center;column-gap:16px;padding:0}
+.hx-label{flex:1 1 0;min-width:0;height:var(--hx-c);display:flex;align-items:center;font:450 clamp(18px,1.8vw,24px)/1.2 var(--serif);letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.hx-label{display:block;line-height:var(--hx-c)}
+.hx-sub{flex:none;font:500 13px var(--mono);color:#c9cbe0}
+.hx-desc{flex-basis:100%;margin-top:-8px;font-size:16px;opacity:0;transform:translateX(-8px);transition:opacity .3s,transform .4s cubic-bezier(.22,1,.36,1)}
+.hx-row.open,.hx-row:hover,.hx-row:focus-visible{height:var(--hx-e)}
+.hx-row.open img,.hx-row:hover img,.hx-row:focus-visible img{transform:scale(1);opacity:1}
+.hx-row.open .hx-desc,.hx-row:hover .hx-desc,.hx-row:focus-visible .hx-desc{opacity:1;transform:none;transition-delay:.12s}
+.hx:hover .hx-row:not(:hover),.hx:has(.open) .hx-row:not(.open):not(:hover){opacity:.38}
+@media(prefers-reduced-motion:reduce){.hx-row,.hx-row img,.hx-desc{transition:none}}
 /* about */
 .facts{margin:0;border-radius:2px;padding:clamp(28px,4vw,48px);display:grid;gap:28px}.facts dt{font:500 13px var(--mono);color:var(--muted)}.facts dd{margin:6px 0 0;font:450 clamp(26px,2.6vw,34px)/1.1 var(--serif);letter-spacing:-.02em}
 .portrait{background:var(--pink);border-radius:2px;padding:clamp(24px,4vw,40px)}
@@ -274,11 +287,11 @@ footer .btn--s{color:#fff;border-color:#fff}footer .btn--s:hover{background:#fff
         <div class="head"><span class="label">Side work</span><h2 id="videos-h">ODDLYX</h2><p class="lead">My YouTube channel, run on the side: short animated explainers on science, engineering and history. Each one takes a real question and answers it visually in under a minute. I research, script and produce them.</p></div>
         <a class="btn btn--s" href="https://www.youtube.com/@oddlyxfr" rel="noopener">Visit channel</a>
       </div>
-      <div class="shorts">
-        <a class="short" href="https://www.youtube.com/shorts/22pfp-jAW30" rel="noopener"><span class="i"><img src="img/22pfp-jAW30.jpg" alt="" width="480" height="853" loading="lazy"></span><b>Why the Army Built a Bomb Full of Bats</b><small>History</small></a>
-        <a class="short" href="https://www.youtube.com/shorts/UAcq0FuxlIc" rel="noopener"><span class="i"><img src="img/UAcq0FuxlIc.jpg" alt="" width="480" height="853" loading="lazy"></span><b>What If a Roller Coaster Chain Snaps?</b><small>Engineering</small></a>
-        <a class="short" href="https://www.youtube.com/shorts/E4O4uUJtZxM" rel="noopener"><span class="i"><img src="img/E4O4uUJtZxM.jpg" alt="" width="480" height="853" loading="lazy"></span><b>How Dogs Found Mines Metal Detectors Couldn't</b><small>History</small></a>
-        <a class="short" href="https://www.youtube.com/shorts/gNezha9bMy0" rel="noopener"><span class="i"><img src="img/gNezha9bMy0.jpg" alt="" width="480" height="853" loading="lazy"></span><b>What Happens Inside an Airbag When You Crash</b><small>Science</small></a>
+      <div class="hx" data-hx>
+        <a class="hx-row" href="https://www.youtube.com/shorts/22pfp-jAW30" rel="noopener"><img src="img/22pfp-jAW30.jpg" alt="" width="480" height="853" loading="lazy"><span class="hx-text"><span class="hx-label">Why the Army Built a Bomb Full of Bats</span><span class="hx-sub">History</span><span class="hx-desc">Watch the Short on YouTube</span></span></a>
+        <a class="hx-row" href="https://www.youtube.com/shorts/UAcq0FuxlIc" rel="noopener"><img src="img/UAcq0FuxlIc.jpg" alt="" width="480" height="853" loading="lazy"><span class="hx-text"><span class="hx-label">What If a Roller Coaster Chain Snaps?</span><span class="hx-sub">Engineering</span><span class="hx-desc">Watch the Short on YouTube</span></span></a>
+        <a class="hx-row" href="https://www.youtube.com/shorts/E4O4uUJtZxM" rel="noopener"><img src="img/E4O4uUJtZxM.jpg" alt="" width="480" height="853" loading="lazy"><span class="hx-text"><span class="hx-label">How Dogs Found Mines Metal Detectors Couldn't</span><span class="hx-sub">History</span><span class="hx-desc">Watch the Short on YouTube</span></span></a>
+        <a class="hx-row" href="https://www.youtube.com/shorts/gNezha9bMy0" rel="noopener"><img src="img/gNezha9bMy0.jpg" alt="" width="480" height="853" loading="lazy"><span class="hx-text"><span class="hx-label">What Happens Inside an Airbag When You Crash</span><span class="hx-sub">Science</span><span class="hx-desc">Watch the Short on YouTube</span></span></a>
       </div>
     </div>
   </section>
@@ -376,5 +389,9 @@ const set=o=>{n.classList.toggle('open',o);b.setAttribute('aria-expanded',o);b.t
 b.addEventListener('click',()=>set(!n.classList.contains('open')));n.addEventListener('click',e=>{if(e.target.closest('ul a'))set(false)});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&n.classList.contains('open')){set(false);b.focus()}});
 matchMedia('(min-width:901px)').addEventListener('change',e=>{if(e.matches)set(false)});})()</script>
+<script>(()=>{document.querySelectorAll('[data-hx]').forEach(hx=>{const rows=[...hx.querySelectorAll('.hx-row')];
+/* touch: the first tap opens a row, the second follows its link */
+hx.addEventListener('click',e=>{const r=e.target.closest('.hx-row');if(!r||!matchMedia('(hover: none)').matches)return;if(!r.classList.contains('open')){e.preventDefault();rows.forEach(x=>x.classList.toggle('open',x===r))}});
+if(matchMedia('(hover: none)').matches&&rows[0])rows[0].classList.add('open');})})()</script>
 </body>
 </html>
