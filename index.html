@@ -146,6 +146,40 @@ section{padding:clamp(72px,9vw,128px) 0}
 /* services */
 .svc{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 .svc .card h3{font-size:26px}
+/* From Uiverse.io by jeremyssocial - https://uiverse.io/jeremyssocial/ugly-bullfrog-62
+   MIT License, Copyright (c) jeremyssocial (nr.bln)
+   Terminal loader, shown in the Ask chat while it finds an answer. Classes prefixed tl- */
+@keyframes tlBlink{50%{border-right-color:transparent}}
+@keyframes tlType{0%,10%{width:0}45%,55%{width:6.2em}90%,100%{width:0}}
+.tl-loader{border:.1em solid #333;background-color:#1a1a1a;color:#0f0;font-family:"Courier New",Courier,monospace;font-size:1em;padding:1.5em 1em;width:12em;box-shadow:0 4px 8px rgba(0,0,0,.2);border-radius:4px;position:relative;overflow:hidden;box-sizing:border-box;align-self:flex-start;flex:none}
+.tl-header{position:absolute;top:0;left:0;right:0;height:1.5em;background-color:#333;border-top-left-radius:4px;border-top-right-radius:4px;padding:0 .4em;box-sizing:border-box}
+.tl-controls{float:right}
+.tl-control{display:inline-block;width:.6em;height:.6em;margin-left:.4em;border-radius:50%;background-color:#777}
+.tl-control.tl-close{background-color:#e33}.tl-control.tl-minimize{background-color:#ee0}.tl-control.tl-maximize{background-color:#0b0}
+.tl-title{float:left;line-height:1.5em;color:#eee}
+.tl-text{display:inline-block;white-space:nowrap;overflow:hidden;border-right:.2em solid green;animation:tlType 4s steps(11) infinite,tlBlink .5s step-end infinite alternate;margin-top:1.5em;vertical-align:top}
+@media(prefers-reduced-motion:reduce){.tl-text{animation:none;width:6.2em}}
+/* From Uiverse.io by PriyanshuGupta28 - https://uiverse.io/PriyanshuGupta28/orange-newt-23
+   MIT License, Copyright (c) PriyanshuGupta28 (Priyanshu Gupta)
+   Stepper card, used for the Citation Checker's progress. */
+.stepper-box{background-color:white;border-radius:12px;padding:32px;width:auto;max-width:400px;box-sizing:border-box;box-shadow:0 4px 12px rgba(0,0,0,.05);list-style:none;margin:24px 0 0}
+.stepper-step{display:flex;margin-bottom:32px;position:relative}
+.stepper-step:last-child{margin-bottom:0}
+.stepper-line{position:absolute;left:19px;top:40px;bottom:-32px;width:2px;background-color:#e2e8f0;z-index:1}
+.stepper-step:last-child .stepper-line{display:none}
+.stepper-circle{width:40px;height:40px;flex:none;border-radius:50%;display:flex;align-items:center;justify-content:center;margin-right:16px;z-index:2;box-sizing:border-box;background:#fff}
+.stepper-completed .stepper-circle{background-color:#0f172a;color:white}
+.stepper-active .stepper-circle{border:2px solid #0f172a;color:#0f172a}
+.stepper-pending .stepper-circle{border:2px solid #e2e8f0;color:#94a3b8}
+.stepper-content{flex:1}
+.stepper-title{font-weight:600;margin-bottom:4px}
+.stepper-completed .stepper-title,.stepper-active .stepper-title{color:#0f172a}
+.stepper-pending .stepper-title{color:#64748b}
+.stepper-status{font-size:13px;display:inline-block;padding:2px 8px;border-radius:12px;margin-top:4px}
+.stepper-completed .stepper-status{background-color:#dcfce7;color:#166534}
+.stepper-active .stepper-status{background-color:#dbeafe;color:#1d4ed8}
+.stepper-pending .stepper-status{background-color:#f1f5f9;color:#64748b}
+.stepper-time{font-size:13px;color:#64748b;margin-top:4px;line-height:1.45}
 /* ask */
 .askp{display:flex;flex-direction:column;height:520px;border:1px solid var(--ink);border-radius:2px;background:#fff;overflow:hidden}
 .askp header{padding:20px 24px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
@@ -245,6 +279,23 @@ footer .btn--s{color:#fff;border-color:#fff}footer .btn--s:hover{background:#fff
           <p><b>The problem.</b> AI writing tools sometimes invent court cases that look real but don't exist, or get the case number or year wrong. If a fake case ends up in a court filing, it can embarrass the lawyer and mislead the court. Checking every citation by hand is slow.</p>
           <p><b>How it works.</b> You paste in your draft. The tool finds every case citation in the text. Each one is looked up in a database of 17.8 million public Indian court judgments. Citations that match a real judgment are marked verified. Ones that can't be found, or don't match, are flagged so you can fix them.</p>
           <p><b>Where it stands.</b> Early stage. A working prototype covers the Bombay High Court, and more High Courts come next.</p>
+          <!-- Stepper card from Uiverse.io by PriyanshuGupta28 - https://uiverse.io/PriyanshuGupta28/orange-newt-23 (MIT) -->
+          <ol class="stepper-box" aria-label="Citation Checker progress">
+            <li class="stepper-step stepper-completed">
+              <div class="stepper-circle"><svg viewBox="0 0 16 16" fill="currentColor" height="16" width="16" aria-hidden="true"><path d="M12.736 3.97a.733.733 0 0 1 1.047 0c.286.289.29.756.01 1.05L7.88 12.01a.733.733 0 0 1-1.065.02L3.217 8.384a.757.757 0 0 1 0-1.06.733.733 0 0 1 1.047 0l3.052 3.093 5.4-6.425z"></path></svg></div>
+              <div class="stepper-line"></div>
+              <div class="stepper-content"><div class="stepper-title">Judgments database</div><div class="stepper-status">Completed</div><div class="stepper-time">17.8 million public Indian court judgments</div></div>
+            </li>
+            <li class="stepper-step stepper-active" aria-current="step">
+              <div class="stepper-circle">2</div>
+              <div class="stepper-line"></div>
+              <div class="stepper-content"><div class="stepper-title">Bombay High Court prototype</div><div class="stepper-status">In Progress</div><div class="stepper-time">Working prototype, early stage</div></div>
+            </li>
+            <li class="stepper-step stepper-pending">
+              <div class="stepper-circle">3</div>
+              <div class="stepper-content"><div class="stepper-title">More High Courts</div><div class="stepper-status">Pending</div><div class="stepper-time">Coming next</div></div>
+            </li>
+          </ol>
         </article>
         <article>
           <h3>Explainer Shorts Bundle</h3>
@@ -383,7 +434,7 @@ const answer=q=>{const w=tok(q);let best=-1,bs=0;idx.forEach((s,i)=>{let sc=0;w.
 const log=document.getElementById('asklog'),f=document.getElementById('askf'),q=document.getElementById('askq'),ch=document.getElementById('askchips');
 const esc=t=>t.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const add=(h,c)=>{const d=document.createElement('div');d.className='m '+c;d.innerHTML=h;log.appendChild(d);log.scrollTop=log.scrollHeight;return d};
-const ask=t=>{t=t.trim();if(!t)return;add(esc(t),'u');const ty=add('<span class="typing">Thinking</span>','b');setTimeout(()=>{ty.innerHTML=answer(t);log.scrollTop=log.scrollHeight},450)};
+const ask=t=>{t=t.trim();if(!t)return;add(esc(t),'u');const ty=document.createElement('div');ty.className='tl-loader';ty.setAttribute('role','status');ty.innerHTML='<div class="tl-header"><div class="tl-title">Status</div><div class="tl-controls" aria-hidden="true"><div class="tl-control tl-close"></div><div class="tl-control tl-minimize"></div><div class="tl-control tl-maximize"></div></div></div><div class="tl-text">Loading...</div>';log.appendChild(ty);log.scrollTop=log.scrollHeight;setTimeout(()=>{ty.remove();add(answer(t),'b')},1600)};
 SUG.forEach(s=>{const x=document.createElement('button');x.type='button';x.textContent=s;x.onclick=()=>ask(s);ch.appendChild(x)});
 add("Hi, I'm Anu's site assistant. Ask about the projects, ODDLYX or how to get in touch.",'b');
 f.onsubmit=e=>{e.preventDefault();ask(q.value);q.value=''};
