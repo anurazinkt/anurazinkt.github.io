@@ -67,11 +67,12 @@ p{margin:0}
 /* sections */
 section{padding:clamp(72px,9vw,128px) 0}
 .head{display:grid;gap:16px;margin-bottom:clamp(40px,5vw,64px);max-width:760px}
-.hero{text-align:center;padding-top:clamp(64px,9vw,120px);padding-bottom:0}
+.hero{position:relative;isolation:isolate;text-align:center;padding-top:clamp(64px,9vw,120px);padding-bottom:0}
 .hero .label{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;background:var(--mint);color:var(--mint-ink)}
 .hero h1{margin:20px auto 0}
 .hero .lead{margin:24px auto 0;max-width:34em}
 .hero .btns{justify-content:center;margin-top:32px}
+.pliq{position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:0;transition:opacity 1.2s ease;-webkit-mask-image:linear-gradient(#000 60%,transparent);mask-image:linear-gradient(#000 60%,transparent)}.pliq.on{opacity:1}.pliq canvas{width:100%;height:100%;display:block}
 .hero-band{margin-top:clamp(56px,7vw,88px);display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 .tile{border-radius:2px;padding:28px;min-height:320px;display:flex;flex-direction:column;justify-content:space-between;gap:24px;text-align:left;text-decoration:none}
 .tile .tag{font:500 13px var(--mono)}
@@ -131,6 +132,8 @@ section{padding:clamp(72px,9vw,128px) 0}
 .hx-row.open .hx-desc,.hx-row:hover .hx-desc,.hx-row:focus-visible .hx-desc{opacity:1;transform:none;transition-delay:.12s}
 .hx:hover .hx-row:not(:hover),.hx:has(.open) .hx-row:not(.open):not(:hover){opacity:.38}
 @media(prefers-reduced-motion:reduce){.hx-row,.hx-row img,.hx-desc{transition:none}}
+.vamb{position:relative;isolation:isolate}.vamb video{position:relative;z-index:1;display:block;width:100%;border-radius:12px;background:#000}.vamb-glow{position:absolute;inset:0;width:100%;height:100%;z-index:0;border-radius:12px;transform:scale(1.08);pointer-events:none}
+@media(prefers-reduced-transparency:reduce){.vamb-glow{display:none}}
 /* about */
 .facts{margin:0;border-radius:2px;padding:clamp(28px,4vw,48px);display:grid;gap:28px}.facts dt{font:500 13px var(--mono);color:var(--muted)}.facts dd{margin:6px 0 0;font:450 clamp(26px,2.6vw,34px)/1.1 var(--serif);letter-spacing:-.02em}
 .portrait{background:var(--pink);border-radius:2px;padding:clamp(24px,4vw,40px)}
@@ -191,6 +194,7 @@ footer .btn--s{color:#fff;border-color:#fff}footer .btn--s:hover{background:#fff
 
 <main id="main">
   <section class="hero" id="top" aria-labelledby="hero-h">
+    <div class="pliq" data-pixel-liquid aria-hidden="true"></div>
     <div class="wrap">
       <span class="label"><span aria-hidden="true">●</span> Kerala, India</span>
       <h1 id="hero-h">Anu Razin KT</h1>
@@ -393,5 +397,6 @@ matchMedia('(min-width:901px)').addEventListener('change',e=>{if(e.matches)set(f
 /* touch: the first tap opens a row, the second follows its link */
 hx.addEventListener('click',e=>{const r=e.target.closest('.hx-row');if(!r||!matchMedia('(hover: none)').matches)return;if(!r.classList.contains('open')){e.preventDefault();rows.forEach(x=>x.classList.toggle('open',x===r))}});
 if(matchMedia('(hover: none)').matches&&rows[0])rows[0].classList.add('open');})})()</script>
+<script>addEventListener('load',()=>{if(!document.querySelector('[data-pixel-liquid]'))return;const a=document.createElement('script');a.src='js/three.min.js';a.onload=()=>{const b=document.createElement('script');b.src='js/pixel-liquid.js';document.body.appendChild(b)};document.body.appendChild(a)})</script>
 </body>
 </html>
