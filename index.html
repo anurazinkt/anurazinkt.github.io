@@ -1,9 +1,10 @@
 <!doctype html>
-<html lang="en" data-type="service" data-radius="soft" data-buttons="block" data-motion>
+<html lang="en">
 <head>
 
+
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Anu Razin KT | Computer Science Student, Kerala, India</title>
 <meta name="description" content="Anu Razin KT is a computer science student from Kerala, India, working across applied artificial intelligence, legal technology and 3D educational media.">
 <meta name="author" content="Anu Razin KT">
@@ -25,216 +26,217 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Anu Razin KT", "alternateName": "Anu Razin", "url": "https://anurazinkt.github.io/", "email": "mailto:anurazinkt@gmail.com", "jobTitle": "Computer science student", "knowsAbout": ["Applied artificial intelligence", "Legal technology", "3D educational media"], "description": "Computer science student from Kerala, India, working across applied artificial intelligence, legal technology and 3D educational media.", "address": {"@type": "PostalAddress", "addressRegion": "Kerala", "addressCountry": "IN"}, "sameAs": ["https://github.com/anurazinkt", "https://www.youtube.com/@oddlyxfr", "https://www.instagram.com/anu.rzin/"]}</script>
 
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400..600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,500&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="icon" href="img/profile.jpg">
-<meta name="theme-color" content="#e8e8e3">
-<meta name="site-kind" content="other">
-<meta name="page-type" content="service">
-<link rel="stylesheet" href="assets/system.css">
-<link rel="stylesheet" href="assets/ui/cards.css">
-<link rel="stylesheet" href="assets/motion/motion.css">
-<link rel="stylesheet" href="assets/layout/layout.css">
-<link rel="stylesheet" href="assets/ui/base.css">
-<link rel="stylesheet" href="assets/ui/doc/fragment.css">
-<link rel="stylesheet" href="assets/ui/checklist/fragment.css">
+<meta name="theme-color" content="#ffffff">
 <style>
-:root {
-  --p-bg: #e8e8e3; --p-surface: #dcdcd6; --p-ink: #181715; --p-muted: #5a5953;
-  --p-accent: #bfb21a; --p-accent-ink: #181715; --p-action: #181715; --p-action-ink: #e8e8e3;
-  --p-inv-bg: #181715; --p-inv-surface: #24231f; --p-inv-ink: #e8e8e3; --p-inv-muted: #a9a8a0;
-  --p-inv-accent: #bfb21a; --p-inv-accent-ink: #181715; --p-inv-action: #e8e8e3; --p-inv-action-ink: #181715;
-  --font-display: "Host Grotesk", system-ui, sans-serif; --font-text: "Host Grotesk", system-ui, sans-serif;
-  --display-weight: 500; --display-tracking: -0.035em; --display-tracking-xl: -0.04em; --ly-scale: 1;
-}
-/* page CSS: inside visuals only */
-#projects .mo-pc__visual--lit .ui { width: min(440px, 100%); }
-#projects .mo-pc__visual--lit .phone-shot { width: auto; height: 100%; max-height: 100%; aspect-ratio: auto; object-fit: contain; border-radius: 22px; border: 6px solid var(--p-ink); }
-.phones { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-5); max-width: 520px; justify-self: end; }
-.phones img { width: 100%; height: auto; border-radius: 28px; border: 8px solid var(--p-ink); }
-.phones img:last-child { margin-top: var(--s-8); }
-.shorts { margin-top: var(--s-7); }
-.short { display: grid; gap: var(--s-2); text-decoration: none; color: inherit; }
-.short__img { display: block; border-radius: var(--r-lg); overflow: hidden; aspect-ratio: 9 / 13; }
-.short__img img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .5s cubic-bezier(.16,1,.3,1); }
-.short:hover .short__img img { transform: scale(1.03); }
-.notes article { display: grid; gap: var(--s-4); align-content: start; }
-.notes p { margin: 0; font-size: var(--t-body); line-height: 1.6; }
-.rows .rows__name small { display: block; font-weight: 400; color: var(--muted); font-size: var(--t-body); margin-top: 2px; }
-.repos { list-style: none; margin: 0; padding: 0; border-top: 1px solid color-mix(in srgb, var(--p-ink) 14%, transparent); }
-.repos li { border-bottom: 1px solid color-mix(in srgb, var(--p-ink) 14%, transparent); }
-.repos a { display: flex; gap: var(--s-4); align-items: flex-start; padding: var(--s-5) 0; text-decoration: none; color: inherit; }
-.repos a:hover b { text-decoration: underline; text-underline-offset: 3px; }
-.repos .gh { width: 24px; height: 24px; flex: none; fill: var(--p-ink); margin-top: 2px; }
-.repos b { display: block; font-weight: 600; }
-.repos small { display: block; color: var(--muted); font-size: var(--t-body); line-height: 1.5; margin-top: 2px; }
-.askp { display: flex; flex-direction: column; height: min(560px, 70svh); border: 1px solid color-mix(in srgb, var(--p-ink) 14%, transparent); border-radius: var(--r-lg); background: var(--p-surface); overflow: hidden; }
-.askp header { padding: var(--s-5); border-bottom: 1px solid color-mix(in srgb, var(--p-ink) 14%, transparent); }
-.askp header b { display: block; font-weight: 600; font-size: var(--t-card); }
-.askp header small { color: var(--muted); font-size: 14px; }
-.asklog { flex: 1; overflow-y: auto; padding: var(--s-5); display: flex; flex-direction: column; gap: var(--s-3); }
-.asklog .m { max-width: 88%; padding: 10px 14px; border-radius: var(--r-md); line-height: 1.5; }
-.asklog .b { background: var(--p-bg); align-self: flex-start; }
-.asklog .u { background: var(--p-ink); color: var(--p-bg); align-self: flex-end; }
-.asklog .m a { color: inherit; text-underline-offset: 3px; }
-.askchips { display: flex; flex-wrap: wrap; gap: var(--s-2); padding: 0 var(--s-5) var(--s-3); }
-.askchips button { min-height: 44px; padding: 0 14px; border: 1px solid color-mix(in srgb, var(--p-ink) 25%, transparent); border-radius: var(--r-btn); background: transparent; color: var(--p-ink); font: inherit; font-size: 14px; cursor: pointer; }
-.askchips button:hover { border-color: var(--p-ink); }
-.askf { display: flex; gap: var(--s-3); padding: var(--s-4); border-top: 1px solid color-mix(in srgb, var(--p-ink) 14%, transparent); }
-.askf input { flex: 1; min-width: 0; height: 44px; padding: 0 14px; border: 1px solid color-mix(in srgb, var(--p-ink) 25%, transparent); border-radius: var(--r-sm); background: var(--p-bg); color: var(--p-ink); font: inherit; }
-.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-@media (max-width: 639px) {
-  #projects .mo-pc__visual--lit { aspect-ratio: auto; min-height: 0; }
-  #projects .mo-pc__visual--lit .phone-shot { height: 360px; }
-  .shorts { grid-template-columns: 1fr 1fr; }
-  .shorts .short { grid-column: auto; }
-  .askp { height: 640px; }
-}
-::selection { background: var(--p-accent); color: var(--p-ink); }
+:root{--ink:#00063d;--ink-2:#0011a7;--muted:#4a4e6e;--line:#00063d24;--bg:#fff;--soft:#f2f2f3;--act:#d42d17;--act-h:#801a10;
+--mint:#e6ffd9;--mint-ink:#103a00;--sky:#ceebff;--butter:#fffdd9;--pink:#ffe8e2;--pink-ink:#5a003c;
+--serif:"Source Serif 4",Georgia,serif;--sans:Inter,Arial,sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace;--wrap:1280px;--gut:clamp(20px,5vw,80px)}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:80px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:450 17px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+::selection{background:var(--pink);color:var(--ink)}
+a{color:inherit}img{max-width:100%;display:block}
+h1,h2,h3{font-family:var(--serif);font-weight:450;margin:0;text-wrap:balance}
+h1{font-size:clamp(48px,7vw,88px);line-height:1;letter-spacing:-.03em}
+h2{font-size:clamp(34px,4.4vw,54px);line-height:1.05;letter-spacing:-.03em}
+h3{font-size:clamp(22px,2vw,28px);line-height:1.1;letter-spacing:-.02em}
+p{margin:0}
+.wrap{max-width:calc(var(--wrap) + 2*var(--gut));margin:0 auto;padding:0 var(--gut)}
+.label{font:500 13px/1.4 var(--mono);text-transform:none;letter-spacing:0;color:var(--muted)}
+.lead{font-size:clamp(18px,1.6vw,21px);line-height:1.5;color:var(--muted);max-width:40em}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:12px 24px;border-radius:4px;border:1px solid var(--ink);font:500 16px/1.2 var(--sans);text-decoration:none;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.btn--p{background:var(--act);border-color:var(--act);color:#fff}.btn--p:hover{background:var(--act-h);border-color:var(--act-h)}
+.btn--s{background:transparent;color:var(--ink)}.btn--s:hover{background:var(--ink);color:#fff}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.link{font-weight:500;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}.link:hover{color:var(--ink-2)}
+:focus-visible{outline:2px solid var(--ink-2);outline-offset:3px}
+.skip{position:fixed;left:16px;top:-80px;z-index:50;background:var(--ink);color:#fff;padding:12px 16px;min-height:44px;border-radius:4px;text-decoration:none}.skip:focus{top:12px}
+/* nav */
+.nav{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:24px;height:68px}
+.logo{font:500 22px/1 var(--serif);letter-spacing:-.02em;text-decoration:none;margin-right:auto;display:flex;align-items:center;gap:10px}
+.logo i{width:10px;height:10px;border-radius:50%;background:var(--act)}
+.nav ul{display:flex;gap:4px;list-style:none;margin:0;padding:0}
+.nav ul a{display:block;padding:10px 12px;text-decoration:none;font-size:16px;border-radius:4px}.nav ul a:hover{background:var(--soft)}
+.menu{display:none;min-height:44px;padding:0 16px;border:1px solid var(--ink);border-radius:4px;background:#fff;color:var(--ink);font:500 15px var(--sans)}
+@media(max-width:900px){.nav ul{display:none}.menu{display:inline-flex;align-items:center}.nav .btn{padding:10px 16px;min-height:44px}
+ .nav.open ul{display:flex;flex-direction:column;position:fixed;inset:68px 0 0;background:#fff;padding:16px var(--gut);gap:0;overflow:auto}
+ .nav.open ul a{font:450 28px/1.2 var(--serif);padding:16px 0;border-bottom:1px solid var(--line);border-radius:0}}
+/* sections */
+section{padding:clamp(72px,9vw,128px) 0}
+.head{display:grid;gap:16px;margin-bottom:clamp(40px,5vw,64px);max-width:760px}
+.hero{text-align:center;padding-top:clamp(64px,9vw,120px);padding-bottom:0}
+.hero .label{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;background:var(--mint);color:var(--mint-ink)}
+.hero h1{margin:20px auto 0}
+.hero .lead{margin:24px auto 0;max-width:34em}
+.hero .btns{justify-content:center;margin-top:32px}
+.hero-band{margin-top:clamp(56px,7vw,88px);display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.tile{border-radius:2px;padding:28px;min-height:320px;display:flex;flex-direction:column;justify-content:space-between;gap:24px;text-align:left;text-decoration:none}
+.tile .tag{font:500 13px var(--mono)}
+.tile .tt{font:450 26px/1.15 var(--serif);letter-spacing:-.02em}
+.t-mint{background:var(--mint)}.t-sky{background:var(--sky)}.t-butter{background:var(--butter)}.t-pink{background:var(--pink)}.t-soft{background:var(--soft)}
+.photo-tile{padding:0;overflow:hidden;background:var(--sky)}.photo-tile img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+/* project cards */
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{border-radius:2px;padding:32px;display:flex;flex-direction:column;gap:16px}
+.card p{color:var(--ink)}
+.card .vis{margin-top:auto;background:#fff;border-radius:2px;padding:18px;min-height:220px;display:flex;align-items:center;justify-content:center}
+.pill{display:inline-block;font:500 13px var(--mono);padding:4px 10px;border-radius:999px;background:#ffffffb3;align-self:flex-start}
+/* doc mock */
+.doc{width:100%;font-size:14px;line-height:1.55}
+.doc b{display:block;font:500 12px var(--mono);color:var(--muted);margin-bottom:8px}
+.doc mark{background:none;border-bottom:2px solid}
+.doc .ok{border-color:#2b8a00}.doc .no{border-color:var(--act)}
+.doc .flags{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.doc .flags span{font:500 12px var(--mono);padding:3px 8px;border-radius:999px}
+.doc .f1{background:var(--mint);color:var(--mint-ink)}.doc .f2{background:var(--pink);color:var(--pink-ink)}
+.checks{list-style:none;margin:0;padding:0;width:100%;font-size:14px}
+.checks li{display:flex;align-items:center;gap:10px;padding:6px 0;border-bottom:1px solid var(--line)}
+.checks li::before{content:"";width:16px;height:16px;border-radius:2px;border:1.5px solid var(--ink);flex:none}
+.checks li.d::before{background:var(--ink) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m4 8.3 2.6 2.6L12 5.5' fill='none' stroke='white' stroke-width='2'/%3E%3C/svg%3E") center/12px no-repeat}
+.checks .h{font:500 12px var(--mono);color:var(--muted);border:0}.checks .h::before{display:none}
+.phone{height:240px;width:auto;border-radius:18px;border:5px solid var(--ink)}
+/* notes */
+.notes{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(24px,3vw,48px)}
+.notes article{display:grid;gap:14px;align-content:start;border-top:1px solid var(--ink);padding-top:20px}
+.notes p{font-size:16px;line-height:1.6}
+.notes b{font-weight:600}
+/* split */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,5vw,80px);align-items:center}
+.rows{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.rows li{padding:16px 0;border-bottom:1px solid var(--line)}
+.rows b{display:block;font-weight:500}.rows span{color:var(--muted);font-size:16px}
+.phones{background:var(--butter);border-radius:2px;padding:clamp(24px,4vw,48px);display:flex;justify-content:center;gap:clamp(12px,2vw,24px)}
+.phones img{width:min(44%,230px);height:auto;border-radius:24px;border:6px solid var(--ink)}.phones img:last-child{margin-top:48px}
+/* videos */
+.shorts{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.short{text-decoration:none;display:grid;gap:10px}
+.short span.i{display:block;overflow:hidden;border-radius:2px;aspect-ratio:9/13}
+.short img{width:100%;height:100%;object-fit:cover;transition:transform .5s}.short:hover img{transform:scale(1.03)}
+.short b{font-weight:500;line-height:1.35}.short small{font:500 13px var(--mono);color:var(--muted)}
+.headrow{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:clamp(40px,5vw,56px)}
+.headrow .head{margin:0}
+/* about */
+.facts{margin:0;border-radius:2px;padding:clamp(28px,4vw,48px);display:grid;gap:28px}.facts dt{font:500 13px var(--mono);color:var(--muted)}.facts dd{margin:6px 0 0;font:450 clamp(26px,2.6vw,34px)/1.1 var(--serif);letter-spacing:-.02em}
+.portrait{background:var(--pink);border-radius:2px;padding:clamp(24px,4vw,40px)}
+.portrait img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:2px}
+.repos{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.repos a{display:flex;flex-direction:column;gap:8px;height:100%;padding:24px;border:1px solid var(--ink);border-radius:2px;text-decoration:none;transition:background .2s}
+.repos a:hover{background:var(--soft)}
+.repos svg{width:22px;height:22px;fill:var(--ink)}
+.repos b{font-weight:600}.repos span{font-size:15.5px;color:var(--muted);line-height:1.5}
+/* services */
+.svc{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.svc .card h3{font-size:26px}
+/* ask */
+.askp{display:flex;flex-direction:column;height:520px;border:1px solid var(--ink);border-radius:2px;background:#fff;overflow:hidden}
+.askp header{padding:20px 24px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.askp header b{font:450 24px var(--serif)}.askp header small{font:500 13px var(--mono);color:var(--muted)}
+.asklog{flex:1;overflow-y:auto;padding:20px 24px;display:flex;flex-direction:column;gap:10px}
+.asklog .m{max-width:85%;padding:10px 14px;border-radius:2px;font-size:16px;line-height:1.5}
+.asklog .b{background:var(--sky);align-self:flex-start}.asklog .u{background:var(--ink);color:#fff;align-self:flex-end}
+.asklog .m a{color:inherit}
+.askchips{display:flex;flex-wrap:wrap;gap:8px;padding:0 24px 12px}
+.askchips button{min-height:40px;padding:0 14px;border:1px solid var(--line);border-radius:999px;background:var(--soft);color:var(--ink);font:500 14px var(--sans);cursor:pointer}.askchips button:hover{border-color:var(--ink)}
+.askf{display:flex;gap:10px;padding:14px 24px;border-top:1px solid var(--line)}
+.askf input{flex:1;min-width:0;height:48px;padding:0 14px;border:1px solid var(--ink);border-radius:4px;font:inherit;font-size:16px;color:var(--ink)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+/* footer */
+footer{background:var(--ink);color:#fff;padding:clamp(72px,9vw,120px) 0 32px}
+footer h2{font-size:clamp(40px,5.5vw,72px);max-width:12em}
+footer .lead{color:#c9cbe0;margin-top:20px}
+footer .btns{margin-top:32px}
+footer .btn--s{color:#fff;border-color:#fff}footer .btn--s:hover{background:#fff;color:var(--ink)}
+.fcols{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:32px;margin-top:clamp(64px,8vw,104px);padding-top:32px;border-top:1px solid #ffffff33}
+.fcols h3{font:500 13px var(--mono);color:#c9cbe0;margin-bottom:12px}
+.fcols ul{list-style:none;margin:0;padding:0}.fcols li a{display:inline-flex;min-height:40px;align-items:center;text-decoration:none;color:#fff}.fcols li a:hover{text-decoration:underline}
+.fcols .logo{color:#fff}
+.legal{margin-top:40px;font:500 13px var(--mono);color:#c9cbe0}
+.logo,.nav .btn{white-space:nowrap}
+@media(max-width:440px){.nav .wrap{gap:8px}.logo{font-size:19px;gap:8px}.nav .btn,.menu{padding:0 12px;font-size:15px}}
+@media(max-width:900px){.hero-band,.cards,.notes,.svc{grid-template-columns:1fr}.split{grid-template-columns:1fr}.shorts{grid-template-columns:1fr 1fr}.repos{grid-template-columns:1fr}.fcols{grid-template-columns:1fr 1fr}.tile{min-height:220px}.photo-tile{min-height:360px}}
 </style>
-<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
-<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
-<link rel="modulepreload" href="assets/moments/moments.js"><link rel="modulepreload" href="assets/moments/lib.js"><link rel="modulepreload" href="assets/moments/pinned-chapters/moment.js">
 </head>
 <body>
-<!-- type: service (a person is hired: explainer videos, educational content, AI tools)
-     deal: hero split, nav mega, close type (close-photo dealt, no second photograph, dealt again), footer columns
-     (footer-visit dealt, no door, dealt again), rhythm surface-pairs, buttons block, mark dots
-     palette: paper-grey-brass "Newsprint and brass" (warm paper grey, near-black type, brass for one small detail),
-     type: host (Host Grotesk)
-     moment: pinned-chapters in #projects -->
-<header class="nav">
-  <div class="wrap nav__bar">
-    <a class="skip-link" href="#top">Skip to content</a>
-    <a class="nav__logo" href="#top"><span class="mark" data-mark="dots" aria-hidden="true"></span>Anu Razin KT</a>
-    <nav class="nav__links" aria-label="Main">
-      <div class="nav__item">
-        <a class="nav__link" href="#projects">Projects <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-        <div class="nav__menu">
-          <div class="wrap grid">
-            <div class="menu-col span-3">
-              <p class="t-label">Building</p>
-              <a href="#projects">High Court Citation Checker<span>Flags fake case citations</span></a>
-              <a href="#projects">3D Explainer Shorts Bundle<span>A 3D studio in one installer</span></a>
-              <a href="#crux">Crux<span>CBSE Class 12 exam mentor</span></a>
-            </div>
-            <div class="menu-col span-3">
-              <p class="t-label">More</p>
-              <a href="#notes">How each project works<span>The problem and where it stands</span></a>
-              <a href="#videos">ODDLYX<span>Short animated explainers</span></a>
-              <a href="#about">Code on GitHub<span>Four public repositories</span></a>
-            </div>
-            <a class="menu-card span-3 start-10" href="#crux">
-              <div class="panel"><img class="frame__img" src="img/crux-syllabus.jpg" alt="Crux on a phone, showing the syllabus screen" loading="lazy"></div>
-              <span class="t-card">Crux is free</span>
-              <span class="t-small muted">For every CBSE Class 12 student</span>
-            </a>
-          </div>
-        </div>
-      </div>
-      <div class="nav__item"><a class="nav__link" href="#crux">Crux</a></div>
-      <div class="nav__item"><a class="nav__link" href="#videos">Videos</a></div>
-      <div class="nav__item"><a class="nav__link" href="#about">About</a></div>
-      <div class="nav__item"><a class="nav__link" href="#services">Services</a></div>
-    </nav>
-    <div class="nav__actions">
-      <a class="btn btn--primary" href="mailto:anurazinkt@gmail.com">Email me</a>
-    </div>
-    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="logo" href="#top"><i aria-hidden="true"></i>Anu Razin KT</a>
+    <ul>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#crux">Crux</a></li>
+      <li><a href="#videos">Videos</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#services">Services</a></li>
+    </ul>
+    <button class="menu" id="menub" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <a class="btn btn--p" href="mailto:anurazinkt@gmail.com">Email me</a>
   </div>
 </header>
 
-<main id="top">
-  <section class="hero hero--split" data-enter aria-labelledby="hero-h">
-    <div class="wrap"><div class="hero-text grid hero__grid">
-      <div class="hero__text span-5">
-        <p class="hero__kicker"><span class="dot" aria-hidden="true"></span>Kerala, India</p>
-        <h1 id="hero-h">Anu Razin KT</h1>
-        <p class="hero__lead">Working across applied artificial intelligence, legal technology and 3D educational media. Three tools in progress, one checking citations against 17.8 million court judgments.</p>
-        <div class="btn-row"><a class="btn btn--primary" href="mailto:anurazinkt@gmail.com">Email me<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a><a class="btn btn--secondary" href="#projects">See my projects</a></div>
+<main id="main">
+  <section class="hero" id="top" aria-labelledby="hero-h">
+    <div class="wrap">
+      <span class="label"><span aria-hidden="true">●</span> Kerala, India</span>
+      <h1 id="hero-h">Anu Razin KT</h1>
+      <p class="lead">Working across applied artificial intelligence, legal technology and 3D educational media.</p>
+      <div class="btns"><a class="btn btn--p" href="#projects">See my projects</a><a class="btn btn--s" href="mailto:anurazinkt@gmail.com">Get in touch</a></div>
+      <div class="hero-band">
+        <div class="tile t-mint"><span class="tag">Applied AI</span><p class="tt">Putting AI models to work in practical tools, and checking that what they produce is accurate.</p></div>
+        <div class="tile photo-tile"><img src="img/profile.jpg" alt="Anu Razin KT, smiling, in a light green shirt" width="512" height="512" fetchpriority="high"></div>
+        <div class="tile t-butter"><span class="tag">Legal technology · 3D educational media</span><p class="tt">Software that helps people work with legal text and court records more reliably, and explainer videos that make complex topics easier to follow.</p></div>
       </div>
-      <div class="hero__media span-6 start-7">
-        <img src="img/profile.jpg" alt="Anu Razin KT, smiling, in a light green shirt" style="--ly-pos: 50% 30%" width="512" height="512" fetchpriority="high" data-source="client" data-subject="portrait">
-        <div class="ly-float">
-          <div class="ly-float__row"><span>Now building</span><span>Early stage</span></div>
-          <div class="ly-float__title">High Court Citation Checker</div>
-        </div>
-      </div>
-    </div></div>
-  </section>
-
-  <section class="section" id="projects" style="--h: 2" data-moment="pinned-chapters" aria-labelledby="projects-h">
-    <div class="wrap mo-pc__grid">
-      <div class="mo-pc__text">
-        <h2 id="projects-h">What I'm building. <span class="muted">Three tools, each for a real problem.</span></h2>
-        <ol class="mo-pc__steps">
-          <li class="mo-pc__step">
-            <h3>High Court Citation Checker</h3>
-            <p>A free tool that flags fake or wrong Indian High Court case citations in legal text drafted with AI. A Bombay High Court prototype works today.</p>
-            <figure class="mo-pc__visual mo-pc__visual--lit">
-              <div class="ui ui-doc" data-ui="doc">
-                <article class="ui-doc__page">
-                  <div class="ui-doc__label">draft_petition.txt</div>
-                  <div class="ui-doc__title">Petition, grounds</div>
-                  <div class="ui-doc__text">The petitioner relies on <mark class="ui-doc__mark is-on">a Bombay High Court judgment</mark> that sets out the test for interim relief.</div>
-                  <div class="ui-doc__text">The same view is taken in <mark class="ui-doc__mark" data-kind="Not found" data-msg="No judgment with this case number and year." data-where="Checked against 17.8M public judgments">a second case the draft cites</mark>, which the respondent disputes.</div>
-                  <div class="ui-doc__text">Each citation is looked up before the draft is filed.</div>
-                </article>
-                <aside class="ui-doc__note ui-panel is-on" aria-live="polite">
-                  <div class="ui-doc__kind"><span class="ui-doc__dot"></span><span data-doc-kind>Verified</span></div>
-                  <div class="ui-doc__msg" data-doc-msg>This citation matches a real judgment.</div>
-                  <div class="ui-doc__where" data-doc-where>Bombay High Court records</div>
-                </aside>
-              </div>
-            </figure>
-          </li>
-          <li class="mo-pc__step">
-            <h3>3D Explainer Shorts Creator Bundle</h3>
-            <p>A Claude Code plugin with a one-click Windows installer that sets up a full 3D explainer studio and configures rendering for your GPU.</p>
-            <figure class="mo-pc__visual mo-pc__visual--lit">
-              <div class="ui ui-panel ui-checks" data-ui="checklist">
-                <div class="ui-checks__head"><div class="ui-title">setup.exe</div><span class="ui-spacer"></span><div class="ui-meta" data-checks-count>4 of 6</div></div>
-                <div class="ui-checks__bar"><i data-checks-bar style="--k:0.66"></i></div>
-                <ul class="ui-checks__list">
-                  <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Blender with MCP</span></li>
-                  <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">MPFB human models</span></li>
-                  <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Free textures</span></li>
-                  <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Python, ffmpeg, Node and uv</span></li>
-                  <li class="ui-check"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Detect the GPU</span></li>
-                  <li class="ui-check"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Set up rendering to match</span></li>
-                </ul>
-              </div>
-            </figure>
-          </li>
-          <li class="mo-pc__step">
-            <h3>Crux, a CBSE Class 12 exam mentor</h3>
-            <p>A phone app I built for my own board exams: short notes for every chapter, the syllabus, the timetable and a daily streak.</p>
-            <figure class="mo-pc__visual mo-pc__visual--lit"><img class="phone-shot" src="img/crux-notes.jpg" alt="Crux on a phone, showing the Notes screen with Physics chapters" width="540" height="1080" loading="lazy"></figure>
-          </li>
-        </ol>
-      </div>
-      <div class="mo-pc__visuals frame"></div>
     </div>
   </section>
 
-  <section class="section" id="notes" style="--h: 2" aria-labelledby="notes-h">
+  <section id="projects" aria-labelledby="projects-h">
     <div class="wrap">
-      <div class="section-head"><h2 id="notes-h">How each project works. <span class="muted">The problem, the fix and where it stands.</span></h2></div>
-      <div class="grid notes">
-        <article class="span-4 stack-4">
+      <div class="head"><span class="label">Projects</span><h2 id="projects-h">What I'm building</h2><p class="lead">Three tools I've built or am building, each solving a real problem for real users.</p></div>
+      <div class="cards">
+        <article class="card t-pink">
+          <span class="pill">Early stage · Bombay HC prototype working</span>
+          <h3>High Court Citation Checker</h3>
+          <p>A free tool that flags fake or wrong Indian High Court case citations in legal text drafted with AI. Paste a draft and every citation is checked against real judgments, so invented cases are caught before they reach a court.</p>
+          <div class="vis"><div class="doc"><b>draft_petition.txt</b>The petitioner relies on <mark class="ok">a Bombay High Court judgment</mark> on interim relief. The same view is taken in <mark class="no">a second case the draft cites</mark>.<div class="flags"><span class="f1">Verified</span><span class="f2">Not found</span></div></div></div>
+        </article>
+        <article class="card t-sky">
+          <span class="pill">In development</span>
+          <h3>3D Explainer Shorts Creator Bundle</h3>
+          <p>A Claude Code plugin with a one-click Windows installer that sets up a full 3D explainer studio: Blender with MCP, MPFB human models, free textures, Python, ffmpeg, Node and uv. It detects your GPU and configures rendering to match.</p>
+          <div class="vis"><ul class="checks"><li class="h">setup.exe</li><li class="d">Blender with MCP</li><li class="d">MPFB human models</li><li class="d">Free textures</li><li class="d">Python, ffmpeg, Node and uv</li><li>Detect the GPU</li></ul></div>
+        </article>
+        <article class="card t-mint">
+          <span class="pill">Free for CBSE Class 12 students</span>
+          <h3>Crux: CBSE Class 12 exam mentor</h3>
+          <p>A phone app I built for my own board exams: short notes for every chapter, the syllabus, the exam timetable and a daily streak to keep revision going. No account needed, and it works offline.</p>
+          <div class="vis"><img class="phone" src="img/crux-notes.jpg" alt="Crux on a phone, showing the Notes screen with Physics chapters" width="540" height="1080" loading="lazy"></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="notes" class="t-soft" aria-labelledby="notes-h">
+    <div class="wrap">
+      <div class="head"><span class="label">In detail</span><h2 id="notes-h">How each project works</h2></div>
+      <div class="notes">
+
+        <article>
           <h3>Citation Checker</h3>
           <p><b>What it is.</b> A free checking tool for lawyers, law students and anyone who uses AI to help write legal documents. It reads the text and checks every High Court case it mentions.</p>
           <p><b>The problem.</b> AI writing tools sometimes invent court cases that look real but don't exist, or get the case number or year wrong. If a fake case ends up in a court filing, it can embarrass the lawyer and mislead the court. Checking every citation by hand is slow.</p>
           <p><b>How it works.</b> You paste in your draft. The tool finds every case citation in the text. Each one is looked up in a database of 17.8 million public Indian court judgments. Citations that match a real judgment are marked verified. Ones that can't be found, or don't match, are flagged so you can fix them.</p>
           <p><b>Where it stands.</b> Early stage. A working prototype covers the Bombay High Court, and more High Courts come next.</p>
         </article>
-        <article class="span-4 stack-4">
+        <article>
           <h3>Explainer Shorts Bundle</h3>
           <p><b>What it is.</b> A ready-made kit that turns a normal Windows PC into a studio for making short 3D animated explainer videos, the kind I make for ODDLYX. It works together with Claude Code, an AI coding assistant, so you can describe a scene and have it built in Blender for you.</p>
           <p><b>The problem.</b> Making 3D explainers usually means installing and wiring together many separate tools, finding models and textures, and tuning render settings for your graphics card. That setup alone stops most new creators.</p>
           <p><b>How it works.</b> Run one installer. It installs Blender with an MCP connection, human character models (MPFB), free textures, Python, ffmpeg, Node and uv. It detects your graphics card and sets rendering up to match. The Claude Code plugin then helps you build scenes, animate them and export finished Shorts.</p>
           <p><b>Where it stands.</b> In development. I use it for my own videos and I'm preparing it for release to other creators.</p>
         </article>
-        <article class="span-4 stack-4">
+        <article>
           <h3>Crux</h3>
           <p><b>What it is.</b> A study companion for CBSE Class 12 students. It brings the short notes, syllabus and exam dates you need into one place on your phone.</p>
           <p><b>The problem.</b> Before exams, notes are spread across notebooks, PDFs and group chats, and it's hard to see which chapters are still left before the next paper.</p>
@@ -242,116 +244,99 @@
           <p><b>Where it stands.</b> Free to use. I use it for my own model exams and keep adding notes as I study.</p>
         </article>
       </div>
+      </div>
     </div>
   </section>
 
-  <section class="section ground-surface" id="crux" aria-labelledby="crux-h">
-    <div class="wrap grid grid--middle">
-      <div class="span-6 stack-6">
-        <div class="section-head"><h2 id="crux-h">Crux, free for every Class 12 student. <span class="muted">A study app I built for my own board exams.</span></h2></div>
+  <section id="crux" aria-labelledby="crux-h">
+    <div class="wrap split">
+      <div style="display:grid;gap:24px">
+        <div class="head" style="margin:0"><span class="label">CBSE Class 12 exam mentor</span><h2 id="crux-h">Crux</h2><p class="lead">A study app I built for my own board exams, shared free for every Class 12 student. Short notes, the syllabus, your exam timetable and a daily streak, in one app that lives on your phone.</p></div>
         <ul class="rows">
-          <li><span class="rows__name">Short notes by chapter<small>Physics, Chemistry, Mathematics, Biology, Computer Science and English, with equations written out on paper</small></span></li>
-          <li><span class="rows__name">Syllabus and timetable<small>Tick chapters off as you revise and see what comes next</small></span></li>
-          <li><span class="rows__name">Streaks<small>A small daily habit that keeps revision going</small></span></li>
-          <li><span class="rows__name">Ask a doubt<small>Send a question straight to an AI tutor from inside the app</small></span></li>
+          <li><b>Short notes by chapter</b><span>Physics, Chemistry, Mathematics, Biology, Computer Science and English, with equations written out on paper.</span></li>
+          <li><b>Syllabus and timetable</b><span>Tick chapters off as you revise and see what comes next.</span></li>
+          <li><b>Streaks</b><span>A small daily habit that keeps revision going.</span></li>
+          <li><b>Ask a doubt</b><span>Send a question straight to an AI tutor from inside the app.</span></li>
         </ul>
-        <p class="measure">No password and no account. Your name and progress stay on your phone. Add it to your home screen to use it like an app, even offline.</p>
-        <div class="btn-row"><a class="btn btn--secondary" href="https://anurazinkt.github.io/crux/" rel="noopener">Open Crux</a><a class="link" href="https://github.com/anurazinkt/crux" rel="noopener">View the code</a></div>
+        <p style="color:var(--muted)">No password and no account. Your name and progress stay on your phone. Add it to your home screen to use it like an app, even offline.</p>
+        <div class="btns"><a class="btn btn--p" href="https://anurazinkt.github.io/crux/" rel="noopener">Open Crux</a><a class="btn btn--s" href="https://github.com/anurazinkt/crux" rel="noopener">View the code</a></div>
       </div>
-      <div class="span-6 start-7 phones">
+      <div class="phones">
         <img src="img/crux-syllabus.jpg" alt="Crux on a phone, showing the syllabus with chapters ticked off" width="540" height="1080" loading="lazy">
         <img src="img/crux-notes.jpg" alt="Crux on a phone, showing short notes by chapter" width="540" height="1080" loading="lazy">
       </div>
     </div>
   </section>
 
-  <section class="section ground-surface" id="videos" aria-labelledby="videos-h">
+  <section id="videos" class="t-soft" aria-labelledby="videos-h">
     <div class="wrap">
-      <div class="section-head--split">
-        <div><h2 id="videos-h">ODDLYX, my YouTube channel. <span class="muted">Short animated explainers on science, engineering and history.</span></h2>
-        <p class="t-lead measure">Each one takes a real question and answers it visually in under a minute. I research, script and produce them.</p></div>
-        <a class="btn btn--secondary" href="https://www.youtube.com/@oddlyxfr" rel="noopener">Visit the channel</a>
+      <div class="headrow">
+        <div class="head"><span class="label">Side work</span><h2 id="videos-h">ODDLYX</h2><p class="lead">My YouTube channel, run on the side: short animated explainers on science, engineering and history. Each one takes a real question and answers it visually in under a minute. I research, script and produce them.</p></div>
+        <a class="btn btn--s" href="https://www.youtube.com/@oddlyxfr" rel="noopener">Visit channel</a>
       </div>
-      <div class="grid shorts">
-        <a class="short span-3" href="https://www.youtube.com/shorts/22pfp-jAW30" rel="noopener"><span class="short__img"><img src="img/22pfp-jAW30.jpg" alt="" width="480" height="853" loading="lazy"></span><span class="t-card">Why the Army Built a Bomb Full of Bats</span><span class="t-small muted">History</span></a>
-        <a class="short span-3" href="https://www.youtube.com/shorts/UAcq0FuxlIc" rel="noopener"><span class="short__img"><img src="img/UAcq0FuxlIc.jpg" alt="" width="480" height="853" loading="lazy"></span><span class="t-card">What If a Roller Coaster Chain Snaps?</span><span class="t-small muted">Engineering</span></a>
-        <a class="short span-3" href="https://www.youtube.com/shorts/E4O4uUJtZxM" rel="noopener"><span class="short__img"><img src="img/E4O4uUJtZxM.jpg" alt="" width="480" height="853" loading="lazy"></span><span class="t-card">How Dogs Found Mines Metal Detectors Couldn't</span><span class="t-small muted">History</span></a>
-        <a class="short span-3" href="https://www.youtube.com/shorts/gNezha9bMy0" rel="noopener"><span class="short__img"><img src="img/gNezha9bMy0.jpg" alt="" width="480" height="853" loading="lazy"></span><span class="t-card">What Happens Inside an Airbag When You Crash</span><span class="t-small muted">Science</span></a>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" id="about" aria-labelledby="about-h">
-    <div class="wrap grid grid--top">
-      <div class="span-6 stack-6">
-        <div class="section-head"><h2 id="about-h">Practical AI, built to be trusted. <span class="muted">I work where artificial intelligence meets law and education.</span></h2></div>
-        <p class="measure">I'm interested in AI that people can check and rely on, and in visual media that makes difficult ideas easier to understand. I learn by building small, practical tools and sharing them openly as they develop.</p>
-        <ul class="rows">
-          <li><span class="rows__name">Applied AI<small>Putting AI models to work in practical tools, and checking that what they produce is accurate</small></span></li>
-          <li><span class="rows__name">Legal technology<small>Software that helps people work with legal text and court records more reliably</small></span></li>
-          <li><span class="rows__name">3D educational media<small>Explainer videos and 3D visuals that make complex topics easier to follow</small></span></li>
-        </ul>
-      </div>
-      <div class="span-6 start-7 stack-4">
-        <h3 class="t-card">On GitHub, open for anyone to read</h3>
-        <ul class="repos">
-          <li><a href="https://github.com/anurazinkt/explainer-shorts-kit" rel="noopener"><svg class="gh" viewBox="0 0 16 16" aria-hidden="true"><use href="#gh"/></svg><span><b>explainer-shorts-kit</b><small>A Claude Code plugin and one-click Windows setup for making 3D explainer shorts in my own style.</small></span></a></li>
-          <li><a href="https://github.com/anurazinkt/ai-fluency-engine" rel="noopener"><svg class="gh" viewBox="0 0 16 16" aria-hidden="true"><use href="#gh"/></svg><span><b>ai-fluency-engine</b><small>Research and tools for checking AI-generated answers, starting with the High Court citation checker.</small></span></a></li>
-          <li><a href="https://github.com/anurazinkt/crux" rel="noopener"><svg class="gh" viewBox="0 0 16 16" aria-hidden="true"><use href="#gh"/></svg><span><b>crux</b><small>Crux, a CBSE Class 12 exam mentor: short notes, syllabus, timetable and streaks in an installable phone app.</small></span></a></li>
-          <li><a href="https://github.com/anurazinkt/anurazinkt.github.io" rel="noopener"><svg class="gh" viewBox="0 0 16 16" aria-hidden="true"><use href="#gh"/></svg><span><b>anurazinkt.github.io</b><small>The source of this website: hand-written HTML, CSS and JavaScript.</small></span></a></li>
-        </ul>
-        <a class="link" href="https://github.com/anurazinkt" rel="noopener">Follow on GitHub</a>
+      <div class="shorts">
+        <a class="short" href="https://www.youtube.com/shorts/22pfp-jAW30" rel="noopener"><span class="i"><img src="img/22pfp-jAW30.jpg" alt="" width="480" height="853" loading="lazy"></span><b>Why the Army Built a Bomb Full of Bats</b><small>History</small></a>
+        <a class="short" href="https://www.youtube.com/shorts/UAcq0FuxlIc" rel="noopener"><span class="i"><img src="img/UAcq0FuxlIc.jpg" alt="" width="480" height="853" loading="lazy"></span><b>What If a Roller Coaster Chain Snaps?</b><small>Engineering</small></a>
+        <a class="short" href="https://www.youtube.com/shorts/E4O4uUJtZxM" rel="noopener"><span class="i"><img src="img/E4O4uUJtZxM.jpg" alt="" width="480" height="853" loading="lazy"></span><b>How Dogs Found Mines Metal Detectors Couldn't</b><small>History</small></a>
+        <a class="short" href="https://www.youtube.com/shorts/gNezha9bMy0" rel="noopener"><span class="i"><img src="img/gNezha9bMy0.jpg" alt="" width="480" height="853" loading="lazy"></span><b>What Happens Inside an Airbag When You Crash</b><small>Science</small></a>
       </div>
     </div>
   </section>
 
-  <section class="section" id="services" aria-labelledby="services-h">
-    <div class="wrap grid grid--top">
-      <div class="span-6 stack-6">
-        <div class="section-head"><h2 id="services-h">How I can help. <span class="muted">For educators, creators and teams who need complex ideas made clear.</span></h2></div>
-        <ul class="rows">
-          <li><span class="rows__name">Animated explainer videos<small>Vertical animated videos that explain a topic clearly in under a minute</small></span></li>
-          <li><span class="rows__name">Educational content<small>Research, scripting and production of short-form content built to teach</small></span></li>
-          <li><span class="rows__name">AI tools and plugins<small>Practical tools that check AI output or automate creative work, such as Claude Code plugins</small></span></li>
-        </ul>
+  <section id="about" aria-labelledby="about-h">
+    <div class="wrap split" style="align-items:start">
+      <div style="display:grid;gap:24px">
+        <div class="head" style="margin:0"><span class="label">About</span><h2 id="about-h">Practical AI, built to be trusted.</h2><p class="lead">I work where artificial intelligence meets law and education.</p></div>
+        <p>I'm interested in AI that people can check and rely on, and in visual media that makes difficult ideas easier to understand. I learn by building small, practical tools and sharing them openly as they develop.</p>
       </div>
-      <div class="span-6 start-7">
-        <section class="askp" id="askp" aria-label="Ask about Anu">
+      <dl class="facts t-sky"><div><dt>Based in</dt><dd>Kerala, India</dd></div><div><dt>Approach</dt><dd>Learning by building, in public</dd></div><div><dt>Working on</dt><dd>Three projects, all open on GitHub</dd></div></dl>
+    </div>
+    <div class="wrap" id="code" style="margin-top:clamp(56px,7vw,96px)">
+      <div class="headrow"><div class="head"><span class="label">Code</span><h2>On GitHub</h2><p class="lead">Where my projects live while they're being built, open for anyone to read.</p></div><a class="btn btn--s" href="https://github.com/anurazinkt" rel="noopener">Follow on GitHub</a></div>
+      <ul class="repos">
+        <li><a href="https://github.com/anurazinkt/explainer-shorts-kit" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><use href="#gh"/></svg><b>explainer-shorts-kit</b><span>A Claude Code plugin and one-click Windows setup for making 3D explainer shorts in my own style.</span></a></li>
+        <li><a href="https://github.com/anurazinkt/ai-fluency-engine" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><use href="#gh"/></svg><b>ai-fluency-engine</b><span>Research and tools for checking AI-generated answers, starting with the High Court citation checker.</span></a></li>
+        <li><a href="https://github.com/anurazinkt/crux" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><use href="#gh"/></svg><b>crux</b><span>Crux, a CBSE Class 12 exam mentor: short notes, syllabus, timetable and streaks in an installable phone app.</span></a></li>
+        <li><a href="https://github.com/anurazinkt/anurazinkt.github.io" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><use href="#gh"/></svg><b>anurazinkt.github.io</b><span>The source of this website: hand-written HTML and CSS.</span></a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="services" class="t-soft" aria-labelledby="services-h">
+    <div class="wrap">
+      <div class="head"><span class="label">Services</span><h2 id="services-h">How I can help</h2><p class="lead">For educators, creators and teams who need complex ideas made clear.</p></div>
+      <div class="svc">
+        <article class="card t-butter"><h3>Animated explainer videos</h3><p>Vertical animated videos that explain a topic clearly in under a minute.</p></article>
+        <article class="card t-mint"><h3>Educational content</h3><p>Research, scripting and production of short-form content built to teach.</p></article>
+        <article class="card t-pink"><h3>AI tools and plugins</h3><p>Practical tools that check AI output or automate creative work, such as Claude Code plugins.</p></article>
+      </div>
+      <div style="margin-top:16px">
+        <section class="askp" id="askp" aria-label="Ask about Anu" style="padding:0">
           <header><b>Ask about Anu</b><small>Answers come from this website only</small></header>
           <div class="asklog" id="asklog" aria-live="polite"></div>
           <div class="askchips" id="askchips"></div>
-          <form class="askf" id="askf"><label class="sr" for="askq">Your question</label><input id="askq" type="text" autocomplete="off" maxlength="200" placeholder="Type a question"><button class="btn btn--primary" type="submit">Ask</button></form>
+          <form class="askf" id="askf"><label class="sr" for="askq">Your question</label><input id="askq" type="text" autocomplete="off" maxlength="200" placeholder="Type a question"><button class="btn btn--p" type="submit">Ask</button></form>
         </section>
       </div>
     </div>
   </section>
 </main>
 
-<footer class="footer closing" id="contact" aria-labelledby="close-h">
+<footer id="contact" aria-labelledby="close-h">
   <div class="wrap">
-    <div class="closing__cta close--type">
-      <div class="section-head">
-        <h2 id="close-h">Let's build something worth learning from.</h2>
-        <p>For projects, collaborations or academic enquiries: anurazinkt@gmail.com</p>
-      </div>
-      <a class="btn btn--primary btn--xl btn--wide" href="mailto:anurazinkt@gmail.com">Email me<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+    <h2 id="close-h">Let's build something worth learning from.</h2>
+    <p class="lead">For projects, collaborations or academic enquiries.</p>
+    <div class="btns"><a class="btn btn--p" href="mailto:anurazinkt@gmail.com">anurazinkt@gmail.com</a></div>
+    <div class="fcols">
+      <div><a class="logo" href="#top"><i aria-hidden="true"></i>Anu Razin KT</a></div>
+      <div><h3>Work</h3><ul><li><a href="#projects">Projects</a></li><li><a href="#crux">Crux</a></li><li><a href="#videos">ODDLYX</a></li></ul></div>
+      <div><h3>About</h3><ul><li><a href="#about">About</a></li><li><a href="#code">Code</a></li><li><a href="#services">Services</a></li></ul></div>
+      <div><h3>Elsewhere</h3><ul><li><a href="https://github.com/anurazinkt" rel="noopener">GitHub</a></li><li><a href="https://www.youtube.com/@oddlyxfr" rel="noopener">YouTube</a></li><li><a href="https://www.instagram.com/anu.rzin/" rel="noopener">Instagram</a></li></ul></div>
     </div>
-    <div class="closing__links">
-      <div class="grid">
-        <div class="span-4 stack-4">
-          <a class="nav__logo" href="#top"><span class="mark" data-mark="dots" aria-hidden="true"></span>Anu Razin KT</a>
-          <p class="footer__lede">Applied AI, legal technology and 3D educational media, from Kerala, India.</p>
-        </div>
-        <div class="span-2 footer__col"><h3>Projects</h3><ul><li><a href="#projects">Building</a></li><li><a href="#notes">How they work</a></li><li><a href="#crux">Crux</a></li></ul></div>
-        <div class="span-2 footer__col"><h3>About</h3><ul><li><a href="#about">About</a></li><li><a href="#services">Services</a></li><li><a href="#videos">Videos</a></li></ul></div>
-        <div class="span-2 footer__col"><h3>Elsewhere</h3><ul><li><a href="https://github.com/anurazinkt" rel="noopener">GitHub</a></li><li><a href="https://www.youtube.com/@oddlyxfr" rel="noopener">YouTube</a></li><li><a href="https://www.instagram.com/anu.rzin/" rel="noopener">Instagram</a></li></ul></div>
-      </div>
-      <div class="footer__legal"><span>&copy; 2026 Anu Razin KT, Kerala, India</span></div>
-    </div>
+    <p class="legal">© 2026 Anu Razin KT · Kerala, India</p>
   </div>
 </footer>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="gh" viewBox="0 0 16 16"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></symbol></svg>
-
 <script>(()=>{
 const KB=[
 {k:'who anu razin kt about yourself introduce person you',a:"Anu Razin KT works across applied artificial intelligence, legal technology and 3D educational media, and is based in Kerala, India. Anu learns by building small, practical tools and shares them openly as they develop."},
@@ -386,8 +371,10 @@ SUG.forEach(s=>{const x=document.createElement('button');x.type='button';x.textC
 add("Hi, I'm Anu's site assistant. Ask about the projects, ODDLYX or how to get in touch.",'b');
 f.onsubmit=e=>{e.preventDefault();ask(q.value);q.value=''};
 })()</script>
-<script type="module" src="assets/system.js"></script>
-<script type="module" src="assets/motion/motion.js"></script>
-<script type="module" src="assets/layout/layout.js"></script>
+<script>(()=>{const n=document.getElementById('nav'),b=document.getElementById('menub');
+const set=o=>{n.classList.toggle('open',o);b.setAttribute('aria-expanded',o);b.textContent=o?'Close':'Menu';document.documentElement.style.overflow=o?'hidden':''};
+b.addEventListener('click',()=>set(!n.classList.contains('open')));n.addEventListener('click',e=>{if(e.target.closest('ul a'))set(false)});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&n.classList.contains('open')){set(false);b.focus()}});
+matchMedia('(min-width:901px)').addEventListener('change',e=>{if(e.matches)set(false)});})()</script>
 </body>
 </html>
