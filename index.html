@@ -85,6 +85,12 @@ nav a.cta{text-decoration:none;font-weight:600;font-size:15px;padding:8px 18px;b
 .ticker{margin-top:clamp(48px,6vw,80px);border-top:1px solid #ffffff1a;border-bottom:1px solid #ffffff1a;overflow:hidden;white-space:nowrap;position:relative}
 .ticker div{display:inline-flex;gap:48px;padding:16px 0;animation:tick 32s linear infinite;font:500 15px Inter;color:#bdbdb7}
 .ticker span{flex:none}
+.ticker:hover div{animation-play-state:paused}
+::selection{background:#e3b341;color:#0d0d10}
+html{scrollbar-color:#e3b341 #0d0d10;accent-color:#e3b341;caret-color:#e3b341}
+.skip{position:fixed;left:16px;top:-60px;z-index:200;padding:10px 16px;background:#e3b341;color:#0d0d10;font:600 15px Inter,sans-serif;border-radius:6px;text-decoration:none;transition:top .2s}
+.skip:focus{top:16px}
+main:focus{outline:none}
 .ticker div span::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--coral);margin-right:14px;vertical-align:middle}
 @keyframes tick{to{transform:translateX(-50%)}}
 
@@ -275,13 +281,13 @@ h1,h2,h3{letter-spacing:-.035em}
 .repo .go{font-style:normal;font-weight:600;font-size:14px;color:var(--coral)}
 .gh-cta{margin-top:32px}.gh-cta .btn svg{width:18px;height:18px}
 @media(max-width:860px){.repos{grid-template-columns:minmax(0,1fr)}}
-.hiask{display:block;margin-top:6px;padding:0;border:0;background:none;color:var(--forest);font:600 14px Inter,sans-serif;text-decoration:underline;text-decoration-color:var(--coral);text-decoration-thickness:2px;text-underline-offset:3px;cursor:pointer}
+.hiask{display:block;margin-top:2px;padding:4px 0;min-height:24px;border:0;background:none;color:var(--forest);font:600 14px Inter,sans-serif;text-decoration:underline;text-decoration-color:var(--coral);text-decoration-thickness:2px;text-underline-offset:3px;cursor:pointer}
 </style>
 <style>
 .askb{position:fixed;right:clamp(12px,3vw,32px);bottom:18px;z-index:19;display:inline-flex;align-items:center;gap:10px;height:46px;padding:0 18px;border:1px solid #ffffff22;border-radius:4px;background:#0d0d10e6;backdrop-filter:blur(10px);color:#f1efea;font:600 14px Inter,sans-serif;cursor:pointer;box-shadow:0 14px 34px -14px #000;opacity:0;transform:translateY(16px);pointer-events:none;transition:opacity .4s,transform .4s,border-color .3s}
 .askb.on{opacity:1;transform:none;pointer-events:auto}.askb:hover{border-color:var(--coral)}
-.askb .dot{width:8px;height:8px;border-radius:50%;background:var(--coral);box-shadow:0 0 0 0 #e3b34188;animation:ping 2s infinite}
-@keyframes ping{70%{box-shadow:0 0 0 8px #e3b34100}100%{box-shadow:0 0 0 0 #e3b34100}}
+.askb .dot{width:8px;height:8px;border-radius:50%;background:var(--coral)}
+
 .askp{position:fixed;right:clamp(12px,3vw,32px);bottom:18px;z-index:40;width:min(380px,calc(100vw - 24px));height:min(560px,calc(100vh - 100px));display:flex;flex-direction:column;background:#111114;border:1px solid #2a2a31;border-radius:6px;color:#eeeeea;box-shadow:0 30px 80px -20px #000;overflow:hidden;transform-origin:bottom right;opacity:0;transform:translateY(20px) scale(.97);visibility:hidden;pointer-events:none;transition:opacity .2s ease-in,transform .2s ease-in,visibility 0s linear .2s}
 .askp.open{opacity:1;transform:none;visibility:visible;pointer-events:auto;transition:opacity .35s cubic-bezier(.2,.8,.2,1),transform .35s cubic-bezier(.2,.8,.2,1),visibility 0s}
 @keyframes askIn{from{opacity:0;transform:translateY(20px) scale(.97)}}
@@ -307,8 +313,8 @@ h1,h2,h3{letter-spacing:-.035em}
 <style>
 
 /* UI/UX Pro Max checklist: contrast, focus, pointer, reduced motion */
-.band:not(.dark) .label,.band:not(.dark) .pill{color:#92650c;border-color:#92650c}
-.band:not(.dark) .label::before{background:#92650c}
+.band:not(.dark) .label,.band:not(.dark) .pill{color:light-dark(#8a5e0a,var(--coral));border-color:light-dark(#8a5e0a,var(--coral))}
+.band:not(.dark) .label::before{background:light-dark(#8a5e0a,var(--coral))}
 :where(a,button,summary,input,[tabindex]):focus-visible{outline:2px solid var(--coral);outline-offset:3px}
 button,summary,[role=button]{cursor:pointer}
 /* CINEMATIC LAYER: letterbox intro, silk shader, grain, vignette, scroll reveals */
@@ -373,6 +379,7 @@ html:not(.ci-on) .cine-intro{display:none}
 <script>(()=>{const d=document.documentElement;d.classList.add('cine');let seen=1;try{seen=sessionStorage.getItem('ci')}catch(e){}if(!seen&&!matchMedia('(prefers-reduced-motion: reduce)').matches)d.classList.add('ci-on')})()</script>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 <div class="cine-intro" id="cineIntro" aria-hidden="true"><div class="bar t"></div><div class="bar b"></div><div class="ci-name"><span>Anu Razin KT</span><small>Applied AI · Legal technology · 3D educational media</small></div></div>
 <div class="cine-grain" aria-hidden="true"></div>
 
@@ -406,6 +413,7 @@ html:not(.ci-on) .cine-intro{display:none}
  <a class="cta" href="#contact">Contact</a>
 </div></nav>
 
+<main id="main" tabindex="-1">
 <header class="band hero" id="top"><div class="wrap">
  <div>
   <span class="eyebrow fade">Computer science student · Kerala, India</span>
@@ -599,6 +607,7 @@ html:not(.ci-on) .cine-intro{display:none}
   <a href="https://www.instagram.com/anu.rzin/" rel="noopener">Instagram</a>
  </div>
 </div></section>
+</main>
 <footer><div class="wrap"><span>© 2026 Anu Razin KT</span><span>Kerala, India</span></div></footer>
 
 <script>
