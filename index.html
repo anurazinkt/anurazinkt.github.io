@@ -358,6 +358,12 @@ button,summary,[role=button]{cursor:pointer}
 @media(prefers-reduced-motion:reduce){.mt-phone{transform:none}}
 </style>
 <style>
+.viz.app{display:flex;justify-content:center;align-items:center;min-height:clamp(360px,40vw,500px);padding:28px;background:radial-gradient(ellipse at 50% 60%,#e3b34126,transparent 65%),var(--forest2)}
+.viz.app .ph{width:min(200px,38%);height:auto;border-radius:24px;border:8px solid #08080a;box-shadow:0 30px 60px -20px #000,0 0 0 1px #ffffff14}
+.viz.app .ph.b{transform:rotate(-7deg) translate(18%,4%);opacity:.75}
+.viz.app .ph.f{transform:rotate(4deg) translate(-12%,-2%);position:relative}
+.more .in a{color:var(--coral)}
+@media(max-width:860px){.viz.app .ph{width:44%}}
 /* intro is hidden unless the head script switched it on */
 html:not(.ci-on) .cine-intro{display:none}
 </style>
@@ -434,7 +440,7 @@ html:not(.ci-on) .cine-intro{display:none}
 <section class="band dark" id="project"><div class="wrap">
  <div class="head rv">
   <div><span class="label">Projects</span><h2 style="color:var(--sand)">What I'm building</h2></div>
-  <p>Two tools in active development, each solving a real problem for real users.</p>
+  <p>Three tools I've built or am building, each solving a real problem for real users.</p>
  </div>
 
  <div class="pj rv">
@@ -483,6 +489,27 @@ html:not(.ci-on) .cine-intro{display:none}
   <div class="viz term" aria-label="Animation: an installer setting up each component and detecting the GPU">
    <div class="bar"><i></i><i></i><i></i><span>setup.exe</span></div>
    <div class="out" id="term"></div>
+  </div>
+ </div>
+ <div class="pj rv">
+  <div class="pj-t">
+   <span class="pill">Free for CBSE Class 12 students</span>
+   <h3>Crux: CBSE Class 12 exam mentor</h3>
+   <p>A phone app I built for my own board exams: short notes for every chapter, the syllabus, the exam timetable and a daily streak to keep revision going. No account needed, and it works offline once added to the home screen.</p>
+   <div class="chips2"><span>Installable web app</span><span>Works offline</span><span>Light and dark theme</span><span>No sign-up</span></div>
+   <details class="more">
+    <summary>Read more</summary>
+    <div class="in">
+     <div><h4>What it is</h4><p>A study companion for CBSE Class 12 students. It brings the short notes, syllabus and exam dates you need into one place on your phone.</p></div>
+     <div><h4>The problem</h4><p>Before exams, notes are spread across notebooks, PDFs and group chats, and it's hard to see which chapters are still left before the next paper.</p></div>
+     <div><h4>How it works</h4><ol><li>Open Crux and enter your name and stream. There's no password.</li><li>Read short notes by chapter, with key equations written out on paper.</li><li>Tick chapters as you revise and watch your progress and streak grow.</li><li>Check the timetable to see how many days are left for each paper, and ask a doubt when you're stuck.</li></ol></div>
+     <div><h4>Where it stands</h4><p>Free to use. I use it for my own model exams and keep adding notes as I study. <a href="#mentor">See the CBSE mentor section</a>.</p></div>
+    </div>
+   </details>
+  </div>
+  <div class="viz app" aria-label="Screenshots of the Crux app: the Syllabus and Notes screens">
+   <img class="ph b" src="img/crux-notes.jpg" width="270" height="540" loading="lazy" decoding="async" alt="">
+   <img class="ph f" src="img/crux-syllabus.jpg" width="270" height="540" loading="lazy" decoding="async" alt="">
   </div>
  </div>
 </div></section>
@@ -806,7 +833,7 @@ if(reduce){draw(8)}else{const L=t=>{if(vis&&!document.hidden)draw(t/1000);reques
 const KB=[
 {k:'who anu razin kt about yourself introduce person you',a:"Anu Razin KT works across applied artificial intelligence, legal technology and 3D educational media, and is based in Kerala, India. Anu learns by building small, practical tools and shares them openly as they develop."},
 {k:'where location based live from country city india kerala',a:"Anu is based in Kerala, India."},
-{k:'projects working building what do make build',a:"Two projects are in active development: the <b>High Court Citation Checker</b>, which flags fake or wrong Indian High Court citations in AI-drafted legal text, and the <b>3D Explainer Shorts Creator Bundle</b>, a Claude Code plugin and Windows installer for making 3D explainer videos. <a href=\"#project\">See the projects</a>."},
+{k:'projects working building what do make build',a:"Anu has three projects: <b>Crux</b>, a free CBSE Class 12 exam mentor app, the <b>High Court Citation Checker</b>, which flags fake or wrong Indian High Court citations in AI-drafted legal text, and the <b>3D Explainer Shorts Creator Bundle</b>, a Claude Code plugin and Windows installer for making 3D explainer videos. <a href=\"#project\">See the projects</a>."},
 {k:'citation checker high court legal law court cases fake judgments lawyer',a:"The High Court Citation Checker is a free tool that flags fake or wrong Indian High Court case citations in legal text drafted with AI. You paste a draft, it finds every citation and checks each one against a database of 17.8 million public Indian court judgments. Matches are marked verified, and anything it can't find is flagged."},
 {k:'status stage ready released available use try checker prototype bombay',a:"The citation checker is at an early stage. A working prototype covers the Bombay High Court, and more High Courts come next. It isn't public yet."},
 {k:'3d explainer shorts bundle kit blender plugin installer claude code windows gpu',a:"The 3D Explainer Shorts Creator Bundle is a Claude Code plugin with a one-click Windows installer. It sets up a 3D explainer studio (Blender with MCP, MPFB human models, free textures, Python, ffmpeg, Node and uv), detects your graphics card and sets rendering to match. It's in development and being prepared for release to other creators."},
