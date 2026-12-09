@@ -327,7 +327,10 @@ button,summary,[role=button]{cursor:pointer}
 .hero::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:0;background:radial-gradient(ellipse at 50% 45%,transparent 40%,#000a 100%)}
 #silk{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:0;transition:opacity 2s ease .4s}#silk.on{opacity:1}
 .hero h1{font-size:clamp(50px,6.4vw,96px);letter-spacing:-.04em}
-.hero .wrap{min-height:calc(100vh - 220px)}
+@media(min-width:861px){.hero>.wrap:not(.ticker){min-height:calc(100vh - 220px)}}
+.hero .wrap.ticker{display:block;min-height:0}
+@media(max-width:860px){.hero .ticker{margin-top:40px}.hero.band{padding-bottom:48px}}
+@media(max-width:480px){.hero .btns{gap:10px}.hero .btns .btn{padding:0 15px;font-size:15px;gap:8px}.hero .eyebrow{font-size:11px}.hero .eyebrow::before{width:18px}}
 /* scroll reveals: clip-path wipe on section headings, depth on figures */
 .cine .head h2,.cine .ab-h,.cine .pj h3,.cine .contact h2{clip-path:inset(0 0 100% 0);transform:translateY(30px);transition:clip-path 1.1s cubic-bezier(.7,0,.2,1),transform 1.1s cubic-bezier(.2,.7,.1,1)}
 .cine .rv.in .head h2,.cine .rv.in h2,.cine .rv.in.ab-h,.cine .in .ab-h,.cine .in h3,.cine .in .pj h3,.cine .contact.in h2,.cine .head.in h2{clip-path:inset(-10% 0 -20% 0);transform:none}
