@@ -30,7 +30,7 @@
 <link rel="icon" href="img/profile.jpg">
 <meta name="theme-color" content="#ffffff">
 <style>
-:root{--ink:#00063d;--ink-2:#0011a7;--muted:#4a4e6e;--line:#00063d24;--bg:#fff;--soft:#f2f2f3;--act:#d42d17;--act-h:#801a10;
+:root{--ease-out:cubic-bezier(.23,1,.32,1);--ink:#00063d;--ink-2:#0011a7;--muted:#4a4e6e;--line:#00063d24;--bg:#fff;--soft:#f2f2f3;--act:#d42d17;--act-h:#801a10;
 --mint:#e6ffd9;--mint-ink:#103a00;--sky:#ceebff;--butter:#fffdd9;--pink:#ffe8e2;--pink-ink:#5a003c;
 --serif:"Source Serif 4",Georgia,serif;--sans:Inter,Arial,sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace;--wrap:1280px;--gut:clamp(20px,5vw,80px)}
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:80px}
@@ -46,7 +46,7 @@ p{margin:0}
 .wrap{max-width:calc(var(--wrap) + 2*var(--gut));margin:0 auto;padding:0 var(--gut)}
 .label{font:500 13px/1.4 var(--mono);text-transform:none;letter-spacing:0;color:var(--muted)}
 .lead{font-size:clamp(18px,1.6vw,21px);line-height:1.5;color:var(--muted);max-width:40em}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:12px 24px;border-radius:4px;border:1px solid var(--ink);font:500 16px/1.2 var(--sans);text-decoration:none;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:12px 24px;border-radius:4px;border:1px solid var(--ink);font:500 16px/1.2 var(--sans);text-decoration:none;cursor:pointer;transition:background .18s var(--ease-out),color .18s var(--ease-out),border-color .18s var(--ease-out),transform .12s var(--ease-out)}
 .btn--p{background:var(--act);border-color:var(--act);color:#fff}.btn--p:hover{background:var(--act-h);border-color:var(--act-h)}
 .btn--s{background:transparent;color:var(--ink)}.btn--s:hover{background:var(--ink);color:#fff}
 .btns{display:flex;flex-wrap:wrap;gap:12px}
@@ -206,7 +206,13 @@ footer .btn--s{color:#fff;border-color:#fff}footer .btn--s:hover{background:#fff
 .fcols .logo{color:#fff;align-self:flex-start;display:inline-flex}
 footer :focus-visible{outline-color:#fff}
 /* pressed feedback (UI UX Pro Max: tap feedback without layout shift) */
-.btn:active,.menu:active,.askchips button:active{filter:brightness(.88)}.repos a:active,.hx-row:active{background:var(--line)}
+.btn:active,.menu:active,.askchips button:active{transform:scale(.97)}
+.menu,.askchips button{transition:transform .12s var(--ease-out),border-color .18s var(--ease-out)}
+/* motion (design-motion-principles): chat messages and the phone menu enter instead of snapping in */
+.asklog .m,.tl-loader{transition:opacity .22s var(--ease-out),transform .22s var(--ease-out),filter .22s var(--ease-out)}
+@starting-style{.asklog .m,.tl-loader{opacity:0;transform:translateY(6px);filter:blur(2px)}}
+.nav ul{transition:opacity .2s var(--ease-out),translate .2s var(--ease-out)}
+@starting-style{.nav.open ul{opacity:0;translate:0 -6px}}.repos a:active,.hx-row:active{background:var(--line)}
 .legal{margin-top:40px;font:500 13px var(--mono);color:#c9cbe0}
 .logo,.nav .btn{white-space:nowrap}
 @media(max-width:440px){.nav .wrap{gap:8px}.logo{font-size:19px;gap:8px}.nav .btn,.menu{padding:0 12px;font-size:15px}}
