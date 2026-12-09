@@ -261,7 +261,7 @@ h1,h2,h3{letter-spacing:-.035em}
 @media(min-width:861px){.hero .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}.hero .fig{order:-1;justify-self:start}}
 @media(max-width:860px){.hero{padding-top:84px}.hero .wrap{gap:8px}.hero .fig{order:-1;width:min(88vw,380px);max-width:none;margin:-20px auto -64px;animation-delay:.1s}.hero .eyebrow{margin-bottom:14px}}
 
-.repos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.repos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .repo{display:flex;flex-direction:column;gap:14px;padding:24px;background:var(--forest2);border:1px solid #ffffff12;border-radius:4px;text-decoration:none;color:inherit;position:relative;overflow:hidden;transition:border-color .3s,transform .3s}
 .repo::after{content:"";position:absolute;inset:auto 0 0 0;height:2px;background:var(--coral);transform:scaleX(0);transform-origin:left;transition:transform .5s cubic-bezier(.2,.7,.1,1)}
 .repo:hover{border-color:#e3b34155;transform:translateY(-4px)}.repo:hover::after{transform:scaleX(1)}
@@ -277,11 +277,101 @@ h1,h2,h3{letter-spacing:-.035em}
 @media(max-width:860px){.repos{grid-template-columns:minmax(0,1fr)}}
 .hiask{display:block;margin-top:6px;padding:0;border:0;background:none;color:var(--forest);font:600 14px Inter,sans-serif;text-decoration:underline;text-decoration-color:var(--coral);text-decoration-thickness:2px;text-underline-offset:3px;cursor:pointer}
 </style>
+<style>
+.askb{position:fixed;right:clamp(12px,3vw,32px);bottom:18px;z-index:19;display:inline-flex;align-items:center;gap:10px;height:46px;padding:0 18px;border:1px solid #ffffff22;border-radius:4px;background:#0d0d10e6;backdrop-filter:blur(10px);color:#f1efea;font:600 14px Inter,sans-serif;cursor:pointer;box-shadow:0 14px 34px -14px #000;opacity:0;transform:translateY(16px);pointer-events:none;transition:opacity .4s,transform .4s,border-color .3s}
+.askb.on{opacity:1;transform:none;pointer-events:auto}.askb:hover{border-color:var(--coral)}
+.askb .dot{width:8px;height:8px;border-radius:50%;background:var(--coral);box-shadow:0 0 0 0 #e3b34188;animation:ping 2s infinite}
+@keyframes ping{70%{box-shadow:0 0 0 8px #e3b34100}100%{box-shadow:0 0 0 0 #e3b34100}}
+.askp{position:fixed;right:clamp(12px,3vw,32px);bottom:18px;z-index:40;width:min(380px,calc(100vw - 24px));height:min(560px,calc(100vh - 100px));display:flex;flex-direction:column;background:#111114;border:1px solid #2a2a31;border-radius:6px;color:#eeeeea;box-shadow:0 30px 80px -20px #000;overflow:hidden;animation:askIn .35s cubic-bezier(.2,.8,.2,1)}
+.askp[hidden]{display:none}
+@keyframes askIn{from{opacity:0;transform:translateY(20px) scale(.97)}}
+.askp header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;border-bottom:1px solid #2a2a31;background:linear-gradient(90deg,#e3b34114,transparent)}
+.askp header b{display:block;font:600 16px "Space Grotesk",sans-serif}.askp header small{font:500 11px "JetBrains Mono",monospace;color:#a8a8a2;text-transform:uppercase;letter-spacing:.04em}
+.askx{width:34px;height:34px;border:0;border-radius:4px;background:#ffffff10;color:#eee;font-size:18px;cursor:pointer}
+.asklog{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px;scroll-behavior:smooth}
+.asklog .m{max-width:88%;padding:10px 13px;border-radius:4px;font-size:14.5px;line-height:1.5;animation:askIn .3s ease both}
+.asklog .b{background:#1b1b20;border:1px solid #2a2a31;align-self:flex-start}
+.asklog .u{background:var(--coral);color:#111;align-self:flex-end;font-weight:500}
+.asklog .m a{color:var(--coral)}
+.asklog .typing{display:inline-flex;gap:4px}.asklog .typing i{width:6px;height:6px;border-radius:50%;background:#a8a8a2;animation:tp 1s infinite}.asklog .typing i:nth-child(2){animation-delay:.15s}.asklog .typing i:nth-child(3){animation-delay:.3s}
+@keyframes tp{50%{opacity:.2;transform:translateY(-3px)}}
+.askchips{display:flex;gap:6px;flex-wrap:wrap;padding:0 16px 10px}
+.askchips button{border:1px solid #333;background:transparent;color:#d2d2cc;font:500 12.5px Inter,sans-serif;padding:6px 10px;border-radius:3px;cursor:pointer;transition:border-color .2s,color .2s}
+.askchips button:hover{border-color:var(--coral);color:#fff}
+.askf{display:flex;gap:8px;padding:12px;border-top:1px solid #2a2a31}
+.askf input{flex:1;height:42px;padding:0 12px;border:1px solid #333;border-radius:4px;background:#08080a;color:#eee;font:15px Inter,sans-serif}
+.askf input:focus{outline:none;border-color:var(--coral)}
+.askf button{width:42px;border:0;border-radius:4px;background:var(--coral);color:#111;font-size:18px;font-weight:700;cursor:pointer}
+@media(prefers-reduced-motion:reduce){.askp,.asklog .m{animation:none}.askb .dot{animation:none}}
+</style>
+<style>
+
+/* UI/UX Pro Max checklist: contrast, focus, pointer, reduced motion */
+.band:not(.dark) .label,.band:not(.dark) .pill{color:#92650c;border-color:#92650c}
+.band:not(.dark) .label::before{background:#92650c}
+:where(a,button,summary,input,[tabindex]):focus-visible{outline:2px solid var(--coral);outline-offset:3px}
+button,summary,[role=button]{cursor:pointer}
+/* CINEMATIC LAYER: letterbox intro, silk shader, grain, vignette, scroll reveals */
+.cine-intro{position:fixed;inset:0;z-index:100;pointer-events:none;display:grid;place-items:center;background:#050505;animation:ciFade .9s ease 2.6s forwards}
+.cine-intro .bar{animation:ciBar 1.1s cubic-bezier(.7,0,.2,1) 2.3s forwards}@keyframes ciBar{to{height:0}}
+.ci-name{animation:ciOut 1s cubic-bezier(.7,0,.2,1) 2.2s forwards}@keyframes ciOut{to{transform:scale(.92);opacity:0;filter:blur(6px)}}
+.cine-intro .bar{position:absolute;left:0;right:0;height:12vh;background:#000;z-index:2}.cine-intro .bar.t{top:0}.cine-intro .bar.b{bottom:0}
+.ci-name{text-align:center;color:#f1efea}
+.ci-name span{display:block;font:600 clamp(40px,8vw,120px)/1 "Space Grotesk",sans-serif;letter-spacing:.02em;filter:blur(18px);opacity:0;transform:scale(1.08);animation:ciName 1.6s cubic-bezier(.2,.7,.1,1) .2s forwards}
+.ci-name small{display:block;margin-top:18px;font:500 12px "JetBrains Mono",monospace;letter-spacing:.3em;text-transform:uppercase;color:#e3b341;opacity:0;animation:ciSub 1s ease 1.1s forwards}
+@keyframes ciName{60%{filter:blur(0);opacity:1;transform:none;letter-spacing:-.02em}100%{filter:blur(0);opacity:1;transform:none;letter-spacing:-.03em}}
+@keyframes ciSub{to{opacity:1}}
+@keyframes ciFade{to{opacity:0;visibility:hidden}}
+.cine-grain{position:fixed;inset:-50%;z-index:90;pointer-events:none;opacity:.07;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:grain 1s steps(6) infinite}
+@keyframes grain{0%{transform:translate(0,0)}20%{transform:translate(-4%,3%)}40%{transform:translate(3%,-5%)}60%{transform:translate(-6%,-2%)}80%{transform:translate(5%,4%)}100%{transform:translate(0,0)}}
+.hero::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:0;background:radial-gradient(ellipse at 50% 45%,transparent 40%,#000a 100%)}
+#silk{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:0;transition:opacity 2s ease .4s}#silk.on{opacity:1}
+.hero h1{font-size:clamp(50px,6.4vw,96px);letter-spacing:-.04em}
+.hero .wrap{min-height:calc(100vh - 220px)}
+/* scroll reveals: clip-path wipe on section headings, depth on figures */
+.cine .head h2,.cine .ab-h,.cine .pj h3,.cine .contact h2{clip-path:inset(0 0 100% 0);transform:translateY(30px);transition:clip-path 1.1s cubic-bezier(.7,0,.2,1),transform 1.1s cubic-bezier(.2,.7,.1,1)}
+.cine .rv.in .head h2,.cine .rv.in h2,.cine .rv.in.ab-h,.cine .in .ab-h,.cine .in h3,.cine .in .pj h3,.cine .contact.in h2,.cine .head.in h2{clip-path:inset(-10% 0 -20% 0);transform:none}
+.cine .viz{transform:perspective(1200px) rotateX(8deg) translateY(40px) scale(.96);opacity:.0;transition:transform 1.4s cubic-bezier(.2,.7,.1,1),opacity 1s}
+.cine .viz.vin{transform:none;opacity:1}
+.cine .band{position:relative}
+.cine-word{position:absolute;left:0;right:0;top:clamp(10px,3vw,40px);overflow:hidden;white-space:nowrap;pointer-events:none;z-index:0;font:700 clamp(80px,16vw,240px)/1 "Space Grotesk",sans-serif;letter-spacing:-.05em;color:transparent;-webkit-text-stroke:1px color-mix(in srgb,currentColor 10%,transparent);opacity:.9}
+.cine-word span{display:inline-block;will-change:transform}
+.cine .band>.wrap{position:relative;z-index:1}
+@media(prefers-reduced-motion:reduce){.cine-intro{display:none}.cine-grain{animation:none}.cine .head h2,.cine .ab-h,.cine .pj h3,.cine .contact h2,.cine .viz{clip-path:none;transform:none;opacity:1;transition:none}}
+.ci-on .hero h1 .ln>span,.ci-on .hero .fade{animation-delay:2.7s!important}
+</style>
+<style>
+/* CBSE Class 12 exam mentor */
+.mentor{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:clamp(32px,5vw,72px);align-items:center;padding:clamp(24px,4vw,48px);background:var(--card);border:1px solid var(--line);border-radius:4px}
+.mentor h3{font-size:clamp(30px,3.4vw,44px)}
+.mt-lede{margin:10px 0 22px;font-size:18px;color:var(--mute);max-width:34em}
+.mt-list{list-style:none;margin:0 0 22px;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 28px}
+.mt-list li{padding-left:16px;border-left:2px solid var(--coral)}
+.mt-list b{display:block;font:600 16px "Space Grotesk",Inter,sans-serif}
+.mt-list span{display:block;margin-top:2px;font-size:14.5px;color:var(--mute)}
+.mt-note{margin:0 0 24px;font:500 12px/1.7 "JetBrains Mono",monospace;letter-spacing:.04em;color:var(--mute)}
+.band:not(.dark) .mentor .btn.o{color:var(--ink)}
+.mt-phone{justify-self:center;display:block;width:min(270px,70vw);padding:10px;border-radius:38px;background:#08080a;border:1px solid #2a2a31;box-shadow:0 40px 80px -30px #000c,0 0 0 1px #ffffff0a inset;transform:rotate(-3deg);transition:transform .5s cubic-bezier(.2,.7,.1,1)}
+.mt-phone:hover{transform:rotate(0) translateY(-6px)}
+.mt-phone img{display:block;width:100%;height:auto;border-radius:28px}
+@media(max-width:860px){.mentor{grid-template-columns:minmax(0,1fr)}.mt-list{grid-template-columns:minmax(0,1fr)}.mt-phone{order:-1;width:min(210px,60vw)}}
+@media(prefers-reduced-motion:reduce){.mt-phone{transform:none}}
+</style>
+<style>
+.viz.app{display:flex;justify-content:center;align-items:center;min-height:clamp(360px,40vw,500px);padding:28px;background:radial-gradient(ellipse at 50% 60%,#e3b34126,transparent 65%),var(--forest2)}
+.viz.app .ph{width:min(200px,38%);height:auto;border-radius:24px;border:8px solid #08080a;box-shadow:0 30px 60px -20px #000,0 0 0 1px #ffffff14}
+.viz.app .ph.b{transform:rotate(-7deg) translate(18%,4%);opacity:.75}
+.viz.app .ph.f{transform:rotate(4deg) translate(-12%,-2%);position:relative}
+.more .in a{color:var(--coral)}
+@media(max-width:860px){.viz.app .ph{width:44%}}
+/* intro is hidden unless the head script switched it on */
+html:not(.ci-on) .cine-intro{display:none}
+</style>
+<script>(()=>{const d=document.documentElement;d.classList.add('cine');let seen=1;try{seen=sessionStorage.getItem('ci')}catch(e){}if(!seen&&!matchMedia('(prefers-reduced-motion: reduce)').matches)d.classList.add('ci-on')})()</script>
 </head>
 <body>
 <div class="cine-intro" id="cineIntro" aria-hidden="true"><div class="bar t"></div><div class="bar b"></div><div class="ci-name"><span>Anu Razin KT</span><small>Applied AI · Legal technology · 3D educational media</small></div></div>
 <div class="cine-grain" aria-hidden="true"></div>
-<script>if(!sessionStorage.getItem('ci')&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('ci-on');else document.write('<style>#cineIntro{display:none}</style>')</script>
 
 <div class="hi" id="hi" role="status" aria-live="polite">
  <div class="say" style="position:relative"><button class="x" id="hix" aria-label="Close greeting">×</button><b>Hi there!</b>Welcome to my site. <button type="button" class="hiask" onclick="window.askOpen&&window.askOpen()">Ask me about Anu →</button></div>
@@ -306,6 +396,7 @@ h1,h2,h3{letter-spacing:-.035em}
  <a class="logo" href="#top">Anu Razin KT<i>.</i></a>
  <a class="l" href="#about">About</a>
  <a class="l" href="#project">Projects</a>
+ <a class="l" href="#mentor">CBSE mentor</a>
  <a class="l" href="#side">Side work</a>
  <a class="l" href="#code">Code</a>
  <a class="l" href="#services">Services</a>
@@ -349,7 +440,7 @@ h1,h2,h3{letter-spacing:-.035em}
 <section class="band dark" id="project"><div class="wrap">
  <div class="head rv">
   <div><span class="label">Projects</span><h2 style="color:var(--sand)">What I'm building</h2></div>
-  <p>Two tools in active development, each solving a real problem for real users.</p>
+  <p>Three tools I've built or am building, each solving a real problem for real users.</p>
  </div>
 
  <div class="pj rv">
@@ -400,6 +491,52 @@ h1,h2,h3{letter-spacing:-.035em}
    <div class="out" id="term"></div>
   </div>
  </div>
+ <div class="pj rv">
+  <div class="pj-t">
+   <span class="pill">Free for CBSE Class 12 students</span>
+   <h3>Crux: CBSE Class 12 exam mentor</h3>
+   <p>A phone app I built for my own board exams: short notes for every chapter, the syllabus, the exam timetable and a daily streak to keep revision going. No account needed, and it works offline once added to the home screen.</p>
+   <div class="chips2"><span>Installable web app</span><span>Works offline</span><span>Light and dark theme</span><span>No sign-up</span></div>
+   <details class="more">
+    <summary>Read more</summary>
+    <div class="in">
+     <div><h4>What it is</h4><p>A study companion for CBSE Class 12 students. It brings the short notes, syllabus and exam dates you need into one place on your phone.</p></div>
+     <div><h4>The problem</h4><p>Before exams, notes are spread across notebooks, PDFs and group chats, and it's hard to see which chapters are still left before the next paper.</p></div>
+     <div><h4>How it works</h4><ol><li>Open Crux and enter your name and stream. There's no password.</li><li>Read short notes by chapter, with key equations written out on paper.</li><li>Tick chapters as you revise and watch your progress and streak grow.</li><li>Check the timetable to see how many days are left for each paper, and ask a doubt when you're stuck.</li></ol></div>
+     <div><h4>Where it stands</h4><p>Free to use. I use it for my own model exams and keep adding notes as I study. <a href="#mentor">See the CBSE mentor section</a>.</p></div>
+    </div>
+   </details>
+  </div>
+  <div class="viz app" aria-label="Screenshots of the Crux app: the Syllabus and Notes screens">
+   <img class="ph b" src="img/crux-notes.jpg" width="270" height="540" loading="lazy" decoding="async" alt="">
+   <img class="ph f" src="img/crux-syllabus.jpg" width="270" height="540" loading="lazy" decoding="async" alt="">
+  </div>
+ </div>
+</div></section>
+
+<section class="band" id="mentor"><div class="wrap">
+ <div class="head rv">
+  <div><span class="label">CBSE Class 12</span><h2>CBSE Class 12 exam mentor</h2></div>
+  <p>A study app I built for my own board exams, shared free for every Class 12 student.</p>
+ </div>
+ <div class="mentor rv">
+  <div class="mt-copy">
+   <h3>Crux</h3>
+   <p class="mt-lede">Short notes, the syllabus, your exam timetable and a daily streak, in one app that lives on your phone.</p>
+   <ul class="mt-list">
+    <li><b>Short notes by chapter</b><span>Physics, Chemistry, Mathematics, Biology, Computer Science and English, with equations written out on paper.</span></li>
+    <li><b>Syllabus and timetable</b><span>Tick chapters off as you revise and see what comes next.</span></li>
+    <li><b>Streaks</b><span>A small daily habit that keeps revision going.</span></li>
+    <li><b>Ask a doubt</b><span>Send a question straight to an AI tutor from inside the app.</span></li>
+   </ul>
+   <p class="mt-note">No password and no account. Your name and progress stay on your phone. Add it to your home screen to use it like an app, even offline.</p>
+   <div class="btns">
+    <a class="btn p" href="https://anurazinkt.github.io/crux/" target="_blank" rel="noopener">Open Crux <span class="ar">↗</span></a>
+    <a class="btn o" href="https://github.com/anurazinkt/crux" target="_blank" rel="noopener">View the code</a>
+   </div>
+  </div>
+  <a class="mt-phone" href="https://anurazinkt.github.io/crux/" target="_blank" rel="noopener" aria-label="Open Crux, the CBSE Class 12 exam mentor app"><img src="img/crux-notes.jpg" width="270" height="540" loading="lazy" decoding="async" alt="Crux app on a phone, showing the Notes screen with Physics chapters"></a>
+ </div>
 </div></section>
 
 <section class="band" id="side"><div class="wrap">
@@ -419,6 +556,7 @@ h1,h2,h3{letter-spacing:-.035em}
  <div class="repos">
   <a class="repo rv" href="https://github.com/anurazinkt/explainer-shorts-kit" target="_blank" rel="noopener"><div class="rh"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5h1.75v-2h-8a1 1 0 0 0-.71 1.71.75.75 0 0 1-1.07 1.06A2.5 2.5 0 0 1 2 11.5zm10.5-1h-8a1 1 0 0 0-1 1v6.71A2.5 2.5 0 0 1 4.5 9h8zM5 12.25a.25.25 0 0 1 .25-.25h3.5a.25.25 0 0 1 .25.25v3.25a.25.25 0 0 1-.4.2l-1.45-1.09a.25.25 0 0 0-.3 0L5.4 15.7a.25.25 0 0 1-.4-.2z"/></svg><b>anurazinkt/<em>explainer-shorts-kit</em></b><span class="st pub">Public</span></div><p>A Claude Code plugin and one-click Windows setup for making 3D explainer shorts in my own style.</p><div class="tg"><span>Claude Code</span><span>Blender</span><span>PowerShell</span></div><i class="go">View code →</i></a>
   <a class="repo rv" href="https://github.com/anurazinkt/ai-fluency-engine" target="_blank" rel="noopener"><div class="rh"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5h1.75v-2h-8a1 1 0 0 0-.71 1.71.75.75 0 0 1-1.07 1.06A2.5 2.5 0 0 1 2 11.5zm10.5-1h-8a1 1 0 0 0-1 1v6.71A2.5 2.5 0 0 1 4.5 9h8zM5 12.25a.25.25 0 0 1 .25-.25h3.5a.25.25 0 0 1 .25.25v3.25a.25.25 0 0 1-.4.2l-1.45-1.09a.25.25 0 0 0-.3 0L5.4 15.7a.25.25 0 0 1-.4-.2z"/></svg><b>anurazinkt/<em>ai-fluency-engine</em></b><span class="st pub">Public</span></div><p>Research and tools for checking AI-generated answers, starting with the High Court citation checker.</p><div class="tg"><span>Python</span><span>Legal AI</span><span>Evaluation</span></div><i class="go">View code →</i></a>
+  <a class="repo rv" href="https://github.com/anurazinkt/crux" target="_blank" rel="noopener"><div class="rh"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5h1.75v-2h-8a1 1 0 0 0-.71 1.71.75.75 0 0 1-1.07 1.06A2.5 2.5 0 0 1 2 11.5zm10.5-1h-8a1 1 0 0 0-1 1v6.71A2.5 2.5 0 0 1 4.5 9h8zM5 12.25a.25.25 0 0 1 .25-.25h3.5a.25.25 0 0 1 .25.25v3.25a.25.25 0 0 1-.4.2l-1.45-1.09a.25.25 0 0 0-.3 0L5.4 15.7a.25.25 0 0 1-.4-.2z"/></svg><b>anurazinkt/<em>crux</em></b><span class="st pub">Public</span></div><p>Crux, a CBSE Class 12 exam mentor: short notes, syllabus, timetable and streaks in an installable phone app.</p><div class="tg"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>PWA</span></div><i class="go">View code →</i></a>
   <a class="repo rv" href="https://github.com/anurazinkt/anurazinkt.github.io" target="_blank" rel="noopener"><div class="rh"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5h1.75v-2h-8a1 1 0 0 0-.71 1.71.75.75 0 0 1-1.07 1.06A2.5 2.5 0 0 1 2 11.5zm10.5-1h-8a1 1 0 0 0-1 1v6.71A2.5 2.5 0 0 1 4.5 9h8zM5 12.25a.25.25 0 0 1 .25-.25h3.5a.25.25 0 0 1 .25.25v3.25a.25.25 0 0 1-.4.2l-1.45-1.09a.25.25 0 0 0-.3 0L5.4 15.7a.25.25 0 0 1-.4-.2z"/></svg><b>anurazinkt/<em>anurazinkt.github.io</em></b><span class="st pub">Public</span></div><p>The source of this website: hand-written HTML, CSS and JavaScript, with a three.js robot.</p><div class="tg"><span>HTML</span><span>CSS</span><span>three.js</span></div><i class="go">View code →</i></a>
  </div>
  <div class="rv gh-cta"><a class="btn p" href="https://github.com/anurazinkt" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.72 1.22 1.88.87 2.34.66.07-.52.28-.87.51-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg> Follow on GitHub <span class="ar">→</span></a></div>
@@ -691,41 +829,15 @@ if(reduce){draw(8)}else{const L=t=>{if(vis&&!document.hidden)draw(t/1000);reques
  <div class="askchips" id="askchips"></div>
  <form class="askf" id="askf"><input id="askq" type="text" autocomplete="off" maxlength="200" placeholder="Type a question…" aria-label="Your question"><button type="submit" aria-label="Send">→</button></form>
 </section>
-<style>
-.askb{position:fixed;right:clamp(12px,3vw,32px);bottom:18px;z-index:19;display:inline-flex;align-items:center;gap:10px;height:46px;padding:0 18px;border:1px solid #ffffff22;border-radius:4px;background:#0d0d10e6;backdrop-filter:blur(10px);color:#f1efea;font:600 14px Inter,sans-serif;cursor:pointer;box-shadow:0 14px 34px -14px #000;opacity:0;transform:translateY(16px);pointer-events:none;transition:opacity .4s,transform .4s,border-color .3s}
-.askb.on{opacity:1;transform:none;pointer-events:auto}.askb:hover{border-color:var(--coral)}
-.askb .dot{width:8px;height:8px;border-radius:50%;background:var(--coral);box-shadow:0 0 0 0 #e3b34188;animation:ping 2s infinite}
-@keyframes ping{70%{box-shadow:0 0 0 8px #e3b34100}100%{box-shadow:0 0 0 0 #e3b34100}}
-.askp{position:fixed;right:clamp(12px,3vw,32px);bottom:18px;z-index:40;width:min(380px,calc(100vw - 24px));height:min(560px,calc(100vh - 100px));display:flex;flex-direction:column;background:#111114;border:1px solid #2a2a31;border-radius:6px;color:#eeeeea;box-shadow:0 30px 80px -20px #000;overflow:hidden;animation:askIn .35s cubic-bezier(.2,.8,.2,1)}
-.askp[hidden]{display:none}
-@keyframes askIn{from{opacity:0;transform:translateY(20px) scale(.97)}}
-.askp header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;border-bottom:1px solid #2a2a31;background:linear-gradient(90deg,#e3b34114,transparent)}
-.askp header b{display:block;font:600 16px "Space Grotesk",sans-serif}.askp header small{font:500 11px "JetBrains Mono",monospace;color:#a8a8a2;text-transform:uppercase;letter-spacing:.04em}
-.askx{width:34px;height:34px;border:0;border-radius:4px;background:#ffffff10;color:#eee;font-size:18px;cursor:pointer}
-.asklog{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px;scroll-behavior:smooth}
-.asklog .m{max-width:88%;padding:10px 13px;border-radius:4px;font-size:14.5px;line-height:1.5;animation:askIn .3s ease both}
-.asklog .b{background:#1b1b20;border:1px solid #2a2a31;align-self:flex-start}
-.asklog .u{background:var(--coral);color:#111;align-self:flex-end;font-weight:500}
-.asklog .m a{color:var(--coral)}
-.asklog .typing{display:inline-flex;gap:4px}.asklog .typing i{width:6px;height:6px;border-radius:50%;background:#a8a8a2;animation:tp 1s infinite}.asklog .typing i:nth-child(2){animation-delay:.15s}.asklog .typing i:nth-child(3){animation-delay:.3s}
-@keyframes tp{50%{opacity:.2;transform:translateY(-3px)}}
-.askchips{display:flex;gap:6px;flex-wrap:wrap;padding:0 16px 10px}
-.askchips button{border:1px solid #333;background:transparent;color:#d2d2cc;font:500 12.5px Inter,sans-serif;padding:6px 10px;border-radius:3px;cursor:pointer;transition:border-color .2s,color .2s}
-.askchips button:hover{border-color:var(--coral);color:#fff}
-.askf{display:flex;gap:8px;padding:12px;border-top:1px solid #2a2a31}
-.askf input{flex:1;height:42px;padding:0 12px;border:1px solid #333;border-radius:4px;background:#08080a;color:#eee;font:15px Inter,sans-serif}
-.askf input:focus{outline:none;border-color:var(--coral)}
-.askf button{width:42px;border:0;border-radius:4px;background:var(--coral);color:#111;font-size:18px;font-weight:700;cursor:pointer}
-@media(prefers-reduced-motion:reduce){.askp,.asklog .m{animation:none}.askb .dot{animation:none}}
-</style>
 <script>(()=>{
 const KB=[
 {k:'who anu razin kt about yourself introduce person you',a:"Anu Razin KT works across applied artificial intelligence, legal technology and 3D educational media, and is based in Kerala, India. Anu learns by building small, practical tools and shares them openly as they develop."},
 {k:'where location based live from country city india kerala',a:"Anu is based in Kerala, India."},
-{k:'projects working building what do make build',a:"Two projects are in active development: the <b>High Court Citation Checker</b>, which flags fake or wrong Indian High Court citations in AI-drafted legal text, and the <b>3D Explainer Shorts Creator Bundle</b>, a Claude Code plugin and Windows installer for making 3D explainer videos. <a href=\"#project\">See the projects</a>."},
+{k:'projects working building what do make build',a:"Anu has three projects: <b>Crux</b>, a free CBSE Class 12 exam mentor app, the <b>High Court Citation Checker</b>, which flags fake or wrong Indian High Court citations in AI-drafted legal text, and the <b>3D Explainer Shorts Creator Bundle</b>, a Claude Code plugin and Windows installer for making 3D explainer videos. <a href=\"#project\">See the projects</a>."},
 {k:'citation checker high court legal law court cases fake judgments lawyer',a:"The High Court Citation Checker is a free tool that flags fake or wrong Indian High Court case citations in legal text drafted with AI. You paste a draft, it finds every citation and checks each one against a database of 17.8 million public Indian court judgments. Matches are marked verified, and anything it can't find is flagged."},
 {k:'status stage ready released available use try checker prototype bombay',a:"The citation checker is at an early stage. A working prototype covers the Bombay High Court, and more High Courts come next. It isn't public yet."},
 {k:'3d explainer shorts bundle kit blender plugin installer claude code windows gpu',a:"The 3D Explainer Shorts Creator Bundle is a Claude Code plugin with a one-click Windows installer. It sets up a 3D explainer studio (Blender with MCP, MPFB human models, free textures, Python, ffmpeg, Node and uv), detects your graphics card and sets rendering to match. It's in development and being prepared for release to other creators."},
+{k:'cbse class 12 exam mentor crux app study notes syllabus timetable board exams students',a:"Crux is a free CBSE Class 12 exam mentor app Anu built: short notes by chapter, the syllabus, an exam timetable, daily streaks and a button to ask a doubt. Progress stays on your phone, with no account. <a href=\"#mentor\">See Crux</a>"},
 {k:'oddlyx youtube channel videos shorts animation content',a:"ODDLYX is Anu's YouTube channel, run on the side: short animated explainers on science, engineering and history, each answering a real question in under a minute. <a href=\"https://www.youtube.com/@oddlyxfr\" target=\"_blank\" rel=\"noopener\">Visit the channel</a>."},
 {k:'services hire help offer work with collaborate freelance',a:"Anu can help with animated explainer videos, educational content (research, scripting and production of short-form videos) and practical AI tools and plugins. <a href=\"#contact\">Get in touch</a>."},
 {k:'contact email reach message talk connect',a:"Email <a href=\"mailto:anurazinkt@gmail.com\">anurazinkt@gmail.com</a>. Anu is also on <a href=\"https://github.com/anurazinkt\" target=\"_blank\" rel=\"noopener\">GitHub</a>, <a href=\"https://www.instagram.com/anu.rzin/\" target=\"_blank\" rel=\"noopener\">Instagram</a> and <a href=\"https://www.youtube.com/@oddlyxfr\" target=\"_blank\" rel=\"noopener\">YouTube</a>."},
@@ -757,48 +869,12 @@ if(hi){new MutationObserver(()=>{if(hi.classList.contains('gone'))show()}).obser
 window.askOpen=open;
 })()</script>
 
-<style>
-
-/* UI/UX Pro Max checklist: contrast, focus, pointer, reduced motion */
-.band:not(.dark) .label,.band:not(.dark) .pill{color:#92650c;border-color:#92650c}
-.band:not(.dark) .label::before{background:#92650c}
-:where(a,button,summary,input,[tabindex]):focus-visible{outline:2px solid var(--coral);outline-offset:3px}
-button,summary,[role=button]{cursor:pointer}
-/* CINEMATIC LAYER: letterbox intro, silk shader, grain, vignette, scroll reveals */
-.cine-intro{position:fixed;inset:0;z-index:100;pointer-events:none;display:grid;place-items:center;background:#050505;animation:ciFade .9s ease 2.6s forwards}
-.cine-intro .bar{animation:ciBar 1.1s cubic-bezier(.7,0,.2,1) 2.3s forwards}@keyframes ciBar{to{height:0}}
-.ci-name{animation:ciOut 1s cubic-bezier(.7,0,.2,1) 2.2s forwards}@keyframes ciOut{to{transform:scale(.92);opacity:0;filter:blur(6px)}}
-.cine-intro .bar{position:absolute;left:0;right:0;height:12vh;background:#000;z-index:2}.cine-intro .bar.t{top:0}.cine-intro .bar.b{bottom:0}
-.ci-name{text-align:center;color:#f1efea}
-.ci-name span{display:block;font:600 clamp(40px,8vw,120px)/1 "Space Grotesk",sans-serif;letter-spacing:.02em;filter:blur(18px);opacity:0;transform:scale(1.08);animation:ciName 1.6s cubic-bezier(.2,.7,.1,1) .2s forwards}
-.ci-name small{display:block;margin-top:18px;font:500 12px "JetBrains Mono",monospace;letter-spacing:.3em;text-transform:uppercase;color:#e3b341;opacity:0;animation:ciSub 1s ease 1.1s forwards}
-@keyframes ciName{60%{filter:blur(0);opacity:1;transform:none;letter-spacing:-.02em}100%{filter:blur(0);opacity:1;transform:none;letter-spacing:-.03em}}
-@keyframes ciSub{to{opacity:1}}
-@keyframes ciFade{to{opacity:0;visibility:hidden}}
-.cine-grain{position:fixed;inset:-50%;z-index:90;pointer-events:none;opacity:.07;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:grain 1s steps(6) infinite}
-@keyframes grain{0%{transform:translate(0,0)}20%{transform:translate(-4%,3%)}40%{transform:translate(3%,-5%)}60%{transform:translate(-6%,-2%)}80%{transform:translate(5%,4%)}100%{transform:translate(0,0)}}
-.hero::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:0;background:radial-gradient(ellipse at 50% 45%,transparent 40%,#000a 100%)}
-#silk{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:0;transition:opacity 2s ease .4s}#silk.on{opacity:1}
-.hero h1{font-size:clamp(50px,6.4vw,96px);letter-spacing:-.04em}
-.hero .wrap{min-height:calc(100vh - 220px)}
-/* scroll reveals: clip-path wipe on section headings, depth on figures */
-.cine .head h2,.cine .ab-h,.cine .pj h3,.cine .contact h2{clip-path:inset(0 0 100% 0);transform:translateY(30px);transition:clip-path 1.1s cubic-bezier(.7,0,.2,1),transform 1.1s cubic-bezier(.2,.7,.1,1)}
-.cine .rv.in .head h2,.cine .rv.in h2,.cine .rv.in.ab-h,.cine .in .ab-h,.cine .in h3,.cine .in .pj h3,.cine .contact.in h2,.cine .head.in h2{clip-path:inset(-10% 0 -20% 0);transform:none}
-.cine .viz{transform:perspective(1200px) rotateX(8deg) translateY(40px) scale(.96);opacity:.0;transition:transform 1.4s cubic-bezier(.2,.7,.1,1),opacity 1s}
-.cine .viz.vin{transform:none;opacity:1}
-.cine .band{position:relative}
-.cine-word{position:absolute;left:0;right:0;top:clamp(10px,3vw,40px);overflow:hidden;white-space:nowrap;pointer-events:none;z-index:0;font:700 clamp(80px,16vw,240px)/1 "Space Grotesk",sans-serif;letter-spacing:-.05em;color:transparent;-webkit-text-stroke:1px color-mix(in srgb,currentColor 10%,transparent);opacity:.9}
-.cine-word span{display:inline-block;will-change:transform}
-.cine .band>.wrap{position:relative;z-index:1}
-@media(prefers-reduced-motion:reduce){.cine-intro{display:none}.cine-grain{animation:none}.cine .head h2,.cine .ab-h,.cine .pj h3,.cine .contact h2,.cine .viz{clip-path:none;transform:none;opacity:1;transition:none}}
-.ci-on .hero h1 .ln>span,.ci-on .hero .fade{animation-delay:2.7s!important}
-</style>
 <script>(()=>{
 document.documentElement.classList.add('cine');
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const intro=document.getElementById('cineIntro');if(intro){intro.addEventListener('animationend',e=>{if(e.animationName==='ciFade')intro.remove()});if(sessionStorage.getItem('ci')){intro.remove()}sessionStorage.setItem('ci',1)}
+const intro=document.getElementById('cineIntro');if(intro){intro.addEventListener('animationend',e=>{if(e.animationName==='ciFade')intro.remove()});if(!document.documentElement.classList.contains('ci-on'))intro.remove();try{sessionStorage.setItem('ci',1)}catch(e){}}
 // outline words drifting behind sections
-const words={about:'ABOUT',project:'PROJECTS',side:'ODDLYX',code:'CODE',services:'SERVICES'};
+const words={about:'ABOUT',project:'PROJECTS',mentor:'CBSE 12',side:'ODDLYX',code:'CODE',services:'SERVICES'};
 const drift=[];for(const id in words){const s=document.getElementById(id);if(!s)continue;const w=document.createElement('div');w.className='cine-word';w.setAttribute('aria-hidden','true');w.innerHTML=`<span>${(words[id]+' · ').repeat(4)}</span>`;s.prepend(w);drift.push([s,w.firstChild])}
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vin','in');io.unobserve(e.target)}}),{threshold:.15});
 document.querySelectorAll('.viz,.ab-h,.contact').forEach(el=>io.observe(el));
