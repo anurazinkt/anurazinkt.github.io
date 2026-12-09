@@ -30,7 +30,7 @@
 <link rel="icon" href="img/profile.jpg">
 <meta name="theme-color" content="#ffffff">
 <style>
-:root{--ink:#00063d;--ink-2:#0011a7;--muted:#4a4e6e;--line:#00063d24;--bg:#fff;--soft:#f2f2f3;--act:#d42d17;--act-h:#801a10;
+:root{--ease-out:cubic-bezier(.23,1,.32,1);--ink:#00063d;--ink-2:#0011a7;--muted:#4a4e6e;--line:#00063d24;--bg:#fff;--soft:#f2f2f3;--act:#d42d17;--act-h:#801a10;
 --mint:#e6ffd9;--mint-ink:#103a00;--sky:#ceebff;--butter:#fffdd9;--pink:#ffe8e2;--pink-ink:#5a003c;
 --serif:"Source Serif 4",Georgia,serif;--sans:Inter,Arial,sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace;--wrap:1280px;--gut:clamp(20px,5vw,80px)}
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:80px}
@@ -46,7 +46,7 @@ p{margin:0}
 .wrap{max-width:calc(var(--wrap) + 2*var(--gut));margin:0 auto;padding:0 var(--gut)}
 .label{font:500 13px/1.4 var(--mono);text-transform:none;letter-spacing:0;color:var(--muted)}
 .lead{font-size:clamp(18px,1.6vw,21px);line-height:1.5;color:var(--muted);max-width:40em}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:12px 24px;border-radius:4px;border:1px solid var(--ink);font:500 16px/1.2 var(--sans);text-decoration:none;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:12px 24px;border-radius:4px;border:1px solid var(--ink);font:500 16px/1.2 var(--sans);text-decoration:none;cursor:pointer;transition:background .18s var(--ease-out),color .18s var(--ease-out),border-color .18s var(--ease-out),transform .12s var(--ease-out)}
 .btn--p{background:var(--act);border-color:var(--act);color:#fff}.btn--p:hover{background:var(--act-h);border-color:var(--act-h)}
 .btn--s{background:transparent;color:var(--ink)}.btn--s:hover{background:var(--ink);color:#fff}
 .btns{display:flex;flex-wrap:wrap;gap:12px}
@@ -56,7 +56,7 @@ p{margin:0}
 /* nav */
 .nav{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line)}
 .nav .wrap{display:flex;align-items:center;gap:24px;height:68px}
-.logo{font:500 22px/1 var(--serif);letter-spacing:-.02em;text-decoration:none;margin-right:auto;display:flex;align-items:center;gap:10px}
+.logo{font:500 22px/1 var(--serif);letter-spacing:-.02em;text-decoration:none;margin-right:auto;display:flex;align-items:center;gap:10px;min-height:44px}
 .logo i{width:10px;height:10px;border-radius:50%;background:var(--act)}
 .nav ul{display:flex;gap:4px;list-style:none;margin:0;padding:0}
 .nav ul a{display:block;padding:10px 12px;text-decoration:none;font-size:16px;border-radius:4px}.nav ul a:hover{background:var(--soft)}
@@ -170,7 +170,7 @@ section{padding:clamp(72px,9vw,128px) 0}
 .stepper-circle{width:40px;height:40px;flex:none;border-radius:50%;display:flex;align-items:center;justify-content:center;margin-right:16px;z-index:2;box-sizing:border-box;background:#fff}
 .stepper-completed .stepper-circle{background-color:#0f172a;color:white}
 .stepper-active .stepper-circle{border:2px solid #0f172a;color:#0f172a}
-.stepper-pending .stepper-circle{border:2px solid #e2e8f0;color:#94a3b8}
+.stepper-pending .stepper-circle{border:2px solid #e2e8f0;color:#64748b}
 .stepper-content{flex:1}
 .stepper-title{font-weight:600;margin-bottom:4px}
 .stepper-completed .stepper-title,.stepper-active .stepper-title{color:#0f172a}
@@ -178,7 +178,7 @@ section{padding:clamp(72px,9vw,128px) 0}
 .stepper-status{font-size:13px;display:inline-block;padding:2px 8px;border-radius:12px;margin-top:4px}
 .stepper-completed .stepper-status{background-color:#dcfce7;color:#166534}
 .stepper-active .stepper-status{background-color:#dbeafe;color:#1d4ed8}
-.stepper-pending .stepper-status{background-color:#f1f5f9;color:#64748b}
+.stepper-pending .stepper-status{background-color:#f1f5f9;color:#475569}
 .stepper-time{font-size:13px;color:#64748b;margin-top:4px;line-height:1.45}
 /* ask */
 .askp{display:flex;flex-direction:column;height:520px;border:1px solid var(--ink);border-radius:2px;background:#fff;overflow:hidden}
@@ -189,7 +189,8 @@ section{padding:clamp(72px,9vw,128px) 0}
 .asklog .b{background:var(--sky);align-self:flex-start}.asklog .u{background:var(--ink);color:#fff;align-self:flex-end}
 .asklog .m a{color:inherit}
 .askchips{display:flex;flex-wrap:wrap;gap:8px;padding:0 24px 12px}
-.askchips button{min-height:40px;padding:0 14px;border:1px solid var(--line);border-radius:999px;background:var(--soft);color:var(--ink);font:500 14px var(--sans);cursor:pointer}.askchips button:hover{border-color:var(--ink)}
+.askchips button{min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:999px;background:var(--soft);color:var(--ink);font:500 14px var(--sans);cursor:pointer}.askchips button:hover{border-color:var(--ink)}
+@media(max-width:600px){.askchips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;scroll-padding:0 24px;-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent)}.askchips::-webkit-scrollbar{display:none}.askchips button{flex:none}}
 .askf{display:flex;gap:10px;padding:14px 24px;border-top:1px solid var(--line)}
 .askf input{flex:1;min-width:0;height:48px;padding:0 14px;border:1px solid var(--ink);border-radius:4px;font:inherit;font-size:16px;color:var(--ink)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
@@ -201,8 +202,17 @@ footer .btns{margin-top:32px}
 footer .btn--s{color:#fff;border-color:#fff}footer .btn--s:hover{background:#fff;color:var(--ink)}
 .fcols{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:32px;margin-top:clamp(64px,8vw,104px);padding-top:32px;border-top:1px solid #ffffff33}
 .fcols h3{font:500 13px var(--mono);color:#c9cbe0;margin-bottom:12px}
-.fcols ul{list-style:none;margin:0;padding:0}.fcols li a{display:inline-flex;min-height:40px;align-items:center;text-decoration:none;color:#fff}.fcols li a:hover{text-decoration:underline}
-.fcols .logo{color:#fff}
+.fcols ul{list-style:none;margin:0;padding:0}.fcols li a{display:inline-flex;min-height:44px;align-items:center;text-decoration:none;color:#fff}.fcols li a:hover{text-decoration:underline}
+.fcols .logo{color:#fff;align-self:flex-start;display:inline-flex}
+footer :focus-visible{outline-color:#fff}
+/* pressed feedback (UI UX Pro Max: tap feedback without layout shift) */
+.btn:active,.menu:active,.askchips button:active{transform:scale(.97)}
+.menu,.askchips button{transition:transform .12s var(--ease-out),border-color .18s var(--ease-out)}
+/* motion (design-motion-principles): chat messages and the phone menu enter instead of snapping in */
+.asklog .m,.tl-loader{transition:opacity .22s var(--ease-out),transform .22s var(--ease-out),filter .22s var(--ease-out)}
+@starting-style{.asklog .m,.tl-loader{opacity:0;transform:translateY(6px);filter:blur(2px)}}
+.nav ul{transition:opacity .2s var(--ease-out),translate .2s var(--ease-out)}
+@starting-style{.nav.open ul{opacity:0;translate:0 -6px}}.repos a:active,.hx-row:active{background:var(--line)}
 .legal{margin-top:40px;font:500 13px var(--mono);color:#c9cbe0}
 .logo,.nav .btn{white-space:nowrap}
 @media(max-width:440px){.nav .wrap{gap:8px}.logo{font-size:19px;gap:8px}.nav .btn,.menu{padding:0 12px;font-size:15px}}
