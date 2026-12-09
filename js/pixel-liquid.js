@@ -4,7 +4,7 @@
   auto-demo that gives way to the cursor). Needs window.THREE (js/three.min.js).
 
   Usage: <div data-pixel-liquid></div> inside a position:relative parent.
-  Optional attributes: data-palette="#fff,#ceebff,..." data-pixel-size="18"
+  Optional attributes: data-palette="#fff,#ceebff,..." data-bg="#ffffff" data-pixel-size="18"
 */
 (function () {
   'use strict';
@@ -113,7 +113,7 @@
       renderer = new THREE.WebGLRenderer({ antialias: false, alpha: true, premultipliedAlpha: false, powerPreference: 'low-power' });
     } catch (e) { return; }
     renderer.autoClear = false;
-    renderer.setClearColor(0xffffff, 0);
+    renderer.setClearColor(new THREE.Color((el.dataset.bg || '#ffffff').trim()), 0);
     renderer.setPixelRatio(1);
     var canvas = renderer.domElement;
     canvas.setAttribute('aria-hidden', 'true');
@@ -145,7 +145,7 @@
     var palette = paletteTexture(stops), bayer = bayerTexture();
     var out = pass(face_vert, color_frag, {
       velocity: { value: f.vel0.texture }, palette: { value: palette }, uBayer: { value: bayer },
-      bgColor: { value: new THREE.Vector4(1, 1, 1, 0) }, uTime: { value: 0 }, uRes: { value: new THREE.Vector2(W, H) },
+      bgColor: { value: (function () { var c = new THREE.Color((el.dataset.bg || '#ffffff').trim()); return new THREE.Vector4(c.r, c.g, c.b, 0); })() }, uTime: { value: 0 }, uRes: { value: new THREE.Vector2(W, H) },
       uPixelSize: { value: opts.pixelSize }, uGain: { value: 1.7 }, boundarySpace: { value: new THREE.Vector2() }, px: { value: new THREE.Vector2() }
     }, { transparent: true, depthWrite: false });
     var cam = new THREE.Camera();
