@@ -280,9 +280,6 @@ h1,h2,h3{font-family:var(--sans)}
 .jhero .pliq{-webkit-mask-image:none;mask-image:none}
 @media(max-width:640px){.jhero{min-height:0}.jfig{bottom:auto;top:112px;translate:-50% 0;width:min(100vw,440px)}.jhero-foot{margin-top:min(76vw,340px)}.jhero-foot{flex-direction:column;align-items:center;text-align:center}.jtag{max-width:none}}
 /* marquee */
-.jmarq{padding:clamp(96px,10vw,160px) 0 40px;overflow:hidden;display:grid;gap:12px}
-.jrow{display:flex;gap:12px;width:max-content;will-change:transform}
-.jrow img{width:clamp(160px,18vw,260px);height:clamp(230px,26vw,380px);object-fit:cover;border-radius:16px;flex:none;border:1px solid var(--line)}
 /* about */
 .jabout{min-height:90svh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(40px,5vw,64px);padding:80px 20px;text-align:center}
 .jreveal{max-width:600px;color:var(--ink);font:500 clamp(17px,2vw,22px)/1.65 var(--sans)}
@@ -322,7 +319,7 @@ section h2:not(.big){font:800 clamp(34px,5vw,64px)/1 var(--sans);text-transform:
 .jcode{padding:clamp(72px,9vw,128px) 0}
 footer h2{font:900 clamp(40px,7vw,104px)/1 var(--sans);text-transform:uppercase}
 footer .btns .btn--p{background:linear-gradient(123deg,#18011f 7%,#b600a8 37%,#7621b0 72%,#be4c00 100%);color:#fff;border:0;outline:2px solid #fff;outline-offset:-3px}
-@media(prefers-reduced-motion:reduce){.fade,.jfig picture{animation:none}.reveal{opacity:1;transform:none}.jreveal span{opacity:1}.jrow{transform:none!important}.jcard{transform:none}}
+@media(prefers-reduced-motion:reduce){.fade,.jfig picture{animation:none}.reveal{opacity:1;transform:none}.jreveal span{opacity:1}.jcard{transform:none}}
 </style>
 </head>
 <body>
@@ -341,10 +338,6 @@ footer .btns .btn--p{background:linear-gradient(123deg,#18011f 7%,#b600a8 37%,#7
     <div class="jfig fade" style="--d:.6s" data-magnet><picture><source srcset="img/cutout-hs.webp" type="image/webp"><img src="img/cutout-hs.png" alt="Anu Razin KT, smiling, in a light green shirt" width="600" height="481" fetchpriority="high" draggable="false"></picture></div>
   </section>
 
-  <section class="jmarq" aria-label="Work in pictures" data-marq>
-    <div class="jrow" data-dir="1"><img src="img/22pfp-jAW30.jpg" alt="" loading="lazy" width="200" height="300"><img src="img/crux-notes.jpg" alt="" loading="lazy" width="200" height="300"><img src="img/UAcq0FuxlIc.jpg" alt="" loading="lazy" width="200" height="300"><img src="img/crux-syllabus.jpg" alt="" loading="lazy" width="200" height="300"><img src="img/E4O4uUJtZxM.jpg" alt="" loading="lazy" width="200" height="300"><img src="img/gNezha9bMy0.jpg" alt="" loading="lazy" width="200" height="300"><img src="img/22pfp-jAW30.jpg" alt="" loading="lazy" width="200" height="300"><img src="img/crux-notes.jpg" alt="" loading="lazy" width="200" height="300"><img src="img/UAcq0FuxlIc.jpg" alt="" loading="lazy" width="200" height="300"><img src="img/crux-syllabus.jpg" alt="" loading="lazy" width="200" height="300"><img src="img/E4O4uUJtZxM.jpg" alt="" loading="lazy" width="200" height="300"><img src="img/gNezha9bMy0.jpg" alt="" loading="lazy" width="200" height="300"><img src="img/22pfp-jAW30.jpg" alt="" loading="lazy" width="200" height="300"><img src="img/crux-notes.jpg" alt="" loading="lazy" width="200" height="300"><img src="img/UAcq0FuxlIc.jpg" alt="" loading="lazy" width="200" height="300"><img src="img/crux-syllabus.jpg" alt="" loading="lazy" width="200" height="300"><img src="img/E4O4uUJtZxM.jpg" alt="" loading="lazy" width="200" height="300"><img src="img/gNezha9bMy0.jpg" alt="" loading="lazy" width="200" height="300"></div>
-    <div class="jrow" data-dir="-1"><img src="img/crux-syllabus.jpg" alt="" loading="lazy" width="200" height="300"><img src="img/E4O4uUJtZxM.jpg" alt="" loading="lazy" width="200" height="300"><img src="img/gNezha9bMy0.jpg" alt="" loading="lazy" width="200" height="300"><img src="img/22pfp-jAW30.jpg" alt="" loading="lazy" width="200" height="300"><img src="img/crux-notes.jpg" alt="" loading="lazy" width="200" height="300"><img src="img/UAcq0FuxlIc.jpg" alt="" loading="lazy" width="200" height="300"><img src="img/crux-syllabus.jpg" alt="" loading="lazy" width="200" height="300"><img src="img/E4O4uUJtZxM.jpg" alt="" loading="lazy" width="200" height="300"><img src="img/gNezha9bMy0.jpg" alt="" loading="lazy" width="200" height="300"><img src="img/22pfp-jAW30.jpg" alt="" loading="lazy" width="200" height="300"><img src="img/crux-notes.jpg" alt="" loading="lazy" width="200" height="300"><img src="img/UAcq0FuxlIc.jpg" alt="" loading="lazy" width="200" height="300"><img src="img/crux-syllabus.jpg" alt="" loading="lazy" width="200" height="300"><img src="img/E4O4uUJtZxM.jpg" alt="" loading="lazy" width="200" height="300"><img src="img/gNezha9bMy0.jpg" alt="" loading="lazy" width="200" height="300"><img src="img/22pfp-jAW30.jpg" alt="" loading="lazy" width="200" height="300"><img src="img/crux-notes.jpg" alt="" loading="lazy" width="200" height="300"><img src="img/UAcq0FuxlIc.jpg" alt="" loading="lazy" width="200" height="300"></div>
-  </section>
 
   <section class="jabout" id="about" aria-labelledby="about-h">
     <h2 id="about-h" class="grad big reveal">About me</h2>
