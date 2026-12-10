@@ -49,6 +49,7 @@ Hero pixel liquid: `data-bg="#0c0c0c"`, grey palette `#0c0c0c,#121417,#1c2026,#2
   fallback) is a tight head-and-shoulders cut-out like the person's old profile crop (they chose
   it 10 Dec); it stands in front of the name, edges fade out, fades up on load. On fine pointers
   it drifts up to 40px x / 30px y toward the pointer while the name tilts the opposite way.
+- **Ask button**: floating "Ask about Anu" pill bottom right (dark, hairline border, green dot), hidden on the hero and while the chat is on screen; it scrolls to the chat and focuses the input. Not labelled "AI": answers come from site text, no AI model.
 - No thumbnail marquee under the hero (removed 10 Dec: person said it looked unprofessional).
 - **About**: giant gradient "About me", paragraph whose words light up one by one on scroll.
 - **Services**: white sheet with large rounded top corners; numbered rows (tabular 01/02/03,
