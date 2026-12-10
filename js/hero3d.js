@@ -25,7 +25,7 @@
   /* a tiny studio for reflections: soft boxes around a dark green room */
   const pmrem = new T.PMREMGenerator(renderer);
   const room = new T.Scene();
-  room.background = new T.Color('#0F2A22');
+  room.background = new T.Color('#dfe2dc');
   const box = (w, h, x, y, z, c, ry = 0) => {
     const m = new T.Mesh(new T.PlaneGeometry(w, h), new T.MeshBasicMaterial({ color: c, side: T.DoubleSide }));
     m.position.set(x, y, z); m.lookAt(0, 0, 0); m.rotation.z += ry; room.add(m);
@@ -52,7 +52,7 @@
 
   /* a thin chalk ring orbiting it */
   const ring = new T.Mesh(new T.TorusGeometry(1.95, 0.045, 24, 160),
-    new T.MeshPhysicalMaterial({ color: '#F1F4EC', metalness: 0.2, roughness: 0.2, clearcoat: 1 }));
+    new T.MeshPhysicalMaterial({ color: '#2a2f36', metalness: 0.2, roughness: 0.2, clearcoat: 1 }));
   ring.rotation.set(1.2, 0.3, 0); group.add(ring);
   const dot = new T.Mesh(new T.SphereGeometry(0.16, 32, 32),
     new T.MeshPhysicalMaterial({ color: '#F5D547', roughness: 0.15, clearcoat: 1 }));
