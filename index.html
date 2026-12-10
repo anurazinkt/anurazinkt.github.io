@@ -329,6 +329,45 @@ footer .wrap>.label{display:block}
 footer{--ink:#FAFAF7;--muted:#a9b0b8;--line:rgba(255,255,255,.14);background:#121417;color:var(--ink)}
 footer :focus-visible{outline-color:var(--yellow)}
 .status .dot{background:#1fae6a}
+
+/* ---------- About: animated portrait stage ---------- */
+#about{overflow:hidden}
+#about .wrap{position:relative;z-index:1}
+.pmq{position:relative;margin-top:clamp(56px,7vw,104px);z-index:0;display:grid;gap:0;pointer-events:none;white-space:nowrap;font:800 clamp(64px,13vw,210px)/.9 var(--display);font-stretch:120%;font-variation-settings:"wdth" 120;text-transform:uppercase;letter-spacing:-.01em}
+.pmq span{display:block;will-change:transform}
+.pmq .r1{color:rgba(18,20,23,.05)}
+.pmq .r1{color:var(--ink)}.pmq .r2{color:transparent;-webkit-text-stroke:1.5px var(--coral)}
+.pstage{position:relative;padding:28px 36px 44px 0}
+.port{display:block;padding-top:0;overflow:visible;border:0;background:none;transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .5s var(--ease);transform-style:preserve-3d}
+.port::before,.port::after{content:none}
+.pin{position:relative;overflow:hidden;border:1px solid var(--line);background:radial-gradient(70% 60% at 50% 75%,rgba(255,122,89,.28),rgba(255,216,74,.12) 45%,transparent 75%),var(--card);padding-top:28px;clip-path:inset(100% 0 0 0);transition:clip-path 1.3s var(--ease)}
+.pin img{width:100%;height:auto;transform:scale(1.25) translateY(6%);transition:transform 1.8s var(--ease);-webkit-mask-image:linear-gradient(transparent,#000 13%,#000 86%,transparent);mask-image:linear-gradient(transparent,#000 13%,#000 86%,transparent)}
+.port.shown .pin{clip-path:inset(0)}.port.shown .pin img{transform:none}
+.glare{position:absolute;inset:0;pointer-events:none;background:radial-gradient(40% 40% at var(--gx,50%) var(--gy,30%),rgba(255,255,255,.55),transparent 70%);mix-blend-mode:soft-light;opacity:0;transition:opacity .4s}
+.port:hover .glare{opacity:1}
+.port figcaption{position:static;margin-top:10px;opacity:0;transform:translateY(8px);transition:opacity .6s .9s,transform .6s .9s var(--ease)}
+.port.shown figcaption{opacity:1;transform:none}
+.cn{position:absolute;width:22px;height:22px;border:2px solid var(--coral);transition:transform 1s var(--spring) .7s,opacity .4s .7s;opacity:0}
+.cn.tl{left:-8px;top:-8px;border-right:0;border-bottom:0;transform:translate(-24px,-24px)}
+.cn.tr{right:-8px;top:-8px;border-left:0;border-bottom:0;transform:translate(24px,-24px)}
+.cn.bl{left:-8px;bottom:22px;border-right:0;border-top:0;transform:translate(-24px,24px)}
+.cn.br{right:-8px;bottom:22px;border-left:0;border-top:0;transform:translate(24px,24px)}
+.port.shown .cn{opacity:1;transform:none}
+.spin{position:absolute;right:-8px;top:-20px;width:clamp(96px,10vw,132px);height:auto;z-index:3;rotate:var(--rot,0deg);scale:0;transition:scale .8s var(--spring) 1s}
+.spin text{font:500 9.6px var(--mono);letter-spacing:.12em;fill:#FAFAF7}
+.pstage.shown .spin{scale:1}
+.chip{position:absolute;z-index:3;display:inline-flex;align-items:center;gap:8px;padding:7px 12px;background:var(--card);border:1px solid var(--ink);font:500 12px/1 var(--mono);text-transform:uppercase;letter-spacing:.04em;white-space:nowrap;box-shadow:4px 4px 0 var(--ink);translate:0 var(--py,0px);opacity:0;scale:.6;transition:opacity .4s,scale .7s var(--spring)}
+.chip b{width:8px;height:8px;border-radius:50%;background:var(--c,var(--coral))}
+.pstage.shown .chip{opacity:1;scale:1}
+.chip span{display:block}
+.ch1{left:-22px;top:22%;--c:var(--coral);transition-delay:1.1s;animation:cbob 5s ease-in-out infinite}
+.ch2{right:-14px;top:46%;--c:var(--yellow);transition-delay:1.25s;animation:cbob 6s ease-in-out -2s infinite}
+.ch3{left:6%;bottom:24%;--c:var(--sky);transition-delay:1.4s;animation:cbob 5.5s ease-in-out -1s infinite}
+.ch4{right:10%;bottom:13%;--c:#7bd44f;transition-delay:1.55s;animation:cbob 6.5s ease-in-out -3s infinite}
+@keyframes cbob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-8px) rotate(2deg)}}
+@media(max-width:900px){.pstage{max-width:480px;padding:28px 18px 44px 0}}
+@media(max-width:600px){.chip{font-size:11px;padding:6px 9px}.ch1{left:-6px}.ch2{right:-4px}.spin{right:-2px;top:-24px}.pmq{font-size:clamp(56px,20vw,110px)}}
+@media(prefers-reduced-motion:reduce){.pin{clip-path:none}.pin img{transform:none}.cn,.chip,.port figcaption{opacity:1;transform:none;scale:1}.spin{scale:1}}
 </style>
 </head>
 <body>
@@ -386,14 +425,26 @@ footer :focus-visible{outline-color:var(--yellow)}
     <div class="wrap">
       <div class="sec-h"><h2 id="about-h" class="reveal">About</h2><span class="label">(01) Kerala, India</span></div>
       <div class="about-g">
-        <figure class="port reveal" style="margin:0" data-magnet><picture><source srcset="img/cutout-hs.webp" type="image/webp"><img src="img/cutout-hs.png" alt="Anu Razin KT, smiling, in a light green shirt" width="600" height="492" loading="lazy" draggable="false"></picture><figcaption class="label">Anu Razin KT</figcaption></figure>
+        <div class="pstage" id="pstage">
+          <figure class="port" id="port" style="margin:0">
+            <div class="pin"><picture><source srcset="img/cutout-hs.webp" type="image/webp"><img src="img/cutout-hs.png" alt="Anu Razin KT, smiling, in a light green shirt" width="600" height="492" loading="lazy" draggable="false"></picture><span class="glare" aria-hidden="true"></span></div>
+            <i class="cn tl" aria-hidden="true"></i><i class="cn tr" aria-hidden="true"></i><i class="cn bl" aria-hidden="true"></i><i class="cn br" aria-hidden="true"></i>
+            <figcaption class="label">Anu Razin KT · Kerala, India</figcaption>
+          </figure>
+          <svg class="spin" id="spin" viewBox="0 0 120 120" aria-hidden="true"><defs><path id="cpath" d="M60,60 m-45,0 a45,45 0 1,1 90,0 a45,45 0 1,1 -90,0"/></defs><circle cx="60" cy="60" r="58" fill="#121417"/><text><textPath href="#cpath">LEARNING BY BUILDING • SHARING IT OPENLY • </textPath></text><polygon points="60,40 65,54 80,55 68,64 72,79 60,70 48,79 52,64 40,55 55,54" fill="#FF7A59"/></svg>
+          <span class="chip ch1" data-sp="-.12" aria-hidden="true"><b></b>Applied AI</span>
+          <span class="chip ch2" data-sp=".1" aria-hidden="true"><b></b>Legal tech</span>
+          <span class="chip ch3" data-sp="-.06" aria-hidden="true"><b></b>3D media</span>
+          <span class="chip ch4" data-sp=".14" aria-hidden="true"><b></b>Explainers</span>
+        </div>
         <div>
           <p class="jreveal" data-reveal>I'm interested in AI that people can check and rely on, and in visual media that makes difficult ideas easier to understand. I work where artificial intelligence meets law and education, and I learn by building small, practical tools and sharing them openly as they develop.</p>
-          <dl class="facts"><div><dt>Based in</dt><dd>Kerala, India</dd></div><div><dt>Focus</dt><dd>Applied AI, legal tech, 3D media</dd></div><div><dt>Side work</dt><dd>ODDLYX on YouTube</dd></div></dl>
+          <dl class="facts"><div><dt>Based in</dt><dd data-dec>Kerala, India</dd></div><div><dt>Focus</dt><dd data-dec>Applied AI, legal tech, 3D media</dd></div><div><dt>Side work</dt><dd data-dec>ODDLYX on YouTube</dd></div></dl>
           <div class="btns"><a class="btn btn--p" href="mailto:anurazinkt@gmail.com"><span data-scr>Contact me</span>[↗]</a></div>
         </div>
       </div>
     </div>
+      <div class="pmq" id="pmq" aria-hidden="true"><span class="r1">Anu Razin KT · Anu Razin KT · Anu Razin KT · Anu Razin KT ·</span><span class="r2">Learning by building · Sharing it openly · Learning by building ·</span></div>
   </section>
 
   <section class="sec" id="services" aria-labelledby="services-h">
@@ -624,8 +675,15 @@ if(fine&&pv&&work){const panes=[...pv.children];let tx=0,ty=0,cx=0,cy=0,run=0;
  work.querySelectorAll('.row').forEach(r=>{r.addEventListener('pointerenter',e=>{panes.forEach((p,i)=>p.classList.toggle('cur',i==r.dataset.pv));if(!pv.classList.contains('on')){cx=tx=e.clientX+24;cy=ty=e.clientY-120}pv.classList.add('on')});
   r.addEventListener('pointermove',e=>{tx=Math.min(e.clientX+28,innerWidth-320);ty=e.clientY-120;if(!run)run=requestAnimationFrame(loop)})});
  work.addEventListener('pointerleave',()=>pv.classList.remove('on'))}
-/* portrait drifts toward the pointer */
-const pf=document.querySelector('[data-magnet]');if(pf&&fine&&!still){const im=pf.querySelector('img');pf.addEventListener('pointermove',e=>{const r=pf.getBoundingClientRect();im.style.setProperty('--mx',((e.clientX-r.left)/r.width-.5)*28+'px');im.style.setProperty('--my',((e.clientY-r.top)/r.height-.5)*20+'px')});pf.addEventListener('pointerleave',()=>{im.style.setProperty('--mx','0px');im.style.setProperty('--my','0px')})}
+/* About: portrait reveal, 3D tilt + glare, spinning badge, chips parallax, marquee, decoding facts */
+const ps=document.getElementById('pstage'),port=document.getElementById('port'),spin=document.getElementById('spin'),pmq=document.getElementById('pmq');
+if(ps){const decode=el=>{const t=el.textContent;if(still)return;let f=0;const iv=setInterval(()=>{f++;const k=Math.floor(f/1.4);el.textContent=t.split('').map((c,i)=>c===' '||i<k?c:rg()).join('');if(k>=t.length){clearInterval(iv);el.textContent=t}},30)};
+ new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){port.classList.add('shown');ps.classList.add('shown');document.querySelectorAll('[data-dec]').forEach((d,i)=>setTimeout(()=>decode(d),600+i*180));o.disconnect()}}),{threshold:.25}).observe(ps);
+ if(fine&&!still){port.addEventListener('pointermove',e=>{const r=port.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;port.style.setProperty('--ry',((x-.5)*14).toFixed(2)+'deg');port.style.setProperty('--rx',((.5-y)*10).toFixed(2)+'deg');port.style.setProperty('--gx',(x*100).toFixed(0)+'%');port.style.setProperty('--gy',(y*100).toFixed(0)+'%')});port.addEventListener('pointerleave',()=>{port.style.setProperty('--rx','0deg');port.style.setProperty('--ry','0deg')})}
+ const chips=[...ps.querySelectorAll('.chip')],rows=pmq?[...pmq.children]:[];let rot=0,last=scrollY,t0=performance.now();
+ if(!still){let vis=false;new IntersectionObserver(e=>{const v=e[0].isIntersecting;if(v&&!vis){vis=true;last=scrollY;t0=performance.now();loopA()}vis=v}).observe(pmq.parentElement);
+  const loopA=()=>{if(!vis)return;frameOnce();requestAnimationFrame(loopA)};var frameOnce=()=>{const now=performance.now(),dt=Math.min(64,now-t0);t0=now;const dy=scrollY-last;last=scrollY;rot+=dt*.02+dy*.35;spin.style.setProperty('--rot',rot.toFixed(1)+'deg');const r=ps.getBoundingClientRect(),c=(r.top+r.height/2-innerHeight/2);chips.forEach(ch=>ch.style.setProperty('--py',(c*+ch.dataset.sp).toFixed(1)+'px'));if(rows.length){const sr=pmq.parentElement.getBoundingClientRect(),o=(innerHeight-sr.top)*.35;rows[0].style.transform='translateX('+(-o)+'px)';rows[1].style.transform='translateX('+(o-innerWidth*.6)+'px)'}}}}
+
 
 /* loader bar, then the headline types itself out with scrambled glyphs */
 const G='ABCDEFGHJKLMNPQRSTUVWXYZ0123456789#%&*+=/<>';const rg=()=>G[Math.random()*G.length|0];
