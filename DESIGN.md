@@ -2,7 +2,7 @@
 
 Chosen by the person on 9 Dec 2026. They picked the "Dark studio" mood from
 [awesome-claude-design](https://github.com/VoltAgent/awesome-claude-design) and then approved a
-big-type portfolio layout (giant name, cut-out portrait, marquee, scroll-reveal About, white
+big-type portfolio layout (giant 3D name, head-and-shoulders cut-out portrait, scroll-reveal About, white
 Services list, stacking project cards). All words, photos and thumbnails are the person's own.
 No other brand's logo, name or copy. When the site and this file disagree, update this file to
 match the person's latest choice.
@@ -43,12 +43,13 @@ Hero pixel liquid: `data-bg="#0c0c0c"`, grey palette `#0c0c0c,#121417,#1c2026,#2
 
 ## 4. Component Stylings
 
-- **Hero**: grey pixel liquid behind, nav links on top (uppercase, spaced), giant gradient name,
-  tagline bottom left, "Contact me" pill bottom right. Portrait `img/cutout.webp` (PNG fallback)
-  sits centred at the bottom, over the name; fades up on load, drifts up to 40px x / 30px y toward
-  the pointer on fine pointers only.
-- **Marquee**: two rows of the person's own thumbnails and Crux screenshots, moving in opposite
-  directions with scroll.
+- **Hero**: grey pixel liquid behind, nav links on top (uppercase, spaced), giant gradient name
+  tilted back in 3D (rotateX 16deg, stacked 1px drop-shadows for thick edges, soft shadow under),
+  tagline bottom left, "Contact me" pill bottom right. Portrait `img/cutout-hs.webp` (PNG
+  fallback) is a tight head-and-shoulders cut-out like the person's old profile crop (they chose
+  it 10 Dec); it stands in front of the name, edges fade out, fades up on load. On fine pointers
+  it drifts up to 40px x / 30px y toward the pointer while the name tilts the opposite way.
+- No thumbnail marquee under the hero (removed 10 Dec: person said it looked unprofessional).
 - **About**: giant gradient "About me", paragraph whose words light up one by one on scroll.
 - **Services**: white sheet with large rounded top corners; numbered rows (tabular 01/02/03,
   fixed width), uppercase h3, short paragraph; Ask chat sits inside it.
@@ -73,7 +74,7 @@ stacking over each other. No drop shadows.
 Do:
 - Keep one gradient "Contact me" pill as the main action per view.
 - Keep touch targets at least 44px and text contrast at least 4.5:1.
-- Respect `prefers-reduced-motion`: no portrait drift, marquee, word reveal or card scaling.
+- Respect `prefers-reduced-motion`: no portrait drift, name tilt, word reveal or card scaling.
 - Add any new external host to the CSP meta tag (now self + Google Fonts only).
 - Use real content only; location is only "Kerala, India".
 
@@ -86,8 +87,8 @@ Don't:
 
 ## 8. Responsive Behavior
 
-- 800px: project cards stop stacking. 640px: portrait moves to the middle of the hero, tagline
-  and pill stack centred under it. 600px: Ask chips become one swipeable row.
+- 800px: project cards stop stacking. 640px: portrait sits just under the nav over the name,
+  tagline and pill stack centred under it, hero height fits its content. 600px: Ask chips become one swipeable row.
 - No horizontal page scroll at 375px. Hero name stays on one line.
 
 ## 9. Agent Prompt Guide
