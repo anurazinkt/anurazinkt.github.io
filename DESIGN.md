@@ -1,97 +1,77 @@
-# DESIGN.md: Anu Razin KT personal site ("Swiss grid, playful 3D")
+# DESIGN.md: Anu Razin KT personal site ("Reel-style studio portfolio")
 
-Chosen by the person on 10 Dec 2026. They asked for haoqi.design as a reference only (layout,
-type, motion and buttons), not a copy, with their own colours: they picked a white base. All
-words, photos and thumbnails are the person's own. No other designer's text, images or name.
-When the site and this file disagree, update this file to match the person's latest choice.
+Chosen by the person on 10 Dec 2026 after a viral portfolio reel. References were used for layout and
+motion only (Nithin M Warrier, Podium, Agentura): never copy their text, images, logos or names.
+All words, photos and thumbnails are the person's own. When the site and this file disagree, update
+this file to match the person's latest choice.
 
 ## 1. Visual Theme & Atmosphere
 
-An off-white page under a faint 3x3 blueprint grid with + marks at the inner crossings. Very
-wide, bold uppercase headings; mono for everything small. A glossy coral 3D "A" with an
-orbiting ring is the hero centrepiece, with draggable glossy stickers around it. Playful,
-precise, personal. One dark band at the very end (the contact footer). Never neon, never
-pastel, never "hacker".
+Warm cream page with a faint dot grid and two hairline rails down the page edges. Big, plain
+uppercase type in Inter Tight, mono microcopy in the corners. Scroll drives the story: a coral photo
+panel opens to full screen, a dark torn-paper band lights up word by word, services take turns.
+One coral footer with a giant faded name behind the cut-out photo. Confident, warm, personal.
 
 ## 2. Color Palette & Roles
 
 | Token | Hex | Role |
 |---|---|---|
-| `--bg` | `#FAFAF7` | Page canvas |
-| `--card` | `#ffffff` | Panels, chat, preview cards |
-| `--ink` | `#121417` | Text, solid buttons, outlines |
-| `--muted` | `#5d646d` | Secondary copy (4.5:1 or better) |
-| `--line` | `rgba(18,20,23,.13)` | Hairline borders and row rules |
-| `--grid` / `--cross` | `rgba(18,20,23,.08)` / `.38` | Grid lines / + marks |
-| `--coral` | `#FF7A59` | 3D letter, typing glyphs and cursor, corner brackets, footer accent words |
-| `--yellow` | `#FFD84A` | Project category tags (dark text), selection, primary-button hover |
-| `--sky` | `#5EB8FF` | Arrow sticker, small accents |
-| Footer band | `#121417` bg, `#FAFAF7` text | Contact section only |
+| `--bg` | `#F4EFE9` | Page canvas (cream) |
+| `--bg-2` | `#EDE6DD` | Soft panels |
+| `--card` | `#FFFDFA` | Cards, chat |
+| `--ink` | `#1D1D1B` | Text, dark band, pills |
+| `--muted` | `#6B665F` | Secondary copy (4.5:1+) |
+| `--faint` | `#B9B1A6` | Inactive service titles only |
+| `--line` | `rgba(29,29,27,.14)` | Hairlines |
+| `--coral` | `#FF6A45` | Accent: photo panel, footer, Menu pill, active numbers, signature |
+| Videos | `#0E0E0D` | ODDLYX section only |
 
 ## 3. Typography Rules
 
-- Display: **TikTok Sans** (Google Fonts), weight 800, width 120 (`font-stretch:120%` plus
-  `font-variation-settings:"wdth" 120`), uppercase, line-height .95, letter-spacing -.01em.
-- Body and labels: **JetBrains Mono** 400/500. Long reading text (About paragraph, project
-  notes) uses Inter/TikTok Sans at normal width.
-- Hero name: `clamp(40px,6.4vw,104px)`, two lines, bottom left. Section titles
-  `clamp(44px,8.4vw,132px)`. Nothing below 11px.
+- Sans: **Inter Tight** 400/500/600/700 (Google Fonts). Headings 500, uppercase, letter-spacing -.03em, line-height .95.
+- Mono: **Geist Mono** 400/500 for labels, corners, chips (12px, uppercase, .06em tracking).
+- Hero name `clamp(52px,8.6vw,136px)`, two lines ("Anu" / "Razin KT"). Big titles `clamp(40px,7.2vw,112px)`.
 
 ## 4. Component Stylings
 
-- **Top bar**: wide bold wordmark left; mono WORK / ABOUT / CONTACT and a MENU button with a
-  2-line icon right. Full-screen menu with numbered giant links.
-- **Buttons**: square, mono uppercase with a bracket glyph, e.g. `CONTACT ME[↗]`. Hover shows a
-  2px dotted box and the label decodes through random glyphs. Primary = ink fill, yellow on hover.
-  Min height 44px, pressed `scale(.97)`.
-- **Hero**: 3 intro cells on top (sans line, mono tagline, mono bio), three.js glossy "A"
-  (`js/hero3d.js`), 4 draggable SVG stickers (pixel cursor, glossy arrow, smiley badge, star)
-  that drift from the pointer, name typed out with scrambled coral glyphs and a block cursor,
-  bottom bar with Kerala IST clock + Open-Meteo temperature, pointer X/Y readout, scroll ring.
-- **Loader**: thin progress bar, first visit per session only.
-- **About**: photo `img/cutout-hs.webp` (PNG fallback) wipes up into a frame, coral corner
-  brackets snap on, 3D tilt + glare on hover, spinning "Learning by building" badge, 4 floating
-  tags with scroll parallax, facts decode, scroll-driven giant marquee band below.
-- **Services**: numbered index rows. Ask chat (no AI label, answers from site text only).
-- **Projects**: full-width index list: yellow category tag, wide title, mono year and
-  description; hover shifts the row and a preview card follows the pointer.
-- **Footer**: dark band, centred giant CTA, light-speed line canvas in site colours, mono links.
-- **Floating Ask button**: square ink pill bottom right, hidden on the hero and at the chat.
-- **Scroll bar**: thin vertical progress bar on the right (desktop).
+- **Preloader**: cream screen, pulsing ink dot centre, percent top right, dot grows to fill, then fades. Once per session.
+- **Corner chrome**: fixed mono text, name top left, Kerala IST clock top right, `mix-blend-mode:difference`.
+- **Menu**: coral pill fixed bottom centre ("Menu" + two lines), opens a full-screen ink menu with a circle wipe; Escape closes.
+- **Hero**: coral signature line draws, name letters rise, side labels with coral rules, coral "Curious? Have a look" pill.
+- **Photo panel**: sticky; coral dotted panel opens from a rounded card to full screen, cut-out photo rises, 3 ink tags pop in, giant faded "Learning by building" drifts.
+- **About band**: ink background with torn SVG edges (mask), statement words fade from 18% to full as you scroll, a white trail draws with a coral-bordered cube badge riding it, fact chips, coral Contact pill.
+- **Services**: sticky; big title + 01/03 counter, numbered rows (active opens with description and tags), coral progress bar, card with coral top strip swapping visuals.
+- **Ask**: chat (no AI label, answers from site text only). Floating ink "Ask about Anu" pill bottom right (icon-only on phones).
+- **Projects**: 2-column hairline grid; year top, visual centre, title + category bottom, status pill, coral arrow on hover.
+- **Videos**: dark grid of 4 vertical thumbnails with uppercase titles.
+- **Footer**: coral dotted band, giant faded name, cut-out photo, "Let's build something / Worth learning from", outline icon buttons.
+- **Pills**: 48px min height, round, ink fill, coral on hover, magnetic on desktop.
 
 ## 5. Layout Principles
 
-- Content width 1280px, gutters `clamp(20px,4vw,56px)` (20px on phones).
-- Section padding `clamp(88px,11vw,160px)` (72px on phones).
-- Hero is `100dvh`, no section padding.
+- Content width 1280px, gutters `clamp(20px,4vw,56px)`; rails at `clamp(16px,3vw,40px)`.
+- Sections `clamp(96px,11vw,160px)` vertical padding. Hero `100dvh`.
 
 ## 6. Depth & Elevation
 
-Flat page; depth from the 3D letter, sticker drop shadows and hard 4px offset shadows on tags.
+Mostly flat. Hard 10px ink offset shadows on mock cards and phones; soft shadow on the services card and floating pills.
 
 ## 7. Do's and Don'ts
 
 Do:
-- Keep touch targets at least 44px and text contrast at least 4.5:1.
-- Respect `prefers-reduced-motion`: no loader, typing, decode, tilt, drift, warp or marquee motion.
-- Add any new external host to the CSP meta tag (now self, Google Fonts, api.open-meteo.com).
+- Keep touch targets 44px+ and text contrast 4.5:1+.
+- Respect `prefers-reduced-motion`: no loader, no smooth scroll, no scrub; show final states.
+- Add any new external host to the CSP meta tag (self, Google Fonts, api.open-meteo.com).
 - Use real content only; location is only "Kerala, India".
 
 Don't:
-- No neon, glassmorphism or neural-network imagery. No emoji as icons.
-- No other company's or designer's logo, wording or images. No Skills/Education section, no school name.
-- No React or build step: one plain HTML file plus small JS files.
-- Don't put `<style>` blocks at the end of body (causes a flash); keep them in `<head>`.
+- No other designer's logo, wording, images or name. No Skills/Education section, no school name.
+- No React or build step: one HTML file plus small JS files (`js/site.js`, vendored `js/lenis.min.js`, MIT).
+- Don't put `<style>` blocks at the end of body; keep them in `<head>`.
 
 ## 8. Responsive Behavior
 
-- 900px: top-bar text links hide (MENU stays), About and Crux stack.
-- 760px: hero shows only the bio cell, 3D letter centred, name bottom.
-- 600px: tighter sections, wrapping video titles, compact chat, chips one swipeable row.
+- 1000px: notes stack, videos 2 columns.
+- 900px: services card on top, project grid and repos 1 column, footer stacks.
+- 700px: hero labels stack, corner chrome scrolls away, clock hidden, Ask pill icon-only, service tags hidden.
 - No horizontal page scroll at 375px.
-
-## 9. Agent Prompt Guide
-
-- "Add a section in the style from DESIGN.md: wide uppercase title, mono label, hairline rules,
-  bracket buttons, real content only."
-- "Check this change against DESIGN.md: colours, 44px targets, contrast, reduced motion."
