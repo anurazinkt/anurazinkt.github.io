@@ -143,27 +143,46 @@ p{margin:0}
 .facts{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
 .facts span{padding:8px 14px;border:1px solid rgba(244,239,233,.2);border-radius:999px;font:500 12px var(--mono);letter-spacing:.04em;text-transform:uppercase;color:#d8d1c7}
 .band .pill{background:var(--coral);border-color:var(--coral);color:var(--ink)}.band .pill:hover{background:var(--bg);border-color:var(--bg)}
-/* services: pinned word cycle */
-.spin-sec{position:relative;height:320vh}
-.sstick{position:sticky;top:0;height:100vh;height:100dvh;display:grid;align-items:center}
-.sgrid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,5vw,80px);align-items:center}
-.slist{display:grid;gap:6px;justify-items:end;text-align:right}
-.slist .k{font:400 15px var(--sans);color:var(--ink);margin-bottom:22px}
-.slist h3{font:500 clamp(26px,3.4vw,52px)/1.02 var(--sans);text-transform:uppercase;letter-spacing:-.03em;color:var(--faint);transition:color .45s var(--ease),transform .6s var(--ease);transform-origin:right center}
-.slist h3.on{color:var(--ink);transform:scale(1.04)}
-.sdesc{min-height:3.2em;margin-top:20px;max-width:40ch;color:var(--muted);font-size:16px;line-height:1.6}
-.scard{position:relative;aspect-ratio:5/4;border-radius:18px;overflow:hidden;background:var(--card);border:1px solid var(--line);box-shadow:0 30px 60px -30px rgba(29,29,27,.35)}
-.scard::before{content:"";position:absolute;left:0;right:0;top:0;height:16%;background:var(--coral);z-index:2}
-.scard .sv{position:absolute;inset:0;display:grid;place-items:center;opacity:0;transform:scale(1.06);transition:opacity .6s var(--ease),transform .9s var(--ease)}
+/* services: pinned, numbered, one service at a time */
+.spin-sec{position:relative;height:330vh}
+.sstick{position:sticky;top:0;height:100vh;height:100dvh;display:grid;align-items:center;padding:70px 0 90px}
+.shead{display:grid;grid-template-columns:1fr auto;align-items:end;gap:10px 24px;margin-bottom:clamp(24px,3.5vw,48px);padding-bottom:18px;border-bottom:1px solid var(--line)}
+.shead .label{grid-column:1/-1}
+.shtitle{font-size:clamp(36px,5.4vw,84px);text-transform:uppercase}
+.scount{font:500 14px var(--mono);color:var(--muted);padding-bottom:.6em}.scount b{color:var(--ink);font-weight:500;font-size:clamp(28px,3vw,44px);font-family:var(--sans);letter-spacing:-.03em}
+.sgrid{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(32px,5vw,80px);align-items:center}
+.slist{list-style:none;margin:0;padding:0;display:grid}
+.slist li{display:grid;grid-template-columns:clamp(44px,4vw,64px) 1fr;gap:12px;padding:clamp(14px,1.6vw,22px) 0;border-bottom:1px solid var(--line)}
+.slist .sn{font:500 13px var(--mono);color:var(--faint);padding-top:.7em;transition:color .4s}
+.slist h3{font:500 clamp(28px,3.6vw,56px)/1 var(--sans);text-transform:uppercase;letter-spacing:-.03em;color:var(--faint);transition:color .45s var(--ease)}
+.sbody{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .7s var(--ease),opacity .5s var(--ease)}
+.sbody>*{min-height:0}
+.sbody{overflow:hidden}
+.sbody p{margin-top:14px;max-width:44ch;color:var(--muted);font-size:clamp(15px,1.2vw,17px);line-height:1.6}
+.schips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.schips i{font:500 12px var(--mono);font-style:normal;text-transform:uppercase;letter-spacing:.04em;padding:7px 12px;border-radius:999px;border:1px solid var(--ink)}
+.schips i:first-child{background:var(--coral);border-color:var(--coral)}
+.slist li.on .sn{color:var(--coral)}.slist li.on h3{color:var(--ink)}
+.slist li.on .sbody{grid-template-rows:1fr;opacity:1}
+.sside{position:relative;display:grid;grid-template-columns:3px 1fr;gap:clamp(16px,2vw,28px);align-items:stretch}
+.sbar{background:var(--line);border-radius:3px;overflow:hidden}.sbar i{display:block;width:100%;height:100%;background:var(--coral);transform:scaleY(var(--sp,0));transform-origin:top}
+.scard{position:relative;aspect-ratio:4/4.2;max-height:68vh;border-radius:22px;overflow:hidden;background:var(--card);border:1px solid var(--line);box-shadow:0 40px 80px -40px rgba(29,29,27,.45)}
+.stop{position:absolute;left:0;right:0;top:0;z-index:3;height:54px;display:flex;align-items:center;justify-content:space-between;padding:0 20px;background:var(--coral);font:500 13px var(--mono);text-transform:uppercase;letter-spacing:.05em}
+.sdots{display:flex;gap:6px}.sdots i{width:9px;height:9px;border-radius:50%;border:1.5px solid var(--ink)}
+.scard .sv{position:absolute;inset:54px 0 0;display:grid;place-items:center;opacity:0;transform:translateY(30px) scale(.97);transition:opacity .6s var(--ease),transform .9s var(--ease)}
 .scard .sv.on{opacity:1;transform:none}
-.sv.a{background:#1D1D1B}.sv.a img{position:absolute;top:16%;bottom:0;height:84%;width:auto;border-radius:0}
-.sv.a img:nth-child(1){left:6%;rotate:-5deg;top:22%}.sv.a img:nth-child(2){left:36%}.sv.a img:nth-child(3){right:6%;rotate:5deg;top:22%}
-.sv.b{background:linear-gradient(160deg,#ffe7df,#FFC9B8)}.sv.b img{height:76%;width:auto;margin-top:12%;border-radius:16px;border:4px solid var(--ink);box-shadow:10px 10px 0 rgba(29,29,27,.85)}
+.sv.a{background:#1D1D1B}.sv.a img{position:absolute;bottom:-4%;height:88%;width:auto;border-radius:12px;transition:transform 1s var(--ease)}
+.sv.a img:nth-child(1){left:4%;rotate:-7deg;bottom:-8%}.sv.a img:nth-child(2){left:50%;translate:-50% 0;z-index:2;box-shadow:0 20px 40px rgba(0,0,0,.5)}.sv.a img:nth-child(3){right:4%;rotate:7deg;bottom:-8%}
+.sv.b{background:linear-gradient(160deg,#ffe7df,#FFC9B8)}.sv.b img{position:absolute;bottom:-10%;height:92%;width:auto;border-radius:18px;border:4px solid var(--ink);box-shadow:10px 10px 0 rgba(29,29,27,.85)}
+.sv.b img:first-child{left:12%;rotate:-6deg}.sv.b img:last-child{right:12%;rotate:5deg;bottom:-16%}
 .sv.c{background:var(--bg-2)}
-.doc{width:min(80%,440px);margin-top:12%;background:#fff;border:1px solid var(--line);border-radius:10px;padding:22px;font:400 14px/1.7 var(--mono);box-shadow:10px 10px 0 var(--ink);rotate:-2deg}
+.sv.c .doc{position:absolute;left:8%;top:12%;width:72%;margin:0}
+.doc{width:min(80%,440px);background:#fff;border:1px solid var(--line);border-radius:10px;padding:22px;font:400 14px/1.7 var(--mono);box-shadow:10px 10px 0 var(--ink);rotate:-2deg}
 .doc b{display:block;margin-bottom:8px;font-weight:500}
 .doc mark.ok{background:#c9f2d3}.doc mark.no{background:#ffc9bd;text-decoration:line-through}
 .flags{display:flex;gap:8px;margin-top:12px}.flags span{padding:2px 8px;font-size:11px;border:1px solid var(--ink);border-radius:999px}.flags .f1{background:#c9f2d3}.flags .f2{background:#ffc9bd}
+.term{position:absolute;right:7%;bottom:10%;width:58%;padding:16px 18px;border-radius:12px;background:#1D1D1B;color:#F4EFE9;font:400 13px/1.8 var(--mono);box-shadow:0 20px 40px rgba(29,29,27,.35);rotate:2deg}
+.term b{color:var(--coral);font-weight:500}.term span{color:#8fdcaa}
 /* ask */
 .sec{position:relative;z-index:2;padding:clamp(96px,11vw,160px) 0}
 .sec-h{display:grid;gap:18px;justify-items:center;text-align:center;margin-bottom:clamp(40px,5vw,72px)}
@@ -254,8 +273,13 @@ p{margin:0}
 /* responsive */
 @media(max-width:1000px){.notes{grid-template-columns:1fr}.notes article,.notes article+article{padding:28px 0 12px;border-left:0;border-bottom:1px solid var(--line)}.vgrid{grid-template-columns:1fr 1fr}}
 @media(max-width:900px){
- .sgrid{grid-template-columns:1fr;gap:28px}.slist{justify-items:center;text-align:center}.slist h3{transform-origin:center}.sdesc{margin:12px auto 0;text-align:center;min-height:4.8em}
- .scard{max-width:460px;width:100%;margin:0 auto;aspect-ratio:4/3}
+ .spin-sec{height:300vh}.sstick{align-items:start;padding:64px 0 84px}
+ .sgrid{grid-template-columns:1fr;gap:18px}.sside{order:-1;grid-template-columns:1fr}.sbar{display:none}
+ .scard{width:100%;aspect-ratio:auto;height:min(34vh,300px);max-height:none}.stop{height:42px}.scard .sv{inset:42px 0 0}
+ .slist li{padding:10px 0}.slist h3{font-size:clamp(22px,6.4vw,34px)}.sbody p{margin-top:8px;font-size:14px}.schips{margin-top:10px}.schips i{padding:5px 10px;font-size:11px}
+ .shead{margin-bottom:14px;padding-bottom:12px}.shtitle{font-size:clamp(28px,8vw,44px)}
+ .schips{display:none}.scard{height:min(28vh,240px)}.sstick{padding:56px 0 80px}
+ .term{font-size:11px;padding:10px 12px}.sv.c .doc{font-size:11px;padding:12px;top:8%}
  .askg,.cgrid{grid-template-columns:1fr}.pgrid{grid-template-columns:1fr}.pgrid>li:nth-child(odd){border-right:0}
  .repos{grid-template-columns:1fr}.repos li:nth-child(odd){border-right:0}
  .fbody{grid-template-columns:1fr}.ficons{justify-items:start}
@@ -375,22 +399,21 @@ p{margin:0}
   <section class="spin-sec" id="services" aria-labelledby="services-h">
     <div class="sstick">
       <div class="wrap">
+        <div class="shead"><span class="label">(02) Services</span><h2 id="services-h" class="shtitle">What I can help with</h2><span class="scount" aria-hidden="true"><b id="snum">01</b> / 03</span></div>
         <div class="sgrid">
-          <div>
-            <div class="slist" id="slist">
-              <span class="label">(02) Services</span>
-              <h2 id="services-h" class="sr">Services</h2>
-              <p class="k">I help people learn and work through</p>
-              <h3 class="on">Animated explainers</h3>
-              <h3>Educational content</h3>
-              <h3>AI tools and plugins</h3>
-              <p class="sdesc" id="sdesc" aria-live="polite">Vertical animated videos that explain a topic clearly in under a minute.</p>
+          <ol class="slist" id="slist">
+            <li class="on"><span class="sn">01</span><div><h3>Animated explainers</h3><div class="sbody"><div><p>Vertical animated videos that explain a topic clearly in under a minute.</p><span class="schips"><i>Research</i><i>Script</i><i>3D animation</i><i>Under a minute</i></span></div></div></div></li>
+            <li><span class="sn">02</span><div><h3>Educational content</h3><div class="sbody"><div><p>Research, scripting and production of short-form content built to teach.</p><span class="schips"><i>Topic research</i><i>Scripting</i><i>Production</i></span></div></div></div></li>
+            <li><span class="sn">03</span><div><h3>AI tools and plugins</h3><div class="sbody"><div><p>Practical tools that check AI output or automate creative work, such as Claude Code plugins.</p><span class="schips"><i>Checking AI output</i><i>Claude Code plugins</i><i>Automation</i></span></div></div></div></li>
+          </ol>
+          <div class="sside">
+            <div class="sbar" aria-hidden="true"><i id="sprog"></i></div>
+            <div class="scard" aria-hidden="true">
+              <div class="stop"><span id="slab">Animated explainers</span><span class="sdots"><i></i><i></i><i></i></span></div>
+              <div class="sv a on"><img src="img/22pfp-jAW30.jpg" alt="" width="480" height="853" loading="lazy"><img src="img/UAcq0FuxlIc.jpg" alt="" width="480" height="853" loading="lazy"><img src="img/gNezha9bMy0.jpg" alt="" width="480" height="853" loading="lazy"></div>
+              <div class="sv b"><img src="img/crux-home.jpg" alt="" width="540" height="1080" loading="lazy"><img src="img/crux-notes.jpg" alt="" width="540" height="1080" loading="lazy"></div>
+              <div class="sv c"><div class="doc"><b>draft_petition.txt</b>The petitioner relies on <mark class="ok">a Bombay High Court judgment</mark> on interim relief. The same view is taken in <mark class="no">a second case the draft cites</mark>.<div class="flags"><span class="f1">1 verified</span><span class="f2">1 not found</span></div></div><div class="term"><b>claude ›</b> /render-short<br><span>✓ scene built in Blender</span><br><span>✓ exported 1080×1920</span></div></div>
             </div>
-          </div>
-          <div class="scard" aria-hidden="true">
-            <div class="sv a on"><img src="img/22pfp-jAW30.jpg" alt="" width="480" height="853" loading="lazy"><img src="img/UAcq0FuxlIc.jpg" alt="" width="480" height="853" loading="lazy"><img src="img/gNezha9bMy0.jpg" alt="" width="480" height="853" loading="lazy"></div>
-            <div class="sv b"><img src="img/crux-notes.jpg" alt="" width="540" height="1080" loading="lazy"></div>
-            <div class="sv c"><div class="doc"><b>draft_petition.txt</b>The petitioner relies on <mark class="ok">a Bombay High Court judgment</mark> on interim relief. The same view is taken in <mark class="no">a second case the draft cites</mark>.<div class="flags"><span class="f1">1 verified</span><span class="f2">1 not found</span></div></div></div>
           </div>
         </div>
       </div>

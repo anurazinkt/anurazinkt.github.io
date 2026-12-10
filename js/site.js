@@ -39,10 +39,10 @@ if(stmt){const walk=n=>{[...n.childNodes].forEach(c=>{if(c.nodeType===3){const f
 /* scroll scenes */
 const pin=D.getElementById('photo'),panel=D.getElementById('ppanel'),pimg=D.getElementById('pimg'),pword=D.getElementById('pword'),pcap=D.getElementById('pcap'),tags=[...D.querySelectorAll('.ptag')];
 const tpath=D.getElementById('tpath'),badge=D.getElementById('badge'),trail=D.getElementById('trail');
-const ssec=D.getElementById('services'),sh=[...D.querySelectorAll('#slist h3')],svs=[...D.querySelectorAll('.scard .sv')],sdesc=D.getElementById('sdesc');
-const SD=['Vertical animated videos that explain a topic clearly in under a minute.','Research, scripting and production of short-form content built to teach.','Practical tools that check AI output or automate creative work, such as Claude Code plugins.'];
+const ssec=D.getElementById('services'),sh=[...D.querySelectorAll('#slist li')],svs=[...D.querySelectorAll('.scard .sv')],snum=D.getElementById('snum'),slab=D.getElementById('slab'),sprog=D.getElementById('sprog');
+
 let tl=0;if(tpath){tl=tpath.getTotalLength();tpath.style.strokeDasharray=tl;tpath.style.strokeDashoffset=still?0:tl}
-let cur=-1;const setS=i=>{if(i===cur)return;cur=i;sh.forEach((h,k)=>h.classList.toggle('on',k===i));svs.forEach((v,k)=>v.classList.toggle('on',k===i));if(sdesc)sdesc.textContent=SD[i]};
+let cur=-1;const setS=i=>{if(i===cur)return;cur=i;sh.forEach((h,k)=>h.classList.toggle('on',k===i));svs.forEach((v,k)=>v.classList.toggle('on',k===i));if(snum)snum.textContent='0'+(i+1);if(slab)slab.textContent=sh[i].querySelector('h3').textContent};
 const prog=el=>{const r=el.getBoundingClientRect();return clamp(-r.top/Math.max(1,r.height-innerHeight))};
 const frame=()=>{const H=innerHeight;
  if(pin){const p=still?1:prog(pin),e=1-Math.pow(1-clamp(p/.55),3);
@@ -52,7 +52,7 @@ const frame=()=>{const H=innerHeight;
   tags.forEach((t,i)=>t.classList.toggle('on',p>.35+i*.12||still))}
  if(stmt&&!still){const r=stmt.getBoundingClientRect();const p=clamp((H*.85-r.top)/(r.height+H*.45));const n=sws.length;sws.forEach((s,i)=>s.style.setProperty('--o',(.18+.82*clamp(p*n*1.1-i)).toFixed(2)))}
  if(tpath&&!still){const r=trail.getBoundingClientRect();const p=clamp((H*.9-r.top)/(H*.75));tpath.style.strokeDashoffset=(tl*(1-p)).toFixed(1);const pt=tpath.getPointAtLength(tl*p),sx=r.width/900,sy=r.height/180;badge.style.transform='translate('+(pt.x*sx).toFixed(1)+'px,'+(pt.y*sy).toFixed(1)+'px)';badge.style.setProperty('--br',lerp(-14,10,p).toFixed(1)+'deg')}
- if(ssec&&sh.length){const p=prog(ssec);setS(Math.min(sh.length-1,Math.floor(p*sh.length*.999)))}
+ if(ssec&&sh.length){const p=still?0:prog(ssec);setS(Math.min(sh.length-1,Math.floor(p*sh.length*.999)));if(sprog)sprog.parentNode.style.setProperty('--sp',p.toFixed(3))}
 };
 if(tpath&&still&&badge){const pt=tpath.getPointAtLength(tl);requestAnimationFrame(()=>{const r=trail.getBoundingClientRect();badge.style.transform='translate('+(pt.x*r.width/900)+'px,'+(pt.y*r.height/180)+'px)'})}
 let qd=false;const req=()=>{if(qd)return;qd=true;requestAnimationFrame(()=>{qd=false;frame()})};
